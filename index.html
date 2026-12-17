@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kerja Senang | Simple work apps for property agents and small businesses in Penang, Malaysia</title>
-<meta name="description" content="Kerja Senang is a small software business in Penang, Malaysia. We make Ejen Desk, a phone app for property agents (call lists, listings, rentals, documents), Kerja Desk for service businesses, and custom business systems.">
+<title>Kerja Senang | Simple work apps made in Penang, Malaysia</title>
+<meta name="description" content="Kerja Senang is a small software company in Penang, Malaysia making simple work apps: Ejen Desk for property agents, Kerja Desk for service businesses, an insurance renewal quote bot, a money and business tracker, and a sales advisor app. We also build custom systems.">
 <link rel="canonical" href="https://kerjasenang.github.io/">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kerja Senang">
 <meta property="og:title" content="Kerja Senang | Work made easy">
-<meta property="og:description" content="Simple work apps for property agents and small businesses in Penang, Malaysia. Ejen Desk, Kerja Desk and custom systems.">
+<meta property="og:description" content="Simple work apps made in Penang, Malaysia: Ejen Desk, Kerja Desk, Renewal Quote Bot, Duit Tracker and Sales Desk.">
 <meta property="og:url" content="https://kerjasenang.github.io/">
 <meta property="og:image" content="https://kerjasenang.github.io/assets/og-image.jpg">
 <meta property="og:locale" content="en_MY">
@@ -29,9 +29,8 @@
       "@type": "Organization",
       "@id": "https://kerjasenang.github.io/#org",
       "name": "Kerja Senang",
-      "alternateName": "Kerja Senang MY",
       "slogan": "Work made easy · Kerja jadi senang",
-      "description": "Small software business in Penang, Malaysia that makes simple work apps for property agents and small service businesses, and builds custom business systems.",
+      "description": "Small software company in Penang, Malaysia that makes simple work apps for property agents, service businesses, insurance renewal staff, sales advisors and small business owners, and builds custom business systems. Early stage, not launched yet.",
       "url": "https://kerjasenang.github.io/",
       "logo": "https://kerjasenang.github.io/assets/icon-512.png",
       "email": "kerjasenang.my@gmail.com",
@@ -39,242 +38,204 @@
       "address": {"@type": "PostalAddress", "addressRegion": "Penang", "addressCountry": "MY"},
       "areaServed": [{"@type": "State", "name": "Penang"}, {"@type": "Country", "name": "Malaysia"}],
       "knowsLanguage": ["en", "ms", "zh"],
-      "sameAs": [
-        "https://www.facebook.com/kerjasenang.my",
-        "https://www.instagram.com/kerjasenang.my",
-        "https://www.tiktok.com/@kerjasenang.my"
-      ],
-      "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "telephone": "+60184014027", "email": "kerjasenang.my@gmail.com", "availableLanguage": ["English", "Malay", "Chinese"]}
+      "sameAs": ["https://www.facebook.com/kerjasenang.my", "https://www.instagram.com/kerjasenang.my", "https://www.tiktok.com/@kerjasenang.my"],
+      "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "telephone": "+60184014027", "email": "kerjasenang.my@gmail.com", "availableLanguage": ["English", "Malay", "Chinese"]},
+      "makesOffer": [
+        {"@type": "Offer", "itemOffered": {"@id": "https://kerjasenang.github.io/#ejen-desk"}},
+        {"@type": "Offer", "itemOffered": {"@id": "https://kerjasenang.github.io/#kerja-desk"}},
+        {"@type": "Offer", "itemOffered": {"@id": "https://kerjasenang.github.io/#quote-bot"}},
+        {"@type": "Offer", "itemOffered": {"@id": "https://kerjasenang.github.io/#duit-tracker"}},
+        {"@type": "Offer", "itemOffered": {"@id": "https://kerjasenang.github.io/#sales-desk"}},
+        {"@type": "Offer", "itemOffered": {"@id": "https://kerjasenang.github.io/#custom"}}
+      ]
     },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://kerjasenang.github.io/#ejen-desk",
-      "name": "Ejen Desk",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web browser (Android, iPhone, Windows, Mac)",
-      "description": "Back-office app for property agents (REN) in Malaysia: condo call lists from Excel, owner and listing records, rentals and tenancy reminders, documents per unit, customers, tasks and calendar. English and Chinese.",
-      "url": "https://kerjasenang.github.io/ejen-desk/",
-      "audience": {"@type": "BusinessAudience", "audienceType": "Real estate agents and negotiators in Malaysia"},
-      "inLanguage": ["en", "zh"],
-      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MYR", "description": "Free early access during testing; free plan after launch"},
-      "publisher": {"@id": "https://kerjasenang.github.io/#org"}
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://kerjasenang.github.io/#kerja-desk",
-      "name": "Kerja Desk",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "Web browser",
-      "description": "Job, enquiry and invoice desk for small service businesses such as aircond servicing, cleaning and repair companies.",
-      "publisher": {"@id": "https://kerjasenang.github.io/#org"}
-    },
-    {
-      "@type": "Service",
-      "name": "Custom business systems",
-      "serviceType": "Custom business software development",
-      "description": "Simple custom apps built around how a small business already works: customers, jobs or orders, reminders and reports in one place, with setup, training and ongoing support.",
-      "provider": {"@id": "https://kerjasenang.github.io/#org"},
-      "areaServed": {"@type": "Country", "name": "Malaysia"}
-    },
+    {"@type": "SoftwareApplication", "@id": "https://kerjasenang.github.io/#ejen-desk", "name": "Ejen Desk", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser (Android, iPhone, Windows, Mac)", "url": "https://kerjasenang.github.io/ejen-desk-demo/", "description": "Back-office app for property agents (REN) in Malaysia: condo call lists from Excel, owner and listing records, rentals and tenancy reminders, documents per unit, customers, tasks and calendar. English and Chinese. Early access.", "inLanguage": ["en", "zh"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MYR", "description": "Free early access during testing"}, "publisher": {"@id": "https://kerjasenang.github.io/#org"}},
+    {"@type": "SoftwareApplication", "@id": "https://kerjasenang.github.io/#kerja-desk", "name": "Kerja Desk", "applicationCategory": "BusinessApplication", "operatingSystem": "Web browser", "description": "Jobs, enquiries, quotes, invoices and customer history for small service businesses such as aircond, cleaning and repair companies. Early access.", "publisher": {"@id": "https://kerjasenang.github.io/#org"}},
+    {"@type": "SoftwareApplication", "@id": "https://kerjasenang.github.io/#quote-bot", "name": "Renewal Quote Bot", "applicationCategory": "BusinessApplication", "description": "Insurance renewal quote bot for insurance agents and renewal staff in Malaysia: prepares renewal quotations quickly and keeps track of who is due. Early access.", "publisher": {"@id": "https://kerjasenang.github.io/#org"}},
+    {"@type": "SoftwareApplication", "@id": "https://kerjasenang.github.io/#duit-tracker", "name": "Duit Tracker", "applicationCategory": "FinanceApplication", "description": "Money and business tracker with separate personal and business sides: spending and income, costings, cost calculator and quotations. Coming soon.", "publisher": {"@id": "https://kerjasenang.github.io/#org"}},
+    {"@type": "SoftwareApplication", "@id": "https://kerjasenang.github.io/#sales-desk", "name": "Sales Desk", "applicationCategory": "BusinessApplication", "description": "App for car sales advisors and other salespeople: price and loan calculator, quotations, customer follow-ups and a simple CRM. Coming soon.", "publisher": {"@id": "https://kerjasenang.github.io/#org"}},
+    {"@type": "Service", "@id": "https://kerjasenang.github.io/#custom", "name": "Custom business systems", "serviceType": "Custom business software development", "description": "Simple custom apps built around how a small business already works, with setup, training and ongoing support.", "provider": {"@id": "https://kerjasenang.github.io/#org"}, "areaServed": {"@type": "Country", "name": "Malaysia"}},
     {
       "@type": "FAQPage",
       "mainEntity": [
-        {"@type": "Question", "name": "What is Ejen Desk?", "acceptedAnswer": {"@type": "Answer", "text": "Ejen Desk is a phone app for property agents in Malaysia. It keeps your condo call lists, owners, listings, rentals, tenancy dates, documents, customers and tasks in one place. It works in English and Chinese."}},
-        {"@type": "Question", "name": "Is Ejen Desk free?", "acceptedAnswer": {"@type": "Answer", "text": "Ejen Desk is in early access and free while we test it with agents. After launch there will be a free plan and a paid Pro plan with no limits. Your data is never locked if you stop paying."}},
-        {"@type": "Question", "name": "Can I upload my owner master list from Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Upload an Excel or CSV file. Only two columns are needed: unit number and owner phone. Condo name, rooms and price are optional. Ejen Desk groups the list by condo for you."}},
-        {"@type": "Question", "name": "Does Ejen Desk remind me when a tenancy is ending?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For each rental it counts down to the next rent date, the renewal notice date and the tenancy end date, and shows them on your Today screen."}},
+        {"@type": "Question", "name": "What is Kerja Senang?", "acceptedAnswer": {"@type": "Answer", "text": "Kerja Senang is a small software company in Penang, Malaysia. We make simple work apps (Ejen Desk, Kerja Desk, Renewal Quote Bot, Duit Tracker and Sales Desk) and build custom systems for small businesses."}},
+        {"@type": "Question", "name": "Has Kerja Senang launched yet?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. We are at an early stage, testing with our first users in Penang. Register your interest on our website or WhatsApp 018-401 4027 and we will contact you first."}},
+        {"@type": "Question", "name": "What is Ejen Desk?", "acceptedAnswer": {"@type": "Answer", "text": "Ejen Desk is a phone app for property agents in Malaysia. It keeps condo call lists, owners, listings, rentals, tenancy dates, documents, customers and tasks in one place, in English or Chinese."}},
+        {"@type": "Question", "name": "Can I upload my owner master list from Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Only two columns are needed: unit number and owner phone. Ejen Desk groups the list by condo for you."}},
         {"@type": "Question", "name": "Do I need to install anything?", "acceptedAnswer": {"@type": "Answer", "text": "No app store is needed. Open the link in your phone browser and add it to your home screen. It also works on a laptop."}},
-        {"@type": "Question", "name": "Does Ejen Desk post listings to property portals?", "acceptedAnswer": {"@type": "Answer", "text": "No. Ejen Desk is your private back office. Keep using PropertyGuru, iProperty or Mudah for advertising; Ejen Desk keeps the work behind the scenes organised."}},
-        {"@type": "Question", "name": "Can Kerja Senang build a system for my business?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We build simple custom systems for small businesses in Malaysia. It starts with a free 30-minute chat, then a one-page plan in plain words, then we build, test, load your data and train your team. We look after it after go-live."}},
-        {"@type": "Question", "name": "Has Kerja Senang launched yet?", "acceptedAnswer": {"@type": "Answer", "text": "Not yet. We are at an early stage, testing with our first property agents and small businesses in Penang. Register your interest on our website or WhatsApp 018-401 4027 and we will contact you first."}},
-        {"@type": "Question", "name": "Where is Kerja Senang based?", "acceptedAnswer": {"@type": "Answer", "text": "Penang, Malaysia. We work with businesses across Malaysia and reply in English, Bahasa Malaysia or Chinese."}}
+        {"@type": "Question", "name": "Is my data safe?", "acceptedAnswer": {"@type": "Answer", "text": "Each user only sees their own records, data is backed up, and you can ask for a full copy of your data at any time. We never sell your data."}},
+        {"@type": "Question", "name": "Can Kerja Senang build a system for my business?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It starts with a free 30-minute chat, then a one-page plan in plain words, then we build, test, load your data and train your team. We look after it after go-live."}},
+        {"@type": "Question", "name": "Where is Kerja Senang based?", "acceptedAnswer": {"@type": "Answer", "text": "Penang, Malaysia. We work with people across Malaysia and reply in English, Bahasa Malaysia or Chinese."}}
       ]
     }
   ]
 }
 </script>
 <style>
-:root{--blue:#0077B6;--blue-d:#005f92;--sun:#F9C74F;--ink:#14161F;--soft:#E5F1F7;--grey:#5F6472;--line:#d6e6ef}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font:17px/1.6 Manrope,"Noto Sans SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+:root{--blue:#0077B6;--blue-d:#005a8a;--deep:#0b3a57;--sun:#F9C74F;--ink:#14161F;--soft:#E5F1F7;--grey:#5F6472;--line:#d6e6ef}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:17px/1.6 Manrope,"Noto Sans SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 a{color:var(--blue)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
-header.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+header.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
 .brand img{width:34px;height:34px}
-nav a{margin-left:20px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+nav a{margin-left:22px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
 nav a:hover{color:var(--blue)}
-@media(max-width:720px){nav a:not(.cta){display:none}}
-.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
-.btn.primary{background:var(--blue);color:#fff}
-.btn.primary:hover{background:var(--blue-d)}
-.btn.ghost{border:2px solid var(--blue);color:var(--blue);padding:11px 20px}
 nav a.cta{background:var(--blue);color:#fff;padding:8px 14px;border-radius:10px}
-.hero{background:var(--soft);padding:72px 0 64px}
-.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:0 0 16px;letter-spacing:-.02em;max-width:820px}
-.hero h1 span{box-shadow:inset 0 -.32em 0 var(--sun)}
-.hero p.lead{font-size:19px;color:#2d3140;max-width:680px;margin:0 0 26px}
-.hero .bm{color:var(--grey);font-size:15px;margin-top:22px}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-section{padding:64px 0}
-h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
-.sub{color:var(--grey);margin:0 0 30px;max-width:680px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
-.card{border:1px solid var(--line);border-radius:18px;padding:26px;background:#fff;display:flex;flex-direction:column}
-.card .tag{align-self:flex-start;background:var(--sun);color:var(--ink);font-weight:700;font-size:13px;padding:4px 11px;border-radius:99px;margin-bottom:12px}
-.card h3{margin:0 0 6px;font-size:22px}
-.card p{margin:0 0 12px;color:#2d3140}
-.card ul{margin:0 0 18px;padding-left:20px;color:#2d3140}
-.card li{margin:4px 0}
-.card .links{margin-top:auto;display:flex;gap:16px;flex-wrap:wrap;font-weight:700}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;padding:0;list-style:none;margin:0}
-.steps li{background:var(--soft);border-radius:16px;padding:22px}
-.steps li::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin-bottom:10px}
+@media(max-width:760px){nav a:not(.cta){display:none}}
+.btn{display:inline-block;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--sun);color:var(--ink)}
+.btn.primary:hover{background:#f6b92a}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.blue:hover{background:var(--blue-d)}
+.btn.ghost{background:transparent;border:2px solid currentColor;padding:11px 20px}
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:100px}
+.early{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(255,255,255,.14);border-radius:99px;padding:6px 14px 6px 8px;font-size:14px;font-weight:600;margin-bottom:22px}
+.early b{background:var(--sun);color:var(--ink);border-radius:99px;padding:2px 10px}
+.hero h1{font-size:clamp(40px,6vw,64px);line-height:1.05;margin:0 0 18px;letter-spacing:-.02em}
+.hero p.lead{font-size:19px;color:#e3f1fa;max-width:560px;margin:0 0 28px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.ghost{color:#fff}
+.hero .langs{margin-top:26px;font-size:15px;color:#bfe0f3}
+.waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:90px;pointer-events:none}
+.stack{position:relative;height:420px}
+.tile{position:absolute;background:#fff;color:var(--ink);border-radius:20px;padding:16px 20px;box-shadow:0 18px 40px rgba(0,30,60,.25);display:flex;gap:14px;align-items:center;width:310px}
+.tile .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none}
+.tile .ic svg{width:28px;height:28px}
+.tile b{display:block;font-size:17px}
+.tile small{color:var(--grey);font-size:13px;white-space:nowrap}
+.t1{top:0;left:30px}.t2{top:86px;left:150px}.t3{top:172px;left:0}.t4{top:258px;left:130px}.t5{top:344px;left:40px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stack{display:none}}
+section{padding:72px 0}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.12;margin:0 0 10px;letter-spacing:-.01em}
+.sub{color:var(--grey);margin:0 0 34px;max-width:680px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.prod{border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;background:#fff;position:relative}
+.prod .head{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-right:96px}
+.prod.custom .head{padding-right:0}
+.prod .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
+.prod .ic svg{width:32px;height:32px}
+.prod h3{margin:0;font-size:22px;line-height:1.2}
+.prod .for{margin:0;color:var(--grey);font-size:14px;font-weight:600;line-height:1.35}
+.status{position:absolute;top:22px;right:22px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}
+.status.live{background:#dff3e6;color:#1d6b3a}
+.status.soon{background:#fff3d1;color:#7a5600}
+.prod p{margin:0 0 12px;color:#2d3140}
+.prod ul{margin:0 0 18px;padding-left:20px;color:#2d3140;font-size:16px}
+.prod li{margin:3px 0}
+.prod .links{margin-top:auto;display:flex;gap:18px;flex-wrap:wrap;font-weight:700}
+.prod.custom{background:var(--deep);color:#fff;border:0}
+.prod.custom p,.prod.custom ul{color:#d5e7f2}
+.prod.custom .for{color:#9fc7de}
+.prod.custom a{color:var(--sun)}
+.alt{background:var(--soft)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.why div{background:#fff;border-radius:18px;padding:22px}
+.why b{display:block;font-size:18px;margin-bottom:4px}
+.why p{margin:0;color:#2d3140;font-size:16px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;padding:0;list-style:none;margin:28px 0 0}
+.steps li{border-left:4px solid var(--sun);padding:4px 0 4px 16px}
+.steps li::before{counter-increment:s;content:"Step " counter(s);display:block;color:var(--blue);font-weight:800;font-size:14px}
 .steps b{display:block;font-size:18px}
-.alt{background:#f7fafc}
 details{border-bottom:1px solid var(--line);padding:16px 0}
 details summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
 details summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1}
 details[open] summary::after{content:"–"}
 details p{margin:10px 0 0;color:#2d3140;max-width:760px}
-.contact{background:var(--blue);color:#fff;border-radius:22px;padding:40px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
-.contact h2{color:#fff}
-.contact p{margin:0 0 8px;color:#e6f2f9}
-.contact a{color:#fff;font-weight:700}
-.contact .btn.primary{background:var(--sun);color:var(--ink)}
-.contact ul{list-style:none;padding:0;margin:0}
-.contact li{margin:0 0 10px}
-@media(max-width:720px){.contact{grid-template-columns:1fr;padding:28px}}
-.early{display:inline-block;background:#fff;border:1px solid var(--line);border-left:5px solid var(--sun);border-radius:12px;padding:10px 16px;margin:0 0 22px;font-size:15px;color:#2d3140}
-form.interest{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;max-width:820px}
+form.interest{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:#fff;border-radius:22px;padding:28px;max-width:860px;box-shadow:0 10px 30px rgba(0,60,100,.08)}
 form.interest label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:15px}
 form.interest .full{grid-column:1/-1}
-form.interest input,form.interest select,form.interest textarea{font:inherit;font-weight:500;padding:11px 12px;border:1.5px solid #c5d7e2;border-radius:10px;background:#fff;color:var(--ink)}
+form.interest input,form.interest select,form.interest textarea{font:inherit;font-size:16px;font-weight:500;padding:11px 12px;border:1.5px solid #c5d7e2;border-radius:10px;background:#fff;color:var(--ink)}
 form.interest input:focus,form.interest select:focus,form.interest textarea:focus{outline:2px solid var(--blue);border-color:var(--blue)}
-form.interest button{cursor:pointer;font-family:inherit;background:none}
-form.interest button.primary{background:var(--blue);border:0}
+form.interest .btn.ghost{color:var(--blue)}
 .formbtns{display:flex;gap:12px;flex-wrap:wrap}
 .small{font-size:13px;color:var(--grey);margin:0}
 @media(max-width:620px){form.interest{grid-template-columns:1fr;padding:20px}}
+.contact{background:var(--blue);color:#fff;border-radius:24px;padding:40px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px}
+.contact h2{color:#fff}
+.contact p{margin:0 0 8px;color:#e6f2f9}
+.contact a{color:#fff;font-weight:700}
+.contact ul{list-style:none;padding:0;margin:0}
+.contact li{margin:0 0 10px}
+@media(max-width:720px){.contact{grid-template-columns:1fr;padding:28px}}
 footer{padding:30px 0 40px;color:var(--grey);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 footer a{color:var(--grey)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="/"><img src="assets/logo.svg" alt="" width="34" height="34">Kerja Senang</a>
-  <nav><a href="#ejen-desk">Ejen Desk</a><a href="#kerja-desk">Kerja Desk</a><a href="#custom">Custom systems</a><a href="#faq">FAQ</a><a class="cta" href="https://wa.me/60184014027?text=Hi%20Kerja%20Senang">WhatsApp us</a></nav>
+  <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="34" height="34">Kerja Senang</a>
+  <nav><a href="#products">Products</a><a href="#custom">Custom systems</a><a href="#about">About</a><a href="#faq">FAQ</a><a class="cta" href="#interest">Register interest</a></nav>
 </div></header>
 
 <main>
-<section class="hero"><div class="wrap">
-  <p class="early"><b>Early stage:</b> we haven't launched yet. We're testing with our first agents and businesses now. <a href="#interest">Register your interest</a> and we'll contact you first.</p>
-  <h1>Simple work apps for <span>property agents</span> and small businesses</h1>
-  <p class="lead">Kerja Senang is a small software business in Penang, Malaysia. We make easy apps that replace messy Excel sheets, WhatsApp chats and notebooks, so you spend less time on admin and more time closing deals.</p>
-  <div class="actions">
-    <a class="btn primary" href="#interest">Register interest</a>
-    <a class="btn ghost" href="#ejen-desk">See Ejen Desk</a>
+<section class="hero" style="padding:0"><div class="wrap">
+  <div>
+    <span class="early"><b>Early stage</b> We haven't launched yet. Join the first users.</span>
+    <h1>Work made easy.</h1>
+    <p class="lead">Kerja Senang is a small software company in Penang, Malaysia. We make simple apps that take the admin off your hands, for property agents, service businesses, insurance staff, salespeople and small business owners.</p>
+    <div class="actions">
+      <a class="btn primary" href="#products">See our products</a>
+      <a class="btn ghost" href="#interest">Register interest</a>
     </div>
-  <p class="bm">Kerja jadi senang: aplikasi mudah untuk ejen hartanah dan perniagaan kecil. · 工作，轻松搞定：为房产经纪和小企业打造的简单应用。</p>
-</div></section>
-
-<section id="ejen-desk"><div class="wrap">
-  <h2>What we make</h2>
-  <p class="sub">Three things, all built in Penang, all in plain language, all working on your phone.</p>
-  <div class="cards">
-    <article class="card">
-      <span class="tag">For property agents</span>
-      <h3>Ejen Desk</h3>
-      <p>The back office for real estate agents (REN) in Malaysia. Built with Penang agents, condos first.</p>
-      <ul>
-        <li>Upload your owner master list from Excel and call it condo by condo</li>
-        <li>Log each call: for sale, for rent, own stay, not interested, rented out</li>
-        <li>Listings with owners' move-in terms and one-tap tenant quotation</li>
-        <li>Rentals: rent due, renewal notice and tenancy-end countdowns</li>
-        <li>Documents filed by unit: agreements, receipts, bills</li>
-        <li>Customers, viewings, tasks and calendar; English and 中文</li>
-      </ul>
-      <p><b>Early access:</b> free while we test with agents. A free plan stays after launch.</p>
-      <div class="links"><a href="/ejen-desk-demo/">Try the demo →</a><a href="#interest">Join early access</a></div>
-    </article>
-    <article class="card" id="kerja-desk">
-      <span class="tag">For service businesses</span>
-      <h3>Kerja Desk</h3>
-      <p>One desk for aircond, cleaning and repair companies.</p>
-      <ul>
-        <li>Today's jobs and who is doing what</li>
-        <li>New enquiries so you never miss a job</li>
-        <li>Quotes, invoices and unpaid reminders</li>
-        <li>Every customer's service history in one place</li>
-      </ul>
-      <p><b>Early access.</b> WhatsApp us to try it with your team.</p>
-      <div class="links"><a href="https://wa.me/60184014027?text=Hi%2C%20I%27d%20like%20to%20try%20Kerja%20Desk">Ask about Kerja Desk →</a></div>
-    </article>
-    <article class="card" id="custom">
-      <span class="tag">For any small business</span>
-      <h3>Custom systems</h3>
-      <p>A simple app made around how <i>your</i> business already works: customers, orders or jobs, stock, reminders and reports in one place.</p>
-      <ul>
-        <li>Plain-words plan before we start, so you know what you get</li>
-        <li>Staff log in on phone or laptop</li>
-        <li>We load your data and train your team</li>
-        <li>Backups, fixes and small changes after go-live</li>
-      </ul>
-      <p><b>Start with a free 30-minute chat.</b></p>
-      <div class="links"><a href="https://wa.me/60184014027?text=Hi%2C%20I%27d%20like%20a%20free%2030-minute%20chat%20about%20a%20system">Book a free chat →</a></div>
-    </article>
+    <p class="langs">Kerja jadi senang · 工作，轻松搞定 · English, Bahasa Malaysia, 中文</p>
   </div>
+  <div class="stack" aria-hidden="true" id="stack"></div>
+</div>
+<svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C240 10 480 10 720 50 S1200 90 1440 50 V90 H0Z" fill="#fff"/><path d="M0 40 C240 2 480 2 720 40 S1200 78 1440 40" stroke="#F9C74F" stroke-width="5" fill="none"/></svg>
+</section>
+
+<section id="products"><div class="wrap">
+  <h2>Our products</h2>
+  <p class="sub">One company, a family of simple apps. Each one works on your phone, needs no app store, and is made with the people who use it.</p>
+  <div class="products" id="prodGrid"></div>
 </div></section>
 
-<section class="alt"><div class="wrap">
-  <h2>How we work</h2>
-  <p class="sub">No tech talk needed from you.</p>
+<section class="alt" id="about"><div class="wrap">
+  <h2>Why Kerja Senang</h2>
+  <p class="sub">"Kerja senang" means easy work. That's the whole idea.</p>
+  <div class="why">
+    <div><b>Made with real users</b><p>Every app starts from how people in Penang actually work, then gets shaped by their feedback.</p></div>
+    <div><b>Phone first, no app store</b><p>Open a link, add it to your home screen. Works on Android, iPhone and laptop.</p></div>
+    <div><b>Your data stays yours</b><p>Only you see your records. Ask for a full copy any time. We never sell data.</p></div>
+    <div><b>Local help on WhatsApp</b><p>Questions or changes? WhatsApp us in English, BM or 中文.</p></div>
+  </div>
+  <h2 style="margin-top:56px;font-size:clamp(24px,3vw,32px)">How a custom system works</h2>
   <ol class="steps">
-    <li><b>Chat</b>Tell us how you work today, 30 to 60 minutes.</li>
+    <li><b>Chat</b>Tell us how you work today, 30 to 60 minutes, free.</li>
     <li><b>Plan</b>We write it on one page in plain words.</li>
-    <li><b>Build and test</b>We build it and test it with sample data first.</li>
-    <li><b>Go live</b>We load your data, set up logins and train your team. Then we stay on WhatsApp.</li>
+    <li><b>Build and test</b>We build it and test with sample data first.</li>
+    <li><b>Go live</b>We load your data, train your team, then stay on WhatsApp.</li>
   </ol>
 </div></section>
 
 <section id="faq"><div class="wrap">
   <h2>Questions people ask us</h2>
-  <p class="sub">Real questions from agents and business owners we talk to.</p>
-  <details><summary>What is Ejen Desk?</summary><p>Ejen Desk is a phone app for property agents in Malaysia. It keeps your condo call lists, owners, listings, rentals, tenancy dates, documents, customers and tasks in one place. It works in English and Chinese.</p></details>
-  <details><summary>Is Ejen Desk free?</summary><p>Ejen Desk is in early access and free while we test it with agents. After launch there will be a free plan and a paid Pro plan with no limits. Your data is never locked if you stop paying.</p></details>
-  <details><summary>Can I upload my owner master list from Excel?</summary><p>Yes. Upload an Excel or CSV file. Only two columns are needed: unit number and owner phone. Condo name, rooms and price are optional. Ejen Desk groups the list by condo for you.</p></details>
-  <details><summary>Does Ejen Desk remind me when a tenancy is ending?</summary><p>Yes. For each rental it counts down to the next rent date, the renewal notice date and the tenancy end date, and shows them on your Today screen.</p></details>
-  <details><summary>Do I need to install anything?</summary><p>No app store is needed. Open the link in your phone browser and add it to your home screen. It also works on a laptop.</p></details>
-  <details><summary>Does Ejen Desk post listings to property portals?</summary><p>No. Ejen Desk is your private back office. Keep using PropertyGuru, iProperty or Mudah for advertising; Ejen Desk keeps the work behind the scenes organised.</p></details>
-  <details><summary>Can Kerja Senang build a system for my business?</summary><p>Yes. We build simple custom systems for small businesses in Malaysia. It starts with a free 30-minute chat, then a one-page plan in plain words, then we build, test, load your data and train your team. We look after it after go-live.</p></details>
-  <details><summary>Has Kerja Senang launched yet?</summary><p>Not yet. We are at an early stage, testing with our first property agents and small businesses in Penang. Register your interest below or WhatsApp us and we will contact you first.</p></details>
-  <details><summary>Where is Kerja Senang based?</summary><p>Penang, Malaysia. We work with businesses across Malaysia and reply in English, Bahasa Malaysia or Chinese.</p></details>
+  <p class="sub">Short answers to what agents and business owners ask most.</p>
+  <div id="faqList"></div>
 </div></section>
 
 <section id="interest" class="alt"><div class="wrap">
   <h2>Register your interest</h2>
-  <p class="sub">We haven't launched yet. Leave your details and we'll contact you when there's a spot for you. Pressing the button opens WhatsApp with your details filled in, so you just press send.</p>
+  <p class="sub">We haven't launched yet. Tell us which product you'd like and we'll contact you first. The button opens WhatsApp with your details filled in, so you just press send.</p>
   <form class="interest" id="interestForm">
-    <label>Your name<input name="name" required autocomplete="name"></label>
-    <label>Phone (WhatsApp)<input name="phone" type="tel" required autocomplete="tel" placeholder="01x-xxx xxxx"></label>
-    <label>I'm interested in
-      <select name="what">
-        <option>Ejen Desk (property agent app)</option>
-        <option>Kerja Desk (service business app)</option>
-        <option>A custom system for my business</option>
-        <option>Not sure yet</option>
-      </select>
-    </label>
-    <label>Business or agency name (optional)<input name="biz" autocomplete="organization"></label>
-    <label class="full">Anything you'd like us to know (optional)<textarea name="note" rows="3" placeholder="e.g. I'm an agent in Bayan Lepas with 3 condo master lists"></textarea></label>
+    <label>Your name<input id="f-name" name="name" required autocomplete="name"></label>
+    <label>Phone (WhatsApp)<input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="01x-xxx xxxx"></label>
+    <label>I'm interested in<select id="f-what" name="what"></select></label>
+    <label>Business or agency name (optional)<input id="f-biz" name="biz" autocomplete="organization"></label>
+    <label class="full">Anything you'd like us to know (optional)<textarea id="f-note" name="note" rows="3" placeholder="e.g. I'm an agent in Bayan Lepas with 3 condo master lists"></textarea></label>
     <div class="full formbtns">
-      <button class="btn primary" type="submit">Send by WhatsApp</button>
+      <button class="btn blue" type="submit">Send by WhatsApp</button>
       <button class="btn ghost" type="button" id="byEmail">Send by email instead</button>
     </div>
-    <p class="full small">We only use your details to reply to you. See our <a href="/privacy.html">privacy policy</a>.</p>
+    <p class="full small">We only use your details to reply to you. See our <a href="privacy.html">privacy policy</a>.</p>
   </form>
 </div></section>
 
@@ -283,7 +244,7 @@ footer a{color:var(--grey)}
     <div>
       <h2>Talk to us</h2>
       <p>WhatsApp is fastest. We reply in English, Bahasa Malaysia or 中文.</p>
-      <p style="margin-top:18px"><a class="btn primary" href="https://wa.me/60184014027?text=Hi%20Kerja%20Senang">WhatsApp 018-401 4027</a></p>
+      <p style="margin-top:18px"><a class="btn primary" style="color:var(--ink)" href="https://wa.me/60184014027?text=Hi%20Kerja%20Senang">WhatsApp 018-401 4027</a></p>
     </div>
     <ul>
       <li>Email: <a href="mailto:kerjasenang.my@gmail.com">kerjasenang.my@gmail.com</a></li>
@@ -298,24 +259,75 @@ footer a{color:var(--grey)}
 
 <footer><div class="wrap">
   <span>© 2026 Kerja Senang · Penang, Malaysia · Work made easy</span>
-  <span><a href="/privacy.html">Privacy policy</a></span>
+  <span><a href="privacy.html">Privacy policy</a></span>
 </div></footer>
+
 <script>
-(function(){
-  var f=document.getElementById('interestForm');
-  function msg(){
-    var d=new FormData(f);
-    var t='Hi Kerja Senang, I would like to register my interest.\n\nName: '+d.get('name')+'\nPhone: '+d.get('phone')+'\nInterested in: '+d.get('what');
-    if(d.get('biz'))t+='\nBusiness/agency: '+d.get('biz');
-    if(d.get('note'))t+='\nNote: '+d.get('note');
-    return t;
-  }
-  f.addEventListener('submit',function(e){e.preventDefault();window.open('https://wa.me/60184014027?text='+encodeURIComponent(msg()),'_blank');});
-  document.getElementById('byEmail').addEventListener('click',function(){
-    if(!f.reportValidity())return;
-    location.href='mailto:kerjasenang.my@gmail.com?subject='+encodeURIComponent('Register interest')+'&body='+encodeURIComponent(msg());
-  });
-})();
+{
+const icons={
+  home:'<path d="M4 11 12 4l8 7v9H4z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+  tools:'<path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>',
+  shield:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+  wallet:'<rect x="3" y="6" width="18" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16 12.5h2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M6 6V5a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2.2"/>',
+  car:'<path d="M4 15v-3l2-5h12l2 5v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><rect x="3" y="12" width="18" height="5" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="7.5" cy="18" r="1.6" fill="currentColor"/><circle cx="16.5" cy="18" r="1.6" fill="currentColor"/>',
+  build:'<rect x="3" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="13" y="3" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="3" y="13" width="8" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M17 14v6M14 17h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
+};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg>`;
+const products=[
+  {id:'ejen-desk',name:'Ejen Desk',short:'Property agents',for:'For property agents (REN)',icon:'home',bg:'#E5F1F7',fg:'#0077B6',status:'live',
+   desc:'The back office for property agents in Malaysia. Built with Penang agents, condos first.',
+   points:['Owner master lists from Excel, called condo by condo','Listings, owners and one-tap tenant quotations','Rent, renewal and tenancy-end countdowns','Documents filed by unit; English and 中文'],
+   links:[['Try the demo →','ejen-desk-demo/'],['Join early access','#interest']]},
+  {id:'kerja-desk',name:'Kerja Desk',short:'Service businesses',for:'For service businesses',icon:'tools',bg:'#FFF3D1',fg:'#9a6b00',status:'live',
+   desc:'One desk for aircond, cleaning and repair companies.',
+   points:["Today's jobs and who is doing what",'New enquiries, so you never miss a job','Quotes, invoices and payment reminders','Every customer\u2019s service history'],
+   links:[['Ask about Kerja Desk →','#interest']]},
+  {id:'quote-bot',name:'Renewal Quote Bot',short:'Insurance renewals',for:'For insurance agents and renewal staff',icon:'shield',bg:'#E3F4EA',fg:'#1d6b3a',status:'live',
+   desc:'Prepares insurance renewal quotations in seconds instead of minutes.',
+   points:['Fill in the policy details once','Get a clean quotation ready for WhatsApp','See which customers are due for renewal','Less typing, fewer mistakes'],
+   links:[['Ask about the quote bot →','#interest']]},
+  {id:'duit-tracker',name:'Duit Tracker',short:'Money and business',for:'For personal money and small businesses',icon:'wallet',bg:'#F1E9FB',fg:'#6b3fb0',status:'soon',
+   desc:'Track money in and out, with separate personal and business sides.',
+   points:['Personal: spending, income and budgets','Business: costings, expenses and earnings','Cost calculator and quick quotations','See your profit at a glance'],
+   links:[['Get notified →','#interest']]},
+  {id:'sales-desk',name:'Sales Desk',short:'Car and sales advisors',for:'For car sales advisors and salespeople',icon:'car',bg:'#FDE8E4',fg:'#b0402a',status:'soon',
+   desc:'Quote faster and follow up every lead, for car sales and other sales jobs.',
+   points:['Price, loan and monthly instalment calculator','Quotations to send on WhatsApp','Customer list with follow-up reminders','Test drives, bookings and deliveries'],
+   links:[['Get notified →','#interest']]},
+  {id:'custom',name:'Custom systems',for:'For any small business',icon:'build',bg:'rgba(255,255,255,.12)',fg:'#F9C74F',status:'',cls:'custom',
+   desc:'Need something we don\u2019t have yet? We build simple systems around how your business already works.',
+   points:['Plain-words plan before we start','We load your data and train your team','Backups, fixes and changes after go-live'],
+   links:[['Book a free 30-minute chat →','https://wa.me/60184014027?text=Hi%2C%20I%27d%20like%20a%20free%2030-minute%20chat%20about%20a%20system']]}
+];
+const st={live:['Early access','live'],soon:['Coming soon','soon']};
+document.getElementById('prodGrid').innerHTML=products.map(p=>`
+  <article class="prod ${p.cls||''}" id="${p.id}">
+    ${p.status?`<span class="status ${st[p.status][1]}">${st[p.status][0]}</span>`:''}
+    <div class="head"><span class="ic" style="background:${p.bg};color:${p.fg}">${svg(p.icon)}</span><div><h3>${p.name}</h3><p class="for">${p.for}</p></div></div>
+    <p>${p.desc}</p>
+    <ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="links">${p.links.map(([t,h])=>`<a href="${h}">${t}</a>`).join('')}</div>
+  </article>`).join('');
+document.getElementById('stack').innerHTML=products.slice(0,5).map((p,i)=>`
+  <div class="tile t${i+1}"><span class="ic" style="background:${p.bg};color:${p.fg}">${svg(p.icon)}</span><div><b>${p.name}</b><small>${p.short}</small></div></div>`).join('');
+document.getElementById('f-what').innerHTML=products.map(p=>`<option>${p.name}</option>`).join('')+'<option>Not sure yet</option>';
+const faq=[
+  ['What is Kerja Senang?','Kerja Senang is a small software company in Penang, Malaysia. We make simple work apps (Ejen Desk, Kerja Desk, Renewal Quote Bot, Duit Tracker and Sales Desk) and build custom systems for small businesses.'],
+  ['Has Kerja Senang launched yet?','Not yet. We are at an early stage, testing with our first users in Penang. Register your interest below or WhatsApp us and we will contact you first.'],
+  ['What is Ejen Desk?','Ejen Desk is a phone app for property agents in Malaysia. It keeps condo call lists, owners, listings, rentals, tenancy dates, documents, customers and tasks in one place, in English or Chinese.'],
+  ['Can I upload my owner master list from Excel?','Yes. Only two columns are needed: unit number and owner phone. Ejen Desk groups the list by condo for you.'],
+  ['Do I need to install anything?','No app store is needed. Open the link in your phone browser and add it to your home screen. It also works on a laptop.'],
+  ['Is my data safe?','Each user only sees their own records, data is backed up, and you can ask for a full copy of your data at any time. We never sell your data.'],
+  ['Can Kerja Senang build a system for my business?','Yes. It starts with a free 30-minute chat, then a one-page plan in plain words, then we build, test, load your data and train your team. We look after it after go-live.'],
+  ['Where is Kerja Senang based?','Penang, Malaysia. We work with people across Malaysia and reply in English, Bahasa Malaysia or Chinese.']
+];
+document.getElementById('faqList').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const f=document.getElementById('interestForm');
+const msg=()=>{const d=new FormData(f);let t='Hi Kerja Senang, I would like to register my interest.\n\nName: '+d.get('name')+'\nPhone: '+d.get('phone')+'\nInterested in: '+d.get('what');if(d.get('biz'))t+='\nBusiness/agency: '+d.get('biz');if(d.get('note'))t+='\nNote: '+d.get('note');return t;};
+f.addEventListener('submit',e=>{e.preventDefault();window.open('https://wa.me/60184014027?text='+encodeURIComponent(msg()),'_blank');});
+document.getElementById('byEmail').addEventListener('click',()=>{if(!f.reportValidity())return;location.href='mailto:kerjasenang.my@gmail.com?subject='+encodeURIComponent('Register interest')+'&body='+encodeURIComponent(msg());});
+document.querySelectorAll('a[href="#interest"]').forEach(a=>a.addEventListener('click',()=>{const card=a.closest('.prod');if(card)document.getElementById('f-what').value=card.querySelector('h3').textContent;}));
+}
 </script>
 </body>
 </html>
