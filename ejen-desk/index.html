@@ -293,6 +293,18 @@ textarea.in{min-height:84px;resize:vertical}
 .skbtn{margin-left:8px;display:inline-flex;align-items:center;gap:6px;border:0;background:rgb(255 255 255/.16);color:var(--railink);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
 .rail .skbtn{margin:0 0 6px;justify-content:center;background:rgb(127 127 127/.18)}
 .skbtn{white-space:nowrap}
+/* feat-css */
+.walist a.item{text-decoration:none;color:inherit}
+.walist .t small{white-space:normal;display:block;line-height:1.4;margin-top:2px}
+.tplbox{border:1px solid var(--line,#ddd);border-radius:12px;padding:10px;margin:10px 0;display:grid;gap:6px}
+.tplbox textarea{resize:vertical;font:inherit}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:12px 0}
+.cf label.f{margin-top:0;min-height:2.6em;display:flex;align-items:flex-end}
+.calrow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line,#eee);flex-wrap:wrap}
+.calrow .t{flex:1;min-width:150px;display:flex;flex-direction:column}
+.calrow .dot{width:10px;height:10px;border-radius:50%;flex:none}
+@media (max-width:340px){.cgrid{grid-template-columns:1fr}}
+/* feat-css-end */
 /* ---- real app additions ---- */
 button.who{border:0;background:rgb(255 255 255/.16);color:var(--railink);border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:36px;max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .btn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,var(--line))}
@@ -361,6 +373,11 @@ details.danger summary{cursor:pointer;color:var(--red);font-weight:600;margin-to
 <script id="ejen-i18n">
 /* Simplified Chinese for Ejen Desk. Keys are English; {d}=date, {m}=month, {0},{1}=numbers. */
 window.EJEN_ZH={
+// WhatsApp templates, rental calculator, add to calendar (Dec 2026)
+"Pick a message. WhatsApp opens with it typed in, so you only press Send.":"选择一条信息。WhatsApp 会自动填好内容，您只需按发送。","Blank message":"空白信息","Open the chat with nothing typed":"打开聊天，不预填内容","Back":"返回","Edit my templates":"编辑我的模板","My WhatsApp templates":"我的 WhatsApp 模板","These words fill in by themselves:":"这些字会自动填入：","Move up":"上移","Delete":"删除","Add template":"添加模板","Save templates":"保存模板","Templates saved":"模板已保存","New template":"新模板","First contact":"首次联系","Follow up":"跟进","Viewing confirmation":"看房确认","Price check":"询价","Rented out check":"出租状况确认","Units for a client":"给客户推荐单位","Rent reminder (tenant)":"租金提醒（租客）",
+"Rental calculator":"租金计算器","Owner's terms":"屋主条件","On the message (optional)":"信息上显示（可选）","Key in what the owner wants. Copy the breakdown and paste it to your tenant on WhatsApp.":"输入屋主的要求，复制明细后粘贴到 WhatsApp 发给租客。","Fill from a listing (optional)":"从房源填入（可选）","Not linked to a listing":"不关联房源","Unit or condo":"单位或公寓","Tenancy length":"租期","{0} year":"{0} 年","{0} years":"{0} 年","Security deposit (months)":"押金（月）","Utility deposit (months)":"水电押金（月）","Advance rental (months)":"预付租金（月）","Access card / key deposit (RM)":"门卡/钥匙押金 (RM)","Tenancy agreement fee (RM)":"租约费 (RM)","Agreement fee paid by":"租约费支付方","Stamp duty (RM)":"印花税 (RM)","Stamp duty paid by":"印花税支付方","Key in the monthly rent to see the breakdown.":"输入月租以查看明细。","Breakdown copied. Paste it into WhatsApp.":"明细已复制。粘贴到 WhatsApp。","Key in the monthly rent first":"请先输入月租",
+"Stamp duty estimate: {0} for every {1} of yearly rent above {2} ({3} year), {4} ({5} to {6} years), plus {7} for the copy. Stamping is self-assessed on MyTax, so check before you collect.":"印花税估算：年租超过 {2} 的部分，每 {1} 收 {0}（{3} 年租约），{5} 至 {6} 年为 {4}，另加副本费 {7}。印花税在 MyTax 自行评估，收取前请核对。",
+"Add to my calendar":"加入我的日历","{d}. Google opens Google Calendar. iPhone adds it to the Calendar app (also works with Outlook).":"{d}。Google 会打开 Google 日历；iPhone 会加入手机日历（Outlook 也可用）。","Add all {0} to iPhone calendar":"全部 {0} 项加入 iPhone 日历","Next {0} days at once":"一次加入未来 {0} 天","One file with every viewing, task, follow-up, rent and tenancy date from today. Open it on your iPhone or import it into Google Calendar.":"一个文件包含从今天起的所有看房、任务、跟进、租金和租约日期。在 iPhone 打开，或导入 Google 日历。","Add next {0} days":"加入未来 {0} 天","Events you add are copies. If you change a date in Ejen Desk later, add it again.":"加入的活动是副本。之后在 Ejen Desk 更改日期，请重新加入。","Nothing on this day.":"这天没有安排。","Nothing to add":"没有可加入的项目","{0} events ready. Open the file to add them to your calendar.":"{0} 项已准备好。打开文件即可加入日历。","{0} event ready. Open the file to add them to your calendar.":"{0} 项已准备好。打开文件即可加入日历。","Calendar file saved. Open it to add the events.":"日历文件已保存。打开即可加入活动。",
 // navigation and shell
 "Today":"今天","Calendar":"日历","Call lists":"致电名单","Calls":"致电","Listings":"房源","Customers":"客户","Clients":"客户","Rentals":"租赁","Documents":"文件","Docs":"文件","Theme":"主题","Account":"账户","Ejen Desk":"Ejen Desk",
 "Demo with made-up sample data.":"演示版，资料均为虚构。","Changes stay on this screen until you reload.":"更改只保留到重新加载页面为止。",
@@ -614,7 +631,7 @@ const tstate=t=>{const cur=t.led[t.led.length-1];if(overdueOf(t).length)return['
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
 const ic={call:'<svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',wa:'<svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg>',up:'<svg viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>',plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>'};
 const waNum=p=>{let d=p.replace(/\D/g,'');if(d.startsWith('0'))d='6'+d;return d};
-const contactBtns=c=>`<div class="row"><a class="btn call" href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}" data-a="log" data-id="${c.id}" data-t="call">${ic.call}Call</a><a class="btn wa" href="https://wa.me/${waNum(c.phone)}" target="_blank" rel="noopener" data-a="log" data-id="${c.id}" data-t="wa">${ic.wa}WhatsApp</a></div>`;
+const contactBtns=c=>`<div class="row"><a class="btn call" href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}" data-a="log" data-id="${c.id}" data-t="call">${ic.call}Call</a><button class="btn wa" data-a="wapick" data-id="${c.id}" data-ph="${esc(c.phone)}">${ic.wa}WhatsApp</button></div>`;
 
 /* ---------- views ---------- */
 const V={};
@@ -703,7 +720,7 @@ const taskBoard=()=>{const tk=S.tasks.filter(k=>!k.done);const gs=[['Late','var(
  ${(()=>{const n=tk.filter(k=>k.due&&diff(k.due)>7).length;return n?`<p class="note">${n} more task${n>1?'s':''} later on. They show here a week before they're due, and on each listing or customer.</p>`:''})()}
  ${taskAdd()}`};
 const matchUnits=k=>S.units.filter(u=>u.deal===(k.kind==='Buyer'?'Sale':'Rent')&&!['Rented','Sold'].includes(u.status)&&(!k.budget||u.price<=k.budget)&&(!k.beds||u.beds>=k.beds));
-V.customers=()=>`<div class="head"><div><h1>Customers</h1><p class="sub">Tenants and buyers you're finding a home for.</p></div><button class="btn pri" data-a="newcust">${ic.plus}Add customer</button></div>
+V.customers=()=>`<div class="head"><div><h1>Customers</h1><p class="sub">Tenants and buyers you're finding a home for.</p></div><div class="row"><button class="btn" data-a="calc">${ic.calc}Rental calculator</button><button class="btn pri" data-a="newcust">${ic.plus}Add customer</button></div></div>
  <ul class="list">${S.custs.map(k=>{const nt=S.tasks.filter(t=>!t.done&&t.ref&&t.ref.type==='cust'&&t.ref.id===k.id).sort(byDue)[0];const m=matchUnits(k).length;return `<li><button class="item" data-a="cust" data-id="${k.id}"><span class="av">${esc(ini(k.name)||'?')}</span><span class="t"><b>${esc(k.name)}</b><small>${esc(k.kind==='Buyer'?'Buying':'Renting')} · ${esc(k.want)} · ${k.budget?priceTxt({deal:k.kind==='Buyer'?'Sale':'Rent',price:k.budget}):'no budget yet'}</small>${nt?`<small style="color:${nt.due&&diff(nt.due)<0?'var(--red)':'var(--ink)'}">Next: ${esc(nt.text)}${nt.due?' · '+rel(nt.due):''}</small>`:''}</span><span class="r">${pill(k.kind,k.kind==='Buyer'?'var(--green)':'var(--blue)')}<br><span class="nw">${m} match${m===1?'':'es'}</span></span></button></li>`}).join('')}</ul>`;
 const custSheet=id=>()=>{const k=custOf(id);const m=matchUnits(k);
  return `<h2>${esc(k.name)}</h2><p class="sub">${esc(k.kind==='Buyer'?'Buyer':'Tenant')} · ${esc(k.phone||'No phone')}</p>${k.phone?contactBtns({id:'',phone:k.phone}):''}
@@ -728,7 +745,7 @@ V.listings=()=>{
   return `<button class="btn sm" data-a="lcondo" data-id="" style="margin-bottom:14px">← All condos</button><div class="head"><div><h1>${esc(S.lc)}</h1><p class="sub">${esc(area)} · ${inC.length} listing${inC.length===1?'':'s'}</p></div><button class="btn pri" data-a="newunit" data-v="${esc(S.lc)}">${ic.plus}Add unit here</button></div>${chips}${l.length?`<div class="grid">${l.map(unitCard).join('')}</div>`:'<p class="empty">No listings here match this filter.</p>'}`}
  const q=S.lq.toLowerCase().trim();
  const gs=[...new Set(S.units.map(lcondo))].sort().map(n=>({n,all:S.units.filter(u=>lcondo(u)===n),m:us.filter(u=>lcondo(u)===n)})).filter(g=>g.m.length&&(!q||(g.n+' '+g.all[0].area).toLowerCase().includes(q)));
- return `<div class="head"><div><h1>Listings</h1><p class="sub">${S.units.filter(fl.open).length} units on the market in ${new Set(S.units.map(lcondo)).size} condos</p></div><div class="row">${seg}<button class="btn pri" data-a="newunit">${ic.plus}Add unit</button></div></div>
+ return `<div class="head"><div><h1>Listings</h1><p class="sub">${S.units.filter(fl.open).length} units on the market in ${new Set(S.units.map(lcondo)).size} condos</p></div><div class="row">${seg}<button class="btn" data-a="calc">${ic.calc}Rental calculator</button><button class="btn pri" data-a="newunit">${ic.plus}Add unit</button></div></div>
  <input class="search" id="lq" type="search" placeholder="Search condo or area" value="${esc(S.lq)}" aria-label="Search condos">${chips}
  ${gs.length?`<div class="grid">${gs.map(g=>{const c=k=>g.all.filter(fl[k]).length,rents=g.all.filter(u=>u.deal==='Rent'&&fl.open(u)).map(u=>u.price);const bits=[c('Rent')&&rents.length&&`${rents.length} for rent`,g.all.filter(u=>u.deal==='Sale'&&fl.open(u)).length&&`${g.all.filter(u=>u.deal==='Sale'&&fl.open(u)).length} for sale`,c('soon')&&`${c('soon')} available soon`,g.all.filter(u=>!fl.open(u)).length&&`${g.all.filter(u=>!fl.open(u)).length} rented or sold`].filter(Boolean);
   return `<button class="card unit" data-a="lcondo" data-id="${esc(g.n)}"><span class="art">${purl(g.all[0].photos[0])?`<img src="${purl(g.all[0].photos[0])}" alt="" style="width:100%;height:100%;object-fit:cover">`:art(g.all[0])}</span><span class="b"><span class="row" style="justify-content:space-between"><b class="price" style="font-size:19px">${esc(g.n)}</b><span class="pill" style="--c:var(--pri)">${g.all.length} listing${g.all.length===1?'':'s'}</span></span><small>${esc(g.all[0].area)}</small><small style="color:var(--ink)">${bits.join(' · ')}</small>${rents.length?`<small>Rent ${rm(Math.min(...rents))}${rents.length>1&&Math.max(...rents)!==Math.min(...rents)?' to '+rm(Math.max(...rents)):''} a month</small>`:''}</span></button>`}).join('')}</div>`:'<p class="empty">No condo matches.</p>'}`};
@@ -750,7 +767,7 @@ V.calendar=()=>{const[y,mo]=S.cm.split('-').map(Number);const off=(new Date(y,mo
  <div class="calbar"><button class="btn sm" data-a="cmon" data-id="-1" aria-label="Previous month">‹</button><h2>${FM[mo-1]} ${y}</h2><button class="btn sm" data-a="cmon" data-id="1" aria-label="Next month">›</button><button class="btn sm" data-a="ctoday">Today</button></div>
  <div class="cal">${cells}</div>
  <div class="legend" style="margin-top:10px">${[['#7a4de6','Viewing'],['var(--pri)','Task'],['#e07b00','Follow-up'],['var(--green)','Rent due'],['var(--amber)','Renewal notice'],['var(--red)','Tenancy ends or late rent'],['#0f7fa8','Unit free soon'],['var(--grey)','Customer move-in']].map(([c,t])=>`<span style="--c:${c}">${t}</span>`).join('')}</div>
- <div class="sec"><h2>${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][pd(S.cd).getDay()]}, ${fd(S.cd)}${S.cd===iso(T)?' (today)':''}</h2><span class="note">${dl.length} item${dl.length===1?'':'s'}</span></div>
+ <div class="sec"><h2>${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][pd(S.cd).getDay()]}, ${fd(S.cd)}${S.cd===iso(T)?' (today)':''}</h2><span class="row"><span class="note">${dl.length} item${dl.length===1?'':'s'}</span><button class="btn sm" data-a="caladd" data-id="${S.cd}">${ic.cal}Add to my calendar</button></span></div>
  ${tks.length?`<ul class="tlist">${tks.map(e=>taskRow(e.task,true)).join('')}</ul>`:''}
  ${oth.length?`<ul class="list" style="margin-top:10px">${oth.map(e=>`<li><button class="item" ${e.a}><span class="dot" style="background:${e.c}"></span><span class="t"><b>${esc(e.t)}</b><small>${esc(e.s)}</small></span></button></li>`).join('')}</ul>`:''}
  ${dl.length?'':'<p class="empty">Nothing on this day yet.</p>'}
@@ -951,6 +968,115 @@ const uploadSheet=()=>`<h2>Upload a master list</h2><p class="sub">Any Excel or 
 const SAMPLE=[['Block','Unit No','Owner','H/P'],['A','03-01','Yap Siew Kim','012-555 3301'],['A','03-02','Mohd Rizal','013-555 7712'],['A','05-07','Leong Mei Fong','016-555 2290'],['A','08-11','Anand Kumar','012-555 6604'],['B','02-04','Teh Poh Choo','017-555 1183'],['B','06-09','Nor Azura','019-555 4420'],['B','11-01','Khor Kean Hin','012-555 9035'],['B','15-10','Ong Lay Kuan','016-555 7741'],['C','04-02','Rahmat Ali','013-555 2268'],['C','09-05','Ch’ng Bee Lean','012-555 5512'],['C','12-12','Murali Das','017-555 8094'],['C','12-12','Murali Das','017-555 8094']];
 const parseCSV=t=>t.split(/\r?\n/).map(l=>{const o=[];let c='',q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===','&&!q){o.push(c);c=''}else c+=ch}o.push(c);return o});
 
+/* feat-start: WhatsApp templates, rental calculator, add to calendar */
+ic.calc='<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg>';
+ic.cal='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v6M9 16h6"/></svg>';
+const agentName=()=>{try{return typeof AG==='function'?AG():'Aisyah Rahman'}catch(e){return 'Aisyah Rahman'}};
+
+/* ---- WhatsApp message templates ---- */
+const DEF_TPL=[
+ {id:'tp1',name:'First contact',text:'Hi {name}, I am {agent}, a registered property agent. May I know if your unit {unit} at {condo} is available for rent or sale? Thank you.'},
+ {id:'tp2',name:'Follow up',text:'Hi {name}, {agent} here again. Just following up on your unit {unit} at {condo}. Is it still available? I have clients looking in this area.'},
+ {id:'tp3',name:'Viewing confirmation',text:'Hi {name}, confirming the viewing for {unit} at {condo}. Please let me know if the time still works for you. Thank you!'},
+ {id:'tp4',name:'Price check',text:'Hi {name}, may I know the latest asking price for {unit} at {condo}? I have a client who is interested.'},
+ {id:'tp5',name:'Rented out check',text:'Hi {name}, is your unit {unit} at {condo} still tenanted? When does the tenancy end? I can help you find the next tenant early.'},
+ {id:'tp6',name:'Mesej pertama (BM)',text:'Hi {name}, saya {agent}, ejen hartanah berdaftar. Boleh saya tahu sama ada unit {unit} di {condo} untuk disewa atau dijual? Terima kasih.'},
+ {id:'tp7',name:'首次联系 (中文)',text:'您好 {name}，我是注册房产经纪 {agent}。请问您在 {condo} 的单位 {unit} 有出租或出售吗？谢谢！'},
+ {id:'tp8',name:'Units for a client',text:'Hi {name}, {agent} here. I found a few units that match what you are looking for. Can I send you the details and photos?'},
+ {id:'tp9',name:'Rent reminder (tenant)',text:'Hi {name}, a friendly reminder that the rent of {price} is due soon. Thank you!'}];
+if(!S.tpls)S.tpls=[];
+const tpls=()=>S.tpls.length?S.tpls:DEF_TPL;
+const digits=p=>String(p||'').replace(/\D/g,'').replace(/^60?/,'');
+const waCtx=(id,ph)=>{const c=S.contacts.find(x=>x.id===id),k=digits(ph);
+ if(c){const o=c.owner&&ownerOf(c.owner);return{phone:c.phone,cid:c.id,name:(o&&o.name)||c.name||'',condo:c.condo||'',unit:c.unitNo||'',price:c.rent?rm(c.rent):c.sale?rm(c.sale):''}}
+ const cu=k&&S.custs.find(x=>digits(x.phone)===k);if(cu)return{phone:ph,cid:'',name:cu.name,condo:cu.area||'',unit:'',price:cu.budget?rm(cu.budget):''};
+ const t=k&&S.ten.find(x=>digits(x.phone)===k);if(t){const u=unitOf(t.unit);return{phone:ph,cid:'',name:t.tenant||'',condo:u?u.condo||'':'',unit:u?u.name.replace(u.condo||'','').trim():'',price:rm(t.rent)}}
+ const o=k&&S.owners.find(x=>digits(x.phone)===k);if(o){const u=S.units.find(x=>x.owner===o.id);return{phone:ph,cid:o.contact||'',name:o.name||'',condo:u?u.condo||'':'',unit:u?u.name.replace(u.condo||'','').trim():'',price:u&&u.price?priceTxt(u):''}}
+ return{phone:ph,cid:id||'',name:'',condo:'',unit:'',price:''}};
+const fillT=(t,x)=>(x.unit||x.condo?t:t.replace(/ ?\{unit\} (at|di) \{condo\}/g,'').replace(/在 \{condo\} 的单位 \{unit\}/g,'的单位')).replace(/\{(\w+)\}/g,(m,k)=>{const v={name:x.name,agent:agentName(),condo:x.condo,unit:x.unit,price:x.price,date:fd(iso(T))}[k];return v===undefined?m:(v||'')}).replace(/[ \t]+([,，.。?？!])/g,'$1').replace(/ {2,}/g,' ').replace(/ at ([,.?])/g,'$1');
+const waHref=(ph,m)=>'https://wa.me/'+waNum(ph)+(m?'?text='+encodeURIComponent(m):'');
+let waPrev=null,TW=null,TWback=null;
+const waSheet=x=>()=>`<h2>WhatsApp ${esc(x.name||x.phone)}</h2><p class="sub">Pick a message. WhatsApp opens with it typed in, so you only press Send.</p>
+ <ul class="list walist">${tpls().map(t=>{const m=fillT(t.text,x);return `<li><a class="item" href="${waHref(x.phone,m)}" target="_blank" rel="noopener" data-a="log" data-id="${x.cid}" data-t="wa"><span class="t"><b>${esc(t.name)}</b><small class="noi18n">${esc(m)}</small></span></a></li>`}).join('')}
+ <li><a class="item" href="${waHref(x.phone)}" target="_blank" rel="noopener" data-a="log" data-id="${x.cid}" data-t="wa"><span class="t"><b>Blank message</b><small>Open the chat with nothing typed</small></span></a></li></ul>
+ <div class="row" style="margin-top:14px">${waPrev?'<button class="btn" data-a="waback">Back</button>':''}<button class="btn" data-a="tpledit">Edit my templates</button></div>`;
+const tplSheet=()=>`<h2>My WhatsApp templates</h2><p class="sub">These words fill in by themselves: <span class="noi18n">{name} {agent} {condo} {unit} {price} {date}</span></p>
+ ${TW.map((t,i)=>`<div class="tplbox"><input class="in" data-tn="${i}" value="${esc(t.name)}" aria-label="Template name"><textarea class="in noi18n" data-tx="${i}" rows="3" aria-label="Message">${esc(t.text)}</textarea><div class="row">${i?`<button class="btn sm" data-a="tplup" data-id="${i}">Move up</button>`:''}<button class="btn sm" data-a="tpldel" data-id="${i}">Delete</button></div></div>`).join('')}
+ <div class="row" style="margin-top:12px"><button class="btn" data-a="tpladd">${ic.plus}Add template</button><button class="btn pri" data-a="tplsave">Save templates</button></div>`;
+const tplRead=()=>TW.forEach((t,i)=>{const n=document.querySelector(`[data-tn="${i}"]`),x=document.querySelector(`[data-tx="${i}"]`);if(n)t.name=n.value;if(x)t.text=x.value});
+const prevCtx=()=>typeof sheetCtx==='undefined'?null:sheetCtx;
+
+/* ---- rental fee calculator ---- */
+S.calc=S.calc||{unit:'',label:'',who:'',rent:'',yrs:1,sec:2,util:0.5,adv:1,access:'',ta:'',taBy:'Tenant',st:'',stBy:'Tenant'};
+const stDuty=(r,y)=>{const per=y<=1?1:y<=3?2:4;return Math.ceil(Math.max(0,r*12-2400)/250)*per+10};
+const byTxt=b=>b==='Owner'?' (owner pays)':b==='Split 50/50'?' (half)':'';
+const calcLines=k=>{const r=+k.rent||0,st=k.st===''?stDuty(r,+k.yrs):+k.st;
+ return[[`Security deposit (${mo(k.sec)})`,r*k.sec],[`Utility deposit (${mo(k.util)})`,r*k.util],[`Advance rental (${mo(k.adv)})`,r*k.adv],['Access card and key deposit',+k.access||0],['Tenancy agreement fee'+byTxt(k.taBy),share(+k.ta||0,k.taBy)],['Stamp duty, estimate'+byTxt(k.stBy),share(r?st:0,k.stBy)]].filter(([l,v])=>v>0||(/owner pays/.test(l)&&r))};
+const calcText=k=>{const r=+k.rent||0,L=calcLines(k),tot=L.reduce((s,x)=>s+x[1],0);return `*Move-in cost${k.label?': '+k.label:''}*\n`+(k.who?`For ${k.who}\n`:'')+`Monthly rent: ${rm(r)} (${+k.yrs===1?'1 year':k.yrs+' years'})\n\n`+L.map(([l,v])=>`${l}: ${rm(v)}`).join('\n')+`\n------------------------\n*Total to move in: ${rm(tot)}*\n\nPrepared by ${agentName()}`};
+const calcOut=()=>{const k=S.calc,L=calcLines(k),tot=L.reduce((s,x)=>s+x[1],0);return +k.rent?`<div class="scroll"><table><tbody>${L.map(([l,v])=>`<tr><td>${esc(l)}</td><td class="n">${rm(v)}</td></tr>`).join('')}</tbody><tfoot><tr><th style="color:var(--ink);font-size:16px;padding-top:14px">Total to move in</th><td class="n" style="font:800 24px 'Inter Tight',sans-serif;padding-top:12px">${rm(tot)}</td></tr></tfoot></table></div>`:'<p class="empty">Key in the monthly rent to see the breakdown.</p>'};
+const calcSheet=()=>{const k=S.calc,rents=S.units.filter(u=>u.deal==='Rent');
+ const n=(f,t,step,ph)=>`<div class="cf"><label class="f" for="cf-${f}">${t}</label><input class="in" id="cf-${f}" data-cf="${f}" type="number" min="0" step="${step}" inputmode="decimal" value="${esc(k[f])}"${ph?` placeholder="${ph}"`:''}></div>`;
+ const by=(f,t)=>`<div class="cf"><label class="f" for="cf-${f}">${t}</label><select class="in" id="cf-${f}" data-cf="${f}">${['Tenant','Owner','Split 50/50'].map(x=>`<option ${x===k[f]?'selected':''}>${x}</option>`).join('')}</select></div>`;
+ return `<h2>Rental calculator</h2><p class="sub">Key in what the owner wants. Copy the breakdown and paste it to your tenant on WhatsApp.</p>
+ ${rents.length?`<label class="f" for="cf-unit">Fill from a listing (optional)</label><select class="in" id="cf-unit" data-cf="unit"><option value="">Not linked to a listing</option>${rents.map(u=>`<option value="${u.id}" ${u.id===k.unit?'selected':''}>${esc(u.name)}</option>`).join('')}</select>`:''}
+ <div class="cgrid">${n('rent','Monthly rent (RM)',50,'e.g. 1800')}
+ <div class="cf"><label class="f" for="cf-yrs">Tenancy length</label><select class="in" id="cf-yrs" data-cf="yrs">${[1,2,3].map(y=>`<option value="${y}" ${+k.yrs===y?'selected':''}>${y===1?'1 year':y+' years'}</option>`).join('')}</select></div></div>
+ <div id="calc-out">${calcOut()}</div>
+ <div class="row" style="margin-top:12px"><button class="btn pri" data-a="calccopy">Copy for WhatsApp</button><button class="btn" data-a="calcreset">Clear</button></div>
+ <h3 style="margin-top:20px">Owner's terms</h3>
+ <div class="cgrid">${n('sec','Security deposit (months)',0.5)}${n('util','Utility deposit (months)',0.5)}${n('adv','Advance rental (months)',0.5)}${n('access','Access card / key deposit (RM)',10,'0')}
+ ${n('ta','Tenancy agreement fee (RM)',10,'0')}${by('taBy','Agreement fee paid by')}
+ ${n('st','Stamp duty (RM)',1,'Auto estimate')}${by('stBy','Stamp duty paid by')}</div>
+ <h3 style="margin-top:16px">On the message (optional)</h3>
+ <div class="cgrid"><div class="cf"><label class="f" for="cf-label">Unit or condo</label><input class="in" id="cf-label" data-cf="label" value="${esc(k.label)}" placeholder="Optional"></div>
+ <div class="cf"><label class="f" for="cf-who">Tenant name</label><input class="in" id="cf-who" data-cf="who" value="${esc(k.who)}" placeholder="Optional"></div></div>
+ <p class="note">Stamp duty estimate: RM1 for every RM250 of yearly rent above RM2,400 (1 year), RM2 (2 to 3 years), plus RM10 for the copy. Stamping is self-assessed on MyTax, so check before you collect.</p>`};
+
+/* ---- add to Google / iPhone calendar ---- */
+const evDay=d=>(evMap()[d]||[]).filter(e=>!(e.task&&e.task.done)).sort((a,b)=>(a.sort||'99')<(b.sort||'99')?-1:1);
+const evInfo=e=>{const t=e.task&&e.task.time?e.task.time:'';const lab=e.task&&e.task.ref&&refLabel(e.task.ref);return{time:t,title:(e.task&&e.task.kind==='viewing'&&!/view/i.test(e.t)?'Viewing: ':'')+e.t,desc:e.s||lab||''}};
+const ymd=d=>d.replace(/-/g,'');
+const nextDay=d=>{const n=pd(d);n.setDate(n.getDate()+1);return iso(n)};
+const endT=t=>{const[h,m]=t.split(':').map(Number);return h>=23?'235900':pad(h+1)+pad(m)+'00'};
+const gLink=(d,e)=>{const x=evInfo(e),dates=x.time?`${ymd(d)}T${x.time.replace(':','')}00/${ymd(d)}T${endT(x.time)}`:`${ymd(d)}/${ymd(nextDay(d))}`;return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.title)+'&dates='+dates+'&ctz=Asia/Kuala_Lumpur&details='+encodeURIComponent(x.desc+(x.desc?'\n':'')+'From Ejen Desk')};
+const icsEsc=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+const icsEv=(d,e,i)=>{const x=evInfo(e),now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+ return ['BEGIN:VEVENT','UID:'+ymd(d)+'-'+i+'-'+Math.random().toString(36).slice(2,9)+'@ejendesk',`DTSTAMP:${now}`,
+ ...(x.time?[`DTSTART:${ymd(d)}T${x.time.replace(':','')}00`,`DTEND:${ymd(d)}T${endT(x.time)}`]:[`DTSTART;VALUE=DATE:${ymd(d)}`,`DTEND;VALUE=DATE:${ymd(nextDay(d))}`]),
+ 'SUMMARY:'+icsEsc(x.title),'DESCRIPTION:'+icsEsc(x.desc+(x.desc?'\n':'')+'From Ejen Desk'),
+ ...(x.time?['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(x.title),'TRIGGER:-PT60M','END:VALARM']:[]),'END:VEVENT'].join('\r\n')};
+const icsFile=list=>['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Ejen Desk//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',...list.map(([d,e],i)=>icsEv(d,e,i)),'END:VCALENDAR'].join('\r\n')+'\r\n';
+const saveIcs=(name,list)=>{if(!list.length){toast('Nothing to add');return}const txt=icsFile(list),blob=new Blob([txt],{type:'text/calendar'});
+ if(typeof saveBlob==='function'){saveBlob(name,blob);toast(`${list.length} event${list.length===1?'':'s'} ready. Open the file to add them to your calendar.`);return}
+ if(DL){DL.save({filename:name,data:new TextEncoder().encode(txt).buffer}).then(()=>toast('Calendar file saved. Open it to add the events.'),e=>toast(e&&e.code==='declined'?'Not saved':'Saving is not available here.'));return}
+ const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove()};
+const calAddSheet=d=>()=>{const ev=evDay(d);return `<h2>Add to my calendar</h2><p class="sub">${fd(d)}. Google opens Google Calendar. iPhone adds it to the Calendar app (also works with Outlook).</p>
+ ${ev.length?`<ul class="list">${ev.map((e,i)=>{const x=evInfo(e);return `<li class="calrow"><span class="dot" style="background:${e.c}"></span><span class="t"><b>${x.time?ft(x.time)+' ':''}${esc(x.title)}</b><small>${esc(x.desc)}</small></span><span class="row"><a class="btn sm" href="${gLink(d,e)}" target="_blank" rel="noopener">Google</a><button class="btn sm" data-a="icsone" data-id="${d}" data-v="${i}">iPhone</button></span></li>`}).join('')}</ul>
+ <button class="btn" style="margin-top:10px" data-a="icsday" data-id="${d}">Add all ${ev.length} to iPhone calendar</button>`:'<p class="empty">Nothing on this day.</p>'}
+ <h3 style="margin-top:20px">Next 30 days at once</h3><p class="note" style="margin:2px 0 8px">One file with every viewing, task, follow-up, rent and tenancy date from today. Open it on your iPhone or import it into Google Calendar.</p><button class="btn pri" data-a="ics30">${ic.cal}Add next 30 days</button>
+ <p class="note" style="margin-top:14px">Events you add are copies. If you change a date in Ejen Desk later, add it again.</p>`};
+
+document.addEventListener('click',ev=>{const el=ev.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,id=el.dataset.id,v=el.dataset.v;
+ switch(a){
+ case'wapick':{ev.preventDefault();waPrev=sheetFn?[sheetFn,prevCtx()]:null;openSheet(waSheet(waCtx(id,el.dataset.ph)));break}
+ case'waback':if(waPrev){const p=waPrev;waPrev=null;openSheet(p[0],p[1])}break;
+ case'tpledit':TWback=sheetFn;TW=tpls().map(t=>({id:t.id,name:t.name,text:t.text}));openSheet(tplSheet);break;
+ case'tpladd':tplRead();TW.push({id:'',name:'New template',text:'Hi {name}, '});drawSheet();break;
+ case'tpldel':tplRead();TW.splice(+id,1);drawSheet();break;
+ case'tplup':{tplRead();const i=+id;[TW[i-1],TW[i]]=[TW[i],TW[i-1]];drawSheet();break}
+ case'tplsave':{tplRead();const b=Date.now();S.tpls=TW.filter(t=>t.text.trim()).map((t,i)=>({id:t.id&&!/^tp\d$/.test(t.id)?t.id:nid('tp'),name:t.name.trim()||'Template '+(i+1),text:t.text.trim(),_t:b+i}));if(!S.tpls.length)S.tpls=[];refresh();if(TWback)openSheet(TWback);else closeSheet();TWback=null;toast('Templates saved');break}
+ case'calc':openSheet(calcSheet);break;
+ case'calccopy':{if(!+S.calc.rent){toast('Key in the monthly rent first');$('#cf-rent')&&$('#cf-rent').focus();break}navigator.clipboard?.writeText(calcText(S.calc)).then(()=>toast('Breakdown copied. Paste it into WhatsApp.'),()=>toast('Copy was blocked here.'));break}
+ case'calcreset':S.calc={unit:'',label:'',who:'',rent:'',yrs:1,sec:2,util:0.5,adv:1,access:'',ta:'',taBy:'Tenant',st:'',stBy:'Tenant'};drawSheet();break;
+ case'caladd':openSheet(calAddSheet(id||S.cd));break;
+ case'icsone':{const e=evDay(id)[+v];if(e)saveIcs('Ejen Desk '+id+'.ics',[[id,e]]);break}
+ case'icsday':saveIcs('Ejen Desk '+id+'.ics',evDay(id).map(e=>[id,e]));break;
+ case'ics30':{const l=[];for(let i=0;i<30;i++){const d=day(i);evDay(d).forEach(e=>l.push([d,e]))}saveIcs('Ejen Desk next 30 days.ics',l);break}
+ }});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.cf)return;const f=t.dataset.cf;
+ if(f==='unit'){S.calc.unit=t.value;const u=unitOf(t.value);if(u){const k=terms(u);Object.assign(S.calc,{label:u.name,rent:u.price||'',sec:k.sec,util:k.util,adv:k.adv,access:k.access||'',ta:k.ta||'',taBy:k.taBy,st:k.st,stBy:k.stBy})}drawSheet();return}
+ S.calc[f]=t.value;const o=$('#calc-out');if(o)o.innerHTML=calcOut()});
+/* feat-end */
 /* i18n-ui start */
 /* language picker, works like the theme picker */
 const langSheet=()=>{const l=window.EJEN_I18N?EJEN_I18N.lang:'en';return `<div class="noi18n"><h2>Language · 语言</h2><p class="sub" style="margin:4px 0 0">Your pick is remembered on this device. 这台设备会记住你的选择。</p>
@@ -1060,7 +1186,7 @@ const ME={name:'',email:'',agency:'',phone:''};
 let TOKEN='';try{TOKEN=localStorage.getItem('ejen-token')||''}catch(e){}
 const firstName=()=>(ME.name||'').trim().split(/\s+/)[0]||'';
 const AG=()=>(ME.name||'Your agent')+(ME.agency?', '+ME.agency:'')+(ME.phone?' ('+ME.phone+')':'');
-const COLLS=['lists','contacts','owners','units','ten','docs','tasks','custs','condos'];
+const COLLS=['lists','contacts','owners','units','ten','docs','tasks','custs','condos','tpls'];
 const NEWEST_FIRST=['units','docs','custs'];
 const SNAP=new Map();
 let syncing=false,syncTimer=null,lastErr=null;
