@@ -971,7 +971,7 @@ const parseCSV=t=>t.split(/\r?\n/).map(l=>{const o=[];let c='',q=false;for(const
 /* feat-start: WhatsApp templates, rental calculator, add to calendar */
 ic.calc='<svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg>';
 ic.cal='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 13v6M9 16h6"/></svg>';
-const agentName=()=>{try{return typeof AG==='function'?AG():'Aisyah Rahman'}catch(e){return 'Aisyah Rahman'}};
+const myAgentName=()=>{try{return typeof AG==='function'?AG():'Aisyah Rahman'}catch(e){return 'Aisyah Rahman'}};
 
 /* ---- WhatsApp message templates ---- */
 const DEF_TPL=[
@@ -993,7 +993,7 @@ const waCtx=(id,ph)=>{const c=S.contacts.find(x=>x.id===id),k=digits(ph);
  const t=k&&S.ten.find(x=>digits(x.phone)===k);if(t){const u=unitOf(t.unit);return{phone:ph,cid:'',name:t.tenant||'',condo:u?u.condo||'':'',unit:u?u.name.replace(u.condo||'','').trim():'',price:rm(t.rent)}}
  const o=k&&S.owners.find(x=>digits(x.phone)===k);if(o){const u=S.units.find(x=>x.owner===o.id);return{phone:ph,cid:o.contact||'',name:o.name||'',condo:u?u.condo||'':'',unit:u?u.name.replace(u.condo||'','').trim():'',price:u&&u.price?priceTxt(u):''}}
  return{phone:ph,cid:id||'',name:'',condo:'',unit:'',price:''}};
-const fillT=(t,x)=>(x.unit||x.condo?t:t.replace(/ ?\{unit\} (at|di) \{condo\}/g,'').replace(/在 \{condo\} 的单位 \{unit\}/g,'的单位')).replace(/\{(\w+)\}/g,(m,k)=>{const v={name:x.name,agent:agentName(),condo:x.condo,unit:x.unit,price:x.price,date:fd(iso(T))}[k];return v===undefined?m:(v||'')}).replace(/[ \t]+([,，.。?？!])/g,'$1').replace(/ {2,}/g,' ').replace(/ at ([,.?])/g,'$1');
+const fillT=(t,x)=>(x.unit||x.condo?t:t.replace(/ ?\{unit\} (at|di) \{condo\}/g,'').replace(/在 \{condo\} 的单位 \{unit\}/g,'的单位')).replace(/\{(\w+)\}/g,(m,k)=>{const v={name:x.name,agent:myAgentName(),condo:x.condo,unit:x.unit,price:x.price,date:fd(iso(T))}[k];return v===undefined?m:(v||'')}).replace(/[ \t]+([,，.。?？!])/g,'$1').replace(/ {2,}/g,' ').replace(/ at ([,.?])/g,'$1');
 const waHref=(ph,m)=>'https://wa.me/'+waNum(ph)+(m?'?text='+encodeURIComponent(m):'');
 let waPrev=null,TW=null,TWback=null;
 const waSheet=x=>()=>`<h2>WhatsApp ${esc(x.name||x.phone)}</h2><p class="sub">Pick a message. WhatsApp opens with it typed in, so you only press Send.</p>
@@ -1012,7 +1012,7 @@ const stDuty=(r,y)=>{const per=y<=1?1:y<=3?2:4;return Math.ceil(Math.max(0,r*12-
 const byTxt=b=>b==='Owner'?' (owner pays)':b==='Split 50/50'?' (half)':'';
 const calcLines=k=>{const r=+k.rent||0,st=k.st===''?stDuty(r,+k.yrs):+k.st;
  return[[`Security deposit (${mo(k.sec)})`,r*k.sec],[`Utility deposit (${mo(k.util)})`,r*k.util],[`Advance rental (${mo(k.adv)})`,r*k.adv],['Access card and key deposit',+k.access||0],['Tenancy agreement fee'+byTxt(k.taBy),share(+k.ta||0,k.taBy)],['Stamp duty, estimate'+byTxt(k.stBy),share(r?st:0,k.stBy)]].filter(([l,v])=>v>0||(/owner pays/.test(l)&&r))};
-const calcText=k=>{const r=+k.rent||0,L=calcLines(k),tot=L.reduce((s,x)=>s+x[1],0);return `*Move-in cost${k.label?': '+k.label:''}*\n`+(k.who?`For ${k.who}\n`:'')+`Monthly rent: ${rm(r)} (${+k.yrs===1?'1 year':k.yrs+' years'})\n\n`+L.map(([l,v])=>`${l}: ${rm(v)}`).join('\n')+`\n------------------------\n*Total to move in: ${rm(tot)}*\n\nPrepared by ${agentName()}`};
+const calcText=k=>{const r=+k.rent||0,L=calcLines(k),tot=L.reduce((s,x)=>s+x[1],0);return `*Move-in cost${k.label?': '+k.label:''}*\n`+(k.who?`For ${k.who}\n`:'')+`Monthly rent: ${rm(r)} (${+k.yrs===1?'1 year':k.yrs+' years'})\n\n`+L.map(([l,v])=>`${l}: ${rm(v)}`).join('\n')+`\n------------------------\n*Total to move in: ${rm(tot)}*\n\nPrepared by ${myAgentName()}`};
 const calcOut=()=>{const k=S.calc,L=calcLines(k),tot=L.reduce((s,x)=>s+x[1],0);return +k.rent?`<div class="scroll"><table><tbody>${L.map(([l,v])=>`<tr><td>${esc(l)}</td><td class="n">${rm(v)}</td></tr>`).join('')}</tbody><tfoot><tr><th style="color:var(--ink);font-size:16px;padding-top:14px">Total to move in</th><td class="n" style="font:800 24px 'Inter Tight',sans-serif;padding-top:12px">${rm(tot)}</td></tr></tfoot></table></div>`:'<p class="empty">Key in the monthly rent to see the breakdown.</p>'};
 const calcSheet=()=>{const k=S.calc,rents=S.units.filter(u=>u.deal==='Rent');
  const n=(f,t,step,ph)=>`<div class="cf"><label class="f" for="cf-${f}">${t}</label><input class="in" id="cf-${f}" data-cf="${f}" type="number" min="0" step="${step}" inputmode="decimal" value="${esc(k[f])}"${ph?` placeholder="${ph}"`:''}></div>`;
