@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ejen-desk/
+
+Sitemap: https://kerjasenang.github.io/sitemap.xml

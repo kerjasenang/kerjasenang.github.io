@@ -1,0 +1,16 @@
+# Kerja Senang
+
+> Kerja Senang ("work made easy") is a small software business in Penang, Malaysia. It makes simple work apps for property agents and small service businesses, and builds custom business systems. Early stage: not launched yet, testing with first users (December 2026).
+
+Contact: WhatsApp +60 18-401 4027 · kerjasenang.my@gmail.com · Facebook/Instagram/TikTok @kerjasenang.my. Replies in English, Bahasa Malaysia and Chinese.
+
+## Products
+- [Ejen Desk](https://kerjasenang.github.io/#ejen-desk): back-office phone app for property agents (REN) in Malaysia. Condo call lists from Excel (only unit number + owner phone needed), call outcomes, listings with owner move-in terms and tenant quotations, rentals with rent/renewal/tenancy-end countdowns, documents per unit, customers, tasks, calendar. English and Chinese. Free early access; free plan after launch. Does not post to property portals.
+- [Ejen Desk demo](https://kerjasenang.github.io/ejen-desk-demo/): clickable demo with sample Penang data.
+- [Kerja Desk](https://kerjasenang.github.io/#kerja-desk): jobs, enquiries, quotes, invoices and customer history for aircond, cleaning and repair companies. Early access.
+- [Custom systems](https://kerjasenang.github.io/#custom): simple custom apps for small businesses in Malaysia. Free 30-minute chat, one-page plan, build and test, data loading and training, support after go-live.
+
+## More
+- [FAQ](https://kerjasenang.github.io/#faq)
+- [Register interest](https://kerjasenang.github.io/#interest)
+- [Privacy policy](https://kerjasenang.github.io/privacy.html)
