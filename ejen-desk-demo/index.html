@@ -297,7 +297,25 @@ textarea.in{min-height:84px;resize:vertical}
 .calrow{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line,#eee);flex-wrap:wrap}
 .calrow .t{flex:1;min-width:150px;display:flex;flex-direction:column}
 .calrow .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.shbox{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid var(--line,#ddd);border-radius:12px;padding:10px 12px;margin:12px 0 0}
+.shbox span{display:flex;flex-direction:column;min-width:0}.shbox small{color:var(--mute)}
+.shopts{display:grid;gap:8px;margin-top:12px}
+.shopt{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line,#ddd);border-radius:12px;padding:12px;cursor:pointer}
+.shopt input,.ck input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--pri)}
+.shopt span{display:flex;flex-direction:column}.shopt small{color:var(--mute)}
+.shgs{display:grid;gap:6px;margin:0 0 4px 34px}
+.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.pcard{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line,#ddd);border-radius:14px;padding:12px;background:var(--card,#fff)}
+.pcard small{color:var(--mute)}.pcard .ag{color:var(--ink);font-weight:600}.pcard .row{margin-top:6px;gap:8px}
+.gcard{border:1px solid var(--line,#ddd);border-radius:14px;padding:12px;margin-top:10px}
+.gcard summary{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none}
+.gcard summary::-webkit-details-marker{display:none}
+.gcard summary .t,.mrow .t{display:flex;flex-direction:column;min-width:0}.gcard summary small,.mrow small{color:var(--mute)}
+.mrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 2px;border-bottom:1px solid var(--line,#eee)}
+.mrow .row{gap:6px}
 @media (max-width:340px){.cgrid{grid-template-columns:1fr}}
+.btn.danger{color:var(--red)}
 /* feat-css-end */
 </style>
 </head>
@@ -339,7 +357,7 @@ textarea.in{min-height:84px;resize:vertical}
 <script async src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script id="ejen-i18n">
 /* Simplified Chinese for Ejen Desk. Keys are English; {d}=date, {m}=month, {0},{1}=numbers. */
-window.EJEN_ZH={
+window.EJEN_ZH={"Invite code:":"邀请码：","Shared listings":"共享房源","Calculator":"计算器","Buy":"买","Sharing with other agents":"与其他经纪共享","All Ejen Desk agents":"所有 Ejen Desk 经纪","{0} group":"{0} 个群组","{0} groups":"{0} 个群组","Paused while rented":"已出租，暂停共享","Paused while sold":"已售出，暂停共享","Share settings":"共享设置","Share this listing":"共享这个房源","Only you see it.":"只有您能看到。","My groups":"我的群组","Members of the groups you tick.":"您勾选的群组成员。","Every agent whose REN number has been checked.":"所有 REN 号码已核实的经纪。","You are not in a group yet.":"您还没有加入群组。","Create or join a group":"创建或加入群组","The owner agrees to co-broke":"屋主同意合作（co-broke）","What other agents see":"其他经纪看到的内容","Never shown: owner name and phone, unit number, documents, tenancy. When the unit is rented or sold, it stops showing by itself.":"永不显示：屋主姓名和电话、单位号码、文件、租约。单位出租或售出后会自动停止显示。","Shared by other agents":"其他经纪共享的房源","Groups":"群组","Listings other agents share with you. Ask the listing agent before you show a unit.":"其他经纪与您共享的房源。带看前请先询问该经纪。","Where":"范围","Everywhere I can see":"我能看到的全部","My agency":"我的公司","Shared with all agents":"共享给所有经纪","Any agency":"任何公司","Up to (RM)":"最高 (RM)","Rooms (at least)":"房间（至少）","No shared listings match. Try another filter, or invite agents to your group.":"没有符合的共享房源。试试其他筛选，或邀请经纪加入您的群组。","Shared listings work in the online Ejen Desk.":"共享房源只在在线版 Ejen Desk 使用。","Loading…":"加载中…","Ejen Desk checks your REN number before you can share or see other agents' listings. Add your REN number in Account and we will check it, usually within a day.":"共享或查看其他经纪的房源前，Ejen Desk 会先核实您的 REN 号码。请在账户中填写 REN 号码，我们通常一天内完成核实。","WhatsApp agent":"WhatsApp 经纪","From other agents":"其他经纪的房源","No shared listings fit yet.":"还没有合适的共享房源。","See all {0}":"查看全部 {0} 个","Copy list for customer":"复制清单给客户","Loan and costs":"贷款和费用","List copied. It has no agent numbers, so you can send it to your customer.":"清单已复制。里面没有经纪电话，可以直接发给客户。","Waiting for approval":"等待批准","Leader":"组长","Co-leader":"副组长","Member":"成员","{0} member":"{0} 位成员","{0} members":"{0} 位成员","{0} request":"{0} 个申请","{0} requests":"{0} 个申请","The group leader needs to approve you.":"需要组长批准。","Share it on WhatsApp. You approve each request.":"在 WhatsApp 分享。每个申请由您批准。","Share it on WhatsApp. The leader approves each request.":"在 WhatsApp 分享。每个申请由组长批准。","Copy invite":"复制邀请","Asking to join":"申请加入","Approve":"批准","Decline":"拒绝","Members":"成员","Make member":"设为成员","Make co-leader":"设为副组长","Make leader":"设为组长","Tap again to hand over":"再按一次移交","Remove":"移除","Tap again to remove":"再按一次移除","The leader only sees listings members choose to share, never their private listings, owners or customers.":"组长只看到成员选择共享的房源，看不到他们的私人房源、屋主或客户。","Delete group":"删除群组","Tap again to delete the group":"再按一次删除群组","Leave group":"退出群组","Tap again to leave":"再按一次退出","Share listings with a team or circle. Listings shared to a group only show for its members.":"与团队或圈子共享房源。共享到群组的房源只有成员能看到。","Join a group":"加入群组","Invite code":"邀请码","Ask to join":"申请加入","Start a group":"创建群组","Create":"创建","You become the leader. You get an invite code to send on WhatsApp, approve who joins, and can make a member co-leader.":"您会成为组长，获得可在 WhatsApp 发送的邀请码，批准谁加入，也可以把成员设为副组长。","Tick at least one group":"请至少勾选一个群组","Tick that the owner agrees to co-broke first":"请先勾选屋主同意合作","Shared. Other agents can find it now.":"已共享，其他经纪现在可以找到。","Saved. It shows to other agents once your REN number is checked.":"已保存。REN 号码核实后会显示给其他经纪。","This listing is private":"这个房源不公开","Invite copied. Paste it into WhatsApp.":"邀请已复制，粘贴到 WhatsApp。","Give the group a name":"请给群组取名","Key in the invite code":"请输入邀请码","Approved":"已批准","Removed":"已移除","Changed":"已更改","You left the group":"您已退出群组","Group deleted":"群组已删除","REN not checked yet":"REN 号码尚未核实","No group with that code":"没有这个邀请码的群组","Too many groups":"群组太多","Leaders only":"只限组长","Only the leader can do that":"只有组长可以这样做","Approve them first":"请先批准","Leaders delete the group or hand it over first":"组长需先删除群组或移交组长","Could not do that. Check your internet and try again.":"无法完成，请检查网络后再试。","REN number":"REN 号码","Your REN number is checked before you can share listings with other agents.":"与其他经纪共享房源前，会先核实您的 REN 号码。","Loan and buying cost calculator":"贷款和购屋费用计算器","Monthly instalment, DSR and the cash a buyer needs on top of the loan.":"每月供款、DSR，以及贷款以外买家需要准备的现金。","Loan (% of price)":"贷款（占价格 %）","Interest rate (% a year)":"利率（每年 %）","Loan years":"贷款年数","Buyer's income":"买家收入","Net income a month (RM)":"每月净收入 (RM)","After EPF and tax":"扣除公积金和税后","Other loans a month (RM)":"其他每月贷款 (RM)","Car, PTPTN, cards":"车贷、PTPTN、信用卡","Key in the price to see the loan and costs.":"输入价格以查看贷款和费用。","Loan ({0})":"贷款（{0}）","Monthly instalment":"每月供款","Add income":"填写收入","Income needed ({0} DSR)":"所需收入（DSR {0}）","Comfortable for most banks. At {0} DSR this buyer can borrow up to about {1}.":"大部分银行可接受。以 DSR {0} 计算，这位买家最多约可贷 {1}。","Borderline: some banks may say no. At {0} DSR this buyer can borrow up to about {1}.":"边缘：部分银行可能不批。以 DSR {0} 计算，这位买家最多约可贷 {1}。","Too high for most banks. At {0} DSR this buyer can borrow up to about {1}.":"对大部分银行来说太高。以 DSR {0} 计算，这位买家最多约可贷 {1}。","Down payment":"首付","Stamp duty on the transfer (MOT)":"产业转让印花税 (MOT)","Stamp duty on the loan ({0})":"贷款印花税（{0}）","Lawyer's fee, sale agreement":"律师费（买卖合约）","Lawyer's fee, loan agreement":"律师费（贷款合约）","SST on lawyers' fees ({0})":"律师费 SST（{0}）","Disbursements":"杂费","Valuation fee":"估价费","Cash needed upfront":"需要预备的现金","Costs":"费用","First home, Malaysian buyer":"首购屋（马来西亚公民）","Yes":"是","No":"否","Disbursements (RM)":"杂费 (RM)","Valuation fee (RM)":"估价费 (RM)","Buyer name":"买家姓名","Key in the price first":"请先输入价格","Estimates only. Banks use their own DSR limits, often {0} to {1} of net income. Stamp duty on the transfer: {2} of the first {3} {4} up to {5} {6} up to {7} million, {8} above. Loan stamp duty {9}. First home exemption: Malaysian first-time buyers, price up to {10}. Lawyers' fees use the {11} scale ({12} of the first {13} {14} above, at least {15}) plus {16} SST; many lawyers give a discount.":"仅为估算。各银行有自己的 DSR 上限，通常是净收入的 {0} 至 {1}。产业转让印花税：首 {3} 为 {2}，{5} 以内为 {4}，{7} 百万以内为 {6}，以上为 {8}。贷款印花税 {9}。首购屋豁免：马来西亚首次购屋者，价格不超过 {10}。律师费按 {11} 年收费表（首 {13} 为 {12}，以上 {14}，最低 {15}），另加 {16} SST；很多律师会给折扣。",
 // WhatsApp templates, rental calculator, add to calendar (Dec 2026)
 "Pick a message. WhatsApp opens with it typed in, so you only press Send.":"选择一条信息。WhatsApp 会自动填好内容，您只需按发送。","Blank message":"空白信息","Open the chat with nothing typed":"打开聊天，不预填内容","Back":"返回","Edit my templates":"编辑我的模板","My WhatsApp templates":"我的 WhatsApp 模板","These words fill in by themselves:":"这些字会自动填入：","Move up":"上移","Delete":"删除","Add template":"添加模板","Save templates":"保存模板","Templates saved":"模板已保存","New template":"新模板","First contact":"首次联系","Follow up":"跟进","Viewing confirmation":"看房确认","Price check":"询价","Rented out check":"出租状况确认","Units for a client":"给客户推荐单位","Rent reminder (tenant)":"租金提醒（租客）",
 "Rental calculator":"租金计算器","Your plan":"您的配套","Free":"免费版","Pro":"Pro","Checking…":"检查中…","Support access":"客服查看权限","Need help with your data? Let Ejen Desk support view your records (view only) for 7 days. It is off unless you turn it on.":"需要协助？可让 Ejen Desk 客服查看您的资料（只能看）7 天。默认关闭。","Allow support access for 7 days":"允许客服查看 7 天","Turn off support access":"关闭客服查看权限","Support access on for 7 days":"客服查看权限已开启 7 天","Support access turned off":"客服查看权限已关闭","Sync with my phone":"同步到手机日历","Sync with my phone calendar":"同步到手机日历","In the online Ejen Desk, your tasks and viewings show up in your iPhone or Google Calendar by themselves.":"在线版 Ejen Desk 的任务和看房会自动出现在 iPhone 或 Google 日历。","Sign in first.":"请先登录。","Your Ejen Desk tasks and viewings appear in your phone calendar by themselves. Set it up once.":"Ejen Desk 的任务和看房会自动出现在手机日历。只需设置一次。","Tap the button, then tap Subscribe.":"点按钮，再点“订阅”。","Add to iPhone calendar":"加入 iPhone 日历","Google Calendar":"Google 日历","Opens Google Calendar. Tap Add. On Android, the calendar shows up in the Google Calendar app after that.":"会打开 Google 日历，点“添加”。之后 Android 的 Google 日历应用也会显示。","Add to Google Calendar":"加入 Google 日历","Your private link":"您的私人链接","Anyone with this link can see your tasks. Don't share it.":"有此链接的人都能看到您的任务，请勿分享。","Copy link":"复制链接","Make a new link":"生成新链接","iPhone checks for changes about every {0} minutes to {1} hour, Google every few hours. Events you add in the phone calendar do not come back into Ejen Desk.":"iPhone 约每 {0} 分钟至 {1} 小时更新一次，Google 每几小时更新。在手机日历新增的活动不会回到 Ejen Desk。","Link copied":"链接已复制","New link made. The old one stops working. Add the new one to your calendar.":"已生成新链接，旧链接将失效。请把新链接加入日历。","Owner's terms":"屋主条件","On the message (optional)":"信息上显示（可选）","Key in what the owner wants. Copy the breakdown and paste it to your tenant on WhatsApp.":"输入屋主的要求，复制明细后粘贴到 WhatsApp 发给租客。","Fill from a listing (optional)":"从房源填入（可选）","Not linked to a listing":"不关联房源","Unit or condo":"单位或公寓","Tenancy length":"租期","{0} year":"{0} 年","{0} years":"{0} 年","Security deposit (months)":"押金（月）","Utility deposit (months)":"水电押金（月）","Advance rental (months)":"预付租金（月）","Access card / key deposit (RM)":"门卡/钥匙押金 (RM)","Tenancy agreement fee (RM)":"租约费 (RM)","Agreement fee paid by":"租约费支付方","Stamp duty (RM)":"印花税 (RM)","Stamp duty paid by":"印花税支付方","Key in the monthly rent to see the breakdown.":"输入月租以查看明细。","Breakdown copied. Paste it into WhatsApp.":"明细已复制。粘贴到 WhatsApp。","Key in the monthly rent first":"请先输入月租",
@@ -755,14 +773,14 @@ const taskBoard=()=>{const tk=S.tasks.filter(k=>!k.done);const gs=[['Late','var(
  ${(()=>{const n=tk.filter(k=>k.due&&diff(k.due)>7).length;return n?`<p class="note">${n} more task${n>1?'s':''} later on. They show here a week before they're due, and on each listing or customer.</p>`:''})()}
  ${taskAdd()}`};
 const matchUnits=k=>S.units.filter(u=>u.deal===(k.kind==='Buyer'?'Sale':'Rent')&&!['Rented','Sold'].includes(u.status)&&(!k.budget||u.price<=k.budget)&&(!k.beds||u.beds>=k.beds));
-V.customers=()=>`<div class="head"><div><h1>Customers</h1><p class="sub">Tenants and buyers you're finding a home for.</p></div><div class="row"><button class="btn" data-a="calc">${ic.calc}Rental calculator</button><button class="btn pri" data-a="newcust">${ic.plus}Add customer</button></div></div>
+V.customers=()=>`<div class="head"><div><h1>Customers</h1><p class="sub">Tenants and buyers you're finding a home for.</p></div><div class="row"><button class="btn" data-a="calc">${ic.calc}Calculator</button><button class="btn pri" data-a="newcust">${ic.plus}Add customer</button></div></div>
  <ul class="list">${S.custs.map(k=>{const nt=S.tasks.filter(t=>!t.done&&t.ref&&t.ref.type==='cust'&&t.ref.id===k.id).sort(byDue)[0];const m=matchUnits(k).length;return `<li><button class="item" data-a="cust" data-id="${k.id}"><span class="av">${esc(ini(k.name)||'?')}</span><span class="t"><b>${esc(k.name)}</b><small>${esc(k.kind==='Buyer'?'Buying':'Renting')} · ${esc(k.want)} · ${k.budget?priceTxt({deal:k.kind==='Buyer'?'Sale':'Rent',price:k.budget}):'no budget yet'}</small>${nt?`<small style="color:${nt.due&&diff(nt.due)<0?'var(--red)':'var(--ink)'}">Next: ${esc(nt.text)}${nt.due?' · '+rel(nt.due):''}</small>`:''}</span><span class="r">${pill(k.kind,k.kind==='Buyer'?'var(--green)':'var(--blue)')}<br><span class="nw">${m} match${m===1?'':'es'}</span></span></button></li>`}).join('')}</ul>`;
 const custSheet=id=>()=>{const k=custOf(id);const m=matchUnits(k);
  return `<h2>${esc(k.name)}</h2><p class="sub">${esc(k.kind==='Buyer'?'Buyer':'Tenant')} · ${esc(k.phone||'No phone')}</p>${k.phone?contactBtns({id:'',phone:k.phone,sample:true}):''}
  <div class="kv"><div><span>Looking for</span><b>${esc(k.want)}</b></div><div><span>Budget</span><b>${k.budget?priceTxt({deal:k.kind==='Buyer'?'Sale':'Rent',price:k.budget}):'Not set'}</b></div><div><span>${k.kind==='Buyer'?'Wants to buy by':'Move-in'}</span><b>${k.moveIn?fd(k.moveIn)+' ('+rel(k.moveIn)+')':'Not set'}</b></div><div><span>Area</span><b>${esc(k.area||'Any')}</b></div></div>
  ${k.note?`<p class="note">${esc(k.note)}</p>`:''}
  ${taskBlock('cust',k.id)}
- <h3 style="margin-top:22px">Listings that fit</h3>${m.length?`<ul class="list" style="margin-top:8px">${m.map(u=>`<li><button class="item" data-a="unit" data-id="${u.id}"><span class="t"><b>${esc(u.name)}</b><small>${u.beds} bed · ${esc(u.furn||'')}${u.status==='Available soon'&&u.availFrom?' · free from '+fd(u.availFrom):''}</small></span><span class="r"><b class="nw" style="color:var(--ink)">${priceTxt(u)}</b><br>${pill(u.status,US[u.status])}</span></button></li>`).join('')}</ul>`:'<p class="note">Nothing in your listings fits yet.</p>'}`};
+ <h3 style="margin-top:22px">Listings that fit</h3>${m.length?`<ul class="list" style="margin-top:8px">${m.map(u=>`<li><button class="item" data-a="unit" data-id="${u.id}"><span class="t"><b>${esc(u.name)}</b><small>${u.beds} bed · ${esc(u.furn||'')}${u.status==='Available soon'&&u.availFrom?' · free from '+fd(u.availFrom):''}</small></span><span class="r"><b class="nw" style="color:var(--ink)">${priceTxt(u)}</b><br>${pill(u.status,US[u.status])}</span></button></li>`).join('')}</ul>`:'<p class="note">Nothing in your listings fits yet.</p>'}${poolBlock(k)}`};
 const custForm=()=>{const f=(id,t,h)=>`<div style="padding:0;background:none"><label class="f" for="${id}">${t}</label>${h}</div>`;return `<h2>Add a customer</h2><p class="sub">A tenant or buyer you're helping.</p>
  <div class="kv" style="margin:0">${f('nk-n','Name *','<input class="in" id="nk-n">')}${f('nk-p','Phone','<input class="in" id="nk-p" inputmode="tel">')}${f('nk-k','Looking to','<select class="in" id="nk-k"><option value="Tenant">Rent</option><option value="Buyer">Buy</option></select>')}${f('nk-a','Area','<input class="in" id="nk-a" placeholder="e.g. Gelugor">')}${f('nk-b','Rooms','<input class="in" id="nk-b" inputmode="numeric" placeholder="3">')}${f('nk-g','Budget (RM)','<input class="in" id="nk-g" inputmode="numeric" placeholder="1800">')}${f('nk-m','Move-in or buy by','<input class="in" type="date" id="nk-m">')}</div>
  <button class="btn pri" style="margin-top:18px;width:100%" data-a="savecust">Save customer</button>`};
@@ -780,7 +798,7 @@ V.listings=()=>{
   return `<button class="btn sm" data-a="lcondo" data-id="" style="margin-bottom:14px">← All condos</button><div class="head"><div><h1>${esc(S.lc)}</h1><p class="sub">${esc(area)} · ${inC.length} listing${inC.length===1?'':'s'}</p></div><button class="btn pri" data-a="newunit" data-v="${esc(S.lc)}">${ic.plus}Add unit here</button></div>${chips}${l.length?`<div class="grid">${l.map(unitCard).join('')}</div>`:'<p class="empty">No listings here match this filter.</p>'}`}
  const q=S.lq.toLowerCase().trim();
  const gs=[...new Set(S.units.map(lcondo))].sort().map(n=>({n,all:S.units.filter(u=>lcondo(u)===n),m:us.filter(u=>lcondo(u)===n)})).filter(g=>g.m.length&&(!q||(g.n+' '+g.all[0].area).toLowerCase().includes(q)));
- return `<div class="head"><div><h1>Listings</h1><p class="sub">${S.units.filter(fl.open).length} units on the market in ${new Set(S.units.map(lcondo)).size} condos</p></div><div class="row">${seg}<button class="btn" data-a="calc">${ic.calc}Rental calculator</button><button class="btn pri" data-a="newunit">${ic.plus}Add unit</button></div></div>
+ return `<div class="head"><div><h1>Listings</h1><p class="sub">${S.units.filter(fl.open).length} units on the market in ${new Set(S.units.map(lcondo)).size} condos</p></div><div class="row">${seg}<button class="btn" data-a="shpool">${ic.share}Shared listings</button><button class="btn" data-a="calc">${ic.calc}Calculator</button><button class="btn pri" data-a="newunit">${ic.plus}Add unit</button></div></div>
  <input class="search" id="lq" type="search" placeholder="Search condo or area" value="${esc(S.lq)}" aria-label="Search condos">${chips}
  ${gs.length?`<div class="grid">${gs.map(g=>{const c=k=>g.all.filter(fl[k]).length,rents=g.all.filter(u=>u.deal==='Rent'&&fl.open(u)).map(u=>u.price);const bits=[c('Rent')&&rents.length&&`${rents.length} for rent`,g.all.filter(u=>u.deal==='Sale'&&fl.open(u)).length&&`${g.all.filter(u=>u.deal==='Sale'&&fl.open(u)).length} for sale`,c('soon')&&`${c('soon')} available soon`,g.all.filter(u=>!fl.open(u)).length&&`${g.all.filter(u=>!fl.open(u)).length} rented or sold`].filter(Boolean);
   return `<button class="card unit" data-a="lcondo" data-id="${esc(g.n)}"><span class="art">${g.all[0].photos[0]?`<img src="${g.all[0].photos[0]}" alt="" style="width:100%;height:100%;object-fit:cover">`:art(g.all[0])}</span><span class="b"><span class="row" style="justify-content:space-between"><b class="price" style="font-size:19px">${esc(g.n)}</b><span class="pill" style="--c:var(--pri)">${g.all.length} listing${g.all.length===1?'':'s'}</span></span><small>${esc(g.all[0].area)}</small><small style="color:var(--ink)">${bits.join(' · ')}</small>${rents.length?`<small>Rent ${rm(Math.min(...rents))}${rents.length>1&&Math.max(...rents)!==Math.min(...rents)?' to '+rm(Math.max(...rents)):''} a month</small>`:''}</span></button>`}).join('')}</div>`:'<p class="empty">No condo matches.</p>'}`};
@@ -945,7 +963,7 @@ const unitSheet=id=>()=>{const u=unitOf(id),o=ownerOf(u.owner),t=tenOfUnit(id),d
  <div class="kv"><div><span>${u.deal==='Rent'?'Rent':'Asking price'}</span><b>${priceTxt(u)}</b></div><div><span>Size</span><b>${esc(u.size)}${u.beds?', '+u.beds+' bed':''}</b></div><div><span>Furnishing</span><b>${esc(u.furn||'Not known')}</b></div><div><span>Toilets</span><b>${u.baths||'Not known'}</b></div><div><span>Owner</span><b>${esc(o.name)}</b></div><div><span>${t?'Tenant':'Listed for'}</span><b>${t?esc(t.tenant):u.deal==='Rent'?'Rent':'Sale'}</b></div></div>
  ${u.status==='Available soon'?`<div class="banner" style="margin:14px 0 0;display:block"><b>Current tenant leaves</b><div class="kv" style="margin:6px 0 0"><div style="padding:0;background:none"><label class="f" for="uf-av" style="margin-top:4px">Tenancy ends</label><input class="in" type="date" id="uf-av" data-uf="availFrom" data-uid="${u.id}" value="${esc(u.availFrom||'')}"></div><div style="padding:0;background:none"><label class="f" for="uf-rm" style="margin-top:4px">Remind me</label><select class="in" id="uf-rm" data-uf="remind" data-uid="${u.id}">${[30,60,90].map(n=>`<option value="${n}" ${+(u.remind||60)===n?'selected':''}>${n} days before</option>`).join('')}</select></div></div>${u.availFrom?`<p class="note" style="margin:8px 0 0">You'll be reminded on ${fd(remDate(u.availFrom,u.remind))} to start finding a tenant. Free from ${fd(u.availFrom)} (${rel(u.availFrom)}).</p>`:''}</div>`:''}
  <label class="f" for="ust">Status</label><select class="in" id="ust" data-id="${u.id}">${Object.keys(US).map(s=>`<option ${s===u.status?'selected':''}>${s}</option>`).join('')}</select>
- ${u.deal==='Rent'&&!t?termsBlock(u):''}
+ ${shareBlock(u)}${u.deal==='Rent'&&!t?termsBlock(u):''}
  <div class="row" style="margin-top:12px"><button class="btn" data-a="addpic" data-id="${u.id}">${ic.plus}Add photos</button><button class="btn" data-a="owner" data-id="${o.id}">Owner</button>${t?`<button class="btn" data-a="ten" data-id="${t.id}">Tenancy</button>`:''}</div>
  ${taskBlock('unit',u.id)}
  <h3 style="margin-top:22px">Documents</h3><ul class="list" style="margin-top:8px">${Object.entries(DC).map(([k,t])=>[k,t,ds.filter(d=>d.cat===k).length]).filter(x=>x[2]).map(([k,t,n])=>`<li><button class="item" data-a="unitdocs" data-id="${u.id}" data-v="${k}"><span class="t"><b>${t}</b></span><span class="r">${n} file${n>1?'s':''}</span></button></li>`).join('')||'<li class="empty">No documents yet</li>'}</ul><button class="btn" style="margin-top:10px" data-a="newdoc" data-id="${u.id}">${ic.up}Add document</button>`};
@@ -1052,7 +1070,7 @@ const calcOut=()=>{const k=S.calc,L=calcLines(k),tot=L.reduce((s,x)=>s+x[1],0);r
 const calcSheet=()=>{const k=S.calc,rents=S.units.filter(u=>u.deal==='Rent');
  const n=(f,t,step,ph)=>`<div class="cf"><label class="f" for="cf-${f}">${t}</label><input class="in" id="cf-${f}" data-cf="${f}" type="number" min="0" step="${step}" inputmode="decimal" value="${esc(k[f])}"${ph?` placeholder="${ph}"`:''}></div>`;
  const by=(f,t)=>`<div class="cf"><label class="f" for="cf-${f}">${t}</label><select class="in" id="cf-${f}" data-cf="${f}">${['Tenant','Owner','Split 50/50'].map(x=>`<option ${x===k[f]?'selected':''}>${x}</option>`).join('')}</select></div>`;
- return `<h2>Rental calculator</h2><p class="sub">Key in what the owner wants. Copy the breakdown and paste it to your tenant on WhatsApp.</p>
+ return `${calcSeg('rent')}<h2>Rental calculator</h2><p class="sub">Key in what the owner wants. Copy the breakdown and paste it to your tenant on WhatsApp.</p>
  ${rents.length?`<label class="f" for="cf-unit">Fill from a listing (optional)</label><select class="in" id="cf-unit" data-cf="unit"><option value="">Not linked to a listing</option>${rents.map(u=>`<option value="${u.id}" ${u.id===k.unit?'selected':''}>${esc(u.name)}</option>`).join('')}</select>`:''}
  <div class="cgrid">${n('rent','Monthly rent (RM)',50,'e.g. 1800')}
  <div class="cf"><label class="f" for="cf-yrs">Tenancy length</label><select class="in" id="cf-yrs" data-cf="yrs">${[1,2,3,4,5,6].map(y=>`<option value="${y}" ${+k.yrs===y?'selected':''}>${y===1?'1 year':y+' years'}</option>`).join('')}</select></div></div>
@@ -1139,6 +1157,207 @@ const loadPlan=async()=>{if(!window.EJEN_SB)return;try{const r=await sb.rpc('my_
 document.addEventListener('click',async ev=>{const el=ev.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
  if(a==='account'){loadPlan();return}
  if(a==='supon'||a==='supoff'){try{const r=await sb.rpc('set_support_access',{days:a==='supon'?7:0});if(r.error)throw r.error;toast(a==='supon'?'Support access on for 7 days':'Support access turned off');await loadPlan()}catch(e){toast('Could not change it. Check your internet.')}}});
+/* ---- shared listings between agents, leader groups, agency filter ---- */
+ic.share='<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+const SH={st:null,pool:null,at:0,busy:false,last:'',join:'',sure:'',f:{where:'any',deal:'Rent',q:'',max:'',beds:'',agency:''}};
+const shOnline=()=>!!window.EJEN_SB;
+const shDemo=()=>!window.EJEN_SB&&!document.getElementById('gate');
+const shReady=()=>{try{return shOnline()&&READY}catch(e){return false}};
+const shMe=()=>{try{if(typeof ME!=='undefined')return{name:ME.name||'',agency:ME.agency||'',phone:ME.phone||'',ren:ME.ren||''}}catch(e){}return{name:'Aisyah Rahman',agency:'Bukit Realty',phone:'012-345 6789',ren:'REN 31245'}};
+const SH_DEMO=()=>({verified:true,groups:[
+ {id:'g1',name:'Team Aisyah, Bukit Realty',role:'leader',status:'active',code:'BKT7QX',count:4,members:[
+  {uid:'m0',name:'Aisyah Rahman',agency:'Bukit Realty',phone:'012-345 6789',role:'leader',status:'active',me:true},
+  {uid:'m1',name:'Jason Lim',agency:'Bukit Realty',phone:'012-482 1190',role:'co',status:'active'},
+  {uid:'m2',name:'Nurul Huda',agency:'Bukit Realty',phone:'017-551 2093',role:'member',status:'active'},
+  {uid:'m3',name:'Kelvin Ooi',agency:'Bukit Realty',phone:'016-438 7720',role:'member',status:'active'},
+  {uid:'m4',name:'Priya Nair',agency:'Hartamas Penang',phone:'011-2345 8810',role:'member',status:'pending'}]},
+ {id:'g2',name:'Gelugor Co-broke Circle',role:'member',status:'active',code:'GLG4MR',count:9,members:[
+  {uid:'n1',name:'Steven Teh',agency:'IQI Realty',phone:'012-777 3051',role:'leader',status:'active'},
+  {uid:'n2',name:'Farah Aziz',agency:'Reapfield',phone:'019-420 6618',role:'co',status:'active'},
+  {uid:'m0',name:'Aisyah Rahman',agency:'Bukit Realty',phone:'012-345 6789',role:'member',status:'active',me:true}]}]});
+const SH_POOL=()=>{const r=(id,an,aa,ap,scope,groups,d,ago)=>({k:'demo/'+id,an,aa,ap,ar:'',scope,groups,d,at:day(-ago)});return[
+ r('p1','Jason Lim','Bukit Realty','012-482 1190','groups',['g1'],{condo:'Sri Pinang',area:'Gelugor',block:'B',type:'Condo',beds:3,baths:2,size:'1,050 sq ft',furn:'Fully furnished',price:1750,deal:'Rent',status:'Available'},2),
+ r('p2','Steven Teh','IQI Realty','012-777 3051','groups',['g2'],{condo:'Platino',area:'Gelugor',block:'A',type:'Condo',beds:3,baths:2,size:'1,100 sq ft',furn:'Partly furnished',price:1600,deal:'Rent',status:'Available'},1),
+ r('p3','Farah Aziz','Reapfield','019-420 6618','all',[],{condo:'Arena Residence',area:'Bayan Baru',block:'',type:'Condo',beds:3,baths:2,size:'1,000 sq ft',furn:'Fully furnished',price:1900,deal:'Rent',status:'Available soon',availFrom:day(20)},4),
+ r('p4','Nurul Huda','Bukit Realty','017-551 2093','groups',['g1'],{condo:'Straits Garden',area:'Jelutong',block:'C',type:'Condo',beds:2,baths:2,size:'850 sq ft',furn:'Fully furnished',price:1300,deal:'Rent',status:'Available'},6),
+ r('p5','Daniel Khoo','Hartamas Penang','016-552 7719','all',[],{condo:'Quaywest Residence',area:'Bayan Lepas',block:'',type:'Condo',beds:3,baths:2,size:'1,220 sq ft',furn:'Fully furnished',price:2400,deal:'Rent',status:'Available'},3),
+ r('p6','Kelvin Ooi','Bukit Realty','016-438 7720','groups',['g1'],{condo:'Sri Pinang',area:'Gelugor',block:'A',type:'Condo',beds:3,baths:2,size:'1,050 sq ft',furn:'Unfurnished',price:480000,deal:'Sale',status:'Available'},5),
+ r('p7','Steven Teh','IQI Realty','012-777 3051','all',[],{condo:'The Peak Residence',area:'Tanjung Tokong',block:'',type:'Condo',beds:4,baths:3,size:'1,650 sq ft',furn:'Partly furnished',price:850000,deal:'Sale',status:'Available'},8),
+ r('p8','Farah Aziz','Reapfield','019-420 6618','groups',['g2'],{condo:'Platino',area:'Gelugor',block:'B',type:'Condo',beds:2,baths:2,size:'900 sq ft',furn:'Fully furnished',price:1450,deal:'Rent',status:'Under offer'},10)]};
+const shErr=e=>{const m=(e&&e.message)||'';const k=['REN not checked yet','No group with that code','Give the group a name','Too many groups','Leaders only','Only the leader can do that','Approve them first','Leaders delete the group or hand it over first'].find(x=>m.includes(x));toast(k||'Could not do that. Check your internet and try again.')};
+const shLoad=async force=>{
+ if(shDemo()){if(!SH.st){SH.st=SH_DEMO();SH.pool=SH_POOL()}return}
+ if(!shReady()||SH.busy)return;if(!force&&SH.st&&Date.now()-SH.at<60000)return;SH.busy=true;
+ try{const g=await sb.rpc('my_groups');if(!g.error)SH.st=g.data;
+  if(SH.st&&SH.st.verified){const p=await sb.rpc('share_pool');if(!p.error)SH.pool=(p.data||[]).map(x=>({k:x.owner+'/'+x.id,an:x.agent_name,aa:x.agent_agency,ap:x.agent_phone,ar:x.agent_ren,scope:x.scope,groups:x.groups||[],d:x.data||{},at:(x.updated_at||'').slice(0,10)}))}else SH.pool=[];
+  SH.at=Date.now()}catch(e){}
+ SH.busy=false;if(sheetFn)drawSheet()};
+const shGroups=()=>((SH.st&&SH.st.groups)||[]).filter(g=>g.status==='active');
+const shVerified=()=>!!(SH.st&&SH.st.verified);
+const shGate=()=>{if(shDemo()&&!SH.st){SH.st=SH_DEMO();SH.pool=SH_POOL()}if(!shOnline()&&!shDemo())return'<p class="banner"><span>Shared listings work in the online Ejen Desk.</span></p>';if(!SH.st)return'<p class="note">Checking…</p>';
+ return shVerified()?'':`<p class="banner"><span>Ejen Desk checks your REN number before you can share or see other agents' listings. Add your REN number in Account and we will check it, usually within a day.</span><button class="btn sm" data-a="account">Account</button></p>`};
+
+/* what other agents get: safe fields only, never the owner or unit number */
+const shBlock=u=>{const m=u.name.slice(lcondo(u).length).trim().match(/^([A-Za-z0-9]{1,3})-/);return m?m[1]:''};
+const shData=u=>({condo:lcondo(u),area:u.area||'',block:shBlock(u),type:u.type||'',beds:u.beds||0,baths:u.baths||0,size:u.size&&u.size!=='–'?u.size:'',furn:u.furn||'',price:u.price||0,deal:u.deal,status:u.status,availFrom:u.status==='Available soon'?u.availFrom||'':''});
+const shOn=u=>!!(u.share&&u.share.ok&&(u.share.m==='all'||(u.share.m==='groups'&&(u.share.g||[]).length)));
+const shRows=()=>S.units.filter(u=>shOn(u)&&!['Rented','Sold'].includes(u.status)).map(u=>({id:u.id,scope:u.share.m,groups:u.share.g||[],data:shData(u)}));
+const shTick=async()=>{if(!shReady()||SH.busy)return;
+ if(SH.join&&!sheetFn){openSheet(groupsSheet);if(!SH.st)shLoad(true);return}
+ if(!SH.st){shLoad(true);return}if(!shVerified())return;
+ const rows=shRows(),me=shMe(),key=JSON.stringify([rows,me]);if(key===SH.last)return;
+ try{const r=await sb.rpc('share_sync',{rows,me});if(!r.error)SH.last=key}catch(e){}};
+setInterval(shTick,5000);
+try{const q=new URLSearchParams(location.search).get('join');if(q){SH.join=q.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8);history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
+
+const shLabel=u=>{if(!shOn(u))return'Private';if(u.share.m==='all')return'All Ejen Desk agents';const n=u.share.g.length;return n===1?'1 group':n+' groups'};
+const shareBlock=u=>`<div class="shbox"><span><b>Sharing with other agents</b><small>${esc(shLabel(u))}${shOn(u)&&['Rented','Sold'].includes(u.status)?' · '+(u.status==='Rented'?'Paused while rented':'Paused while sold'):''}</small></span><button class="btn sm" data-a="shset" data-id="${u.id}">${ic.share}Share settings</button></div>`;
+
+const poolCard=(r,preview)=>{const d=r.d,me=shMe();
+ const msg=`Hi ${r.an}, I'm ${me.name||'an agent'}${me.agency?' from '+me.agency:''}. Is your ${d.beds?d.beds+' bed ':''}unit at ${d.condo}${d.block?' block '+d.block:''} (${priceTxt(d)}) still available? I have a client who may be interested. Open to co-broke?`;
+ return `<div class="pcard"><div class="row" style="justify-content:space-between"><b class="price">${priceTxt(d)}</b>${pill(d.status||'Available',US[d.status]||'var(--blue)')}</div>
+ <b>${esc(d.condo)}${d.block?' · Block '+esc(d.block):''}</b><small>${esc([d.area,d.beds?d.beds+' bed':'',d.baths?d.baths+' bath':'',d.size,d.furn].filter(Boolean).join(' · '))}</small>
+ ${d.availFrom?`<small style="color:#0f7fa8;font-weight:600">Free from ${fd(d.availFrom)}</small>`:''}
+ <small class="ag">${esc(r.an||'Agent')}${r.aa?' · '+esc(r.aa):''}${r.ar?' · '+esc(r.ar):''}${r.at?' · shared '+fd(r.at):''}</small>
+ ${preview?'':r.ap?`<div class="row"><a class="btn sm wa" href="https://wa.me/${waNum(r.ap)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${ic.wa}WhatsApp agent</a><a class="btn sm" href="tel:${esc(r.ap.replace(/[^\d+]/g,''))}">Call</a></div>`:''}</div>`};
+
+/* ---- share settings on a listing ---- */
+let SW=null;
+const shOpt=(k,t,d)=>`<label class="shopt"><input type="radio" name="shm" data-sw="m" value="${k}" ${SW.m===k?'checked':''}><span><b>${t}</b><small>${d}</small></span></label>`;
+const shareSheet=()=>{const u=unitOf(SW.id),gs=shGroups();
+ return `<h2>Share this listing</h2><p class="sub">${esc(u.name)}</p>${shGate()}
+ <div class="shopts">${shOpt('private','Private','Only you see it.')}${shOpt('groups','My groups','Members of the groups you tick.')}
+ ${SW.m==='groups'?(gs.length?`<div class="shgs">${gs.map(g=>`<label class="ck"><input type="checkbox" data-sw="g" value="${g.id}" ${SW.g.includes(g.id)?'checked':''}><span>${esc(g.name)}</span></label>`).join('')}</div>`:`<p class="note" style="margin:4px 0 8px 34px">You are not in a group yet. <button class="btn sm" data-a="shgroups">Create or join a group</button></p>`):''}
+ ${shOpt('all','All Ejen Desk agents','Every agent whose REN number has been checked.')}</div>
+ ${SW.m!=='private'?`<label class="ck" style="margin-top:14px"><input type="checkbox" data-sw="ok" ${SW.ok?'checked':''}><span><b>The owner agrees to co-broke</b></span></label>`:''}
+ <h3 style="margin-top:18px">What other agents see</h3>
+ <div style="margin-top:8px">${poolCard({d:shData(u),an:shMe().name,aa:shMe().agency,ar:shMe().ren,at:''},true)}</div>
+ <p class="note">Never shown: owner name and phone, unit number, documents, tenancy. When the unit is rented or sold, it stops showing by itself.</p>
+ <button class="btn pri" data-a="shsave" style="width:100%;margin-top:14px">Save</button>`};
+
+/* ---- listings other agents share ---- */
+const shWhere=(r,w)=>w==='any'?true:w==='all'?r.scope==='all':w==='agency'?!!shMe().agency&&(r.aa||'').trim().toLowerCase()===shMe().agency.trim().toLowerCase():w.startsWith('g:')?r.groups.includes(w.slice(2)):true;
+const shFilter=f=>(SH.pool||[]).filter(r=>{const d=r.d,q=(f.q||'').toLowerCase().trim();return d.deal===f.deal&&shWhere(r,f.where)&&(!f.agency||r.aa===f.agency)&&(!q||(d.condo+' '+d.area).toLowerCase().includes(q))&&(!+f.max||d.price<=+f.max)&&(!+f.beds||d.beds>=+f.beds)});
+const poolSheet=()=>{const f=SH.f,gs=shGroups(),ags=[...new Set((SH.pool||[]).map(r=>r.aa).filter(Boolean))].sort();
+ const head=`<div class="row" style="justify-content:space-between;margin-right:48px"><h2>Shared by other agents</h2><button class="btn sm" data-a="shgroups">Groups</button></div><p class="sub">Listings other agents share with you. Ask the listing agent before you show a unit.</p>`;
+ const gate=shGate();if(gate||!SH.pool)return head+(gate||'<p class="note">Loading…</p>');
+ const l=shFilter(f);
+ return head+`<div class="seg" style="margin-top:12px"><button aria-pressed="${f.deal==='Rent'}" data-a="shdeal" data-id="Rent">For rent</button><button aria-pressed="${f.deal==='Sale'}" data-a="shdeal" data-id="Sale">For sale</button></div>
+ <div class="cgrid" style="margin-top:6px"><div class="cf"><label class="f" for="sf-where">Where</label><select class="in" id="sf-where" data-sf="where"><option value="any">Everywhere I can see</option>${gs.map(g=>`<option value="g:${g.id}" ${f.where==='g:'+g.id?'selected':''}>Group: ${esc(g.name)}</option>`).join('')}<option value="agency" ${f.where==='agency'?'selected':''}>My agency</option><option value="all" ${f.where==='all'?'selected':''}>Shared with all agents</option></select></div>
+ <div class="cf"><label class="f" for="sf-agency">Agency</label><select class="in" id="sf-agency" data-sf="agency"><option value="">Any agency</option>${ags.map(a=>`<option ${f.agency===a?'selected':''}>${esc(a)}</option>`).join('')}</select></div>
+ <div class="cf"><label class="f" for="sf-max">Up to (RM)</label><input class="in" id="sf-max" data-sf="max" type="number" min="0" inputmode="numeric" value="${esc(f.max)}" placeholder="Any"></div>
+ <div class="cf"><label class="f" for="sf-beds">Rooms (at least)</label><input class="in" id="sf-beds" data-sf="beds" type="number" min="0" inputmode="numeric" value="${esc(f.beds)}" placeholder="Any"></div></div>
+ <input class="search" id="sf-q" data-sf="q" type="search" placeholder="Search condo or area" value="${esc(f.q)}" aria-label="Search condo or area" style="margin-top:4px">
+ <div id="sf-out">${poolList(l)}</div>`};
+const poolList=l=>`<p class="note" style="margin:10px 0">${l.length===1?'1 listing':l.length+' listings'}</p>${l.length?`<div class="pgrid">${l.map(r=>poolCard(r)).join('')}</div>`:'<p class="empty">No shared listings match. Try another filter, or invite agents to your group.</p>'}`;
+
+/* ---- matches from other agents on a customer ---- */
+const poolMatch=k=>(SH.pool||[]).filter(r=>{const d=r.d,a=(k.area||'').toLowerCase().trim();return d.deal===(k.kind==='Buyer'?'Sale':'Rent')&&!['Rented','Sold'].includes(d.status)&&(!k.budget||d.price<=k.budget)&&(!k.beds||d.beds>=k.beds)&&(!a||(d.area+' '+d.condo).toLowerCase().includes(a))});
+const poolBlock=k=>{if(!SH.st)shLoad();let h='<h3 style="margin-top:22px">From other agents</h3>';
+ const gate=shGate();if(gate)return h+gate;if(!SH.pool)return h+'<p class="note">Loading…</p>';
+ const m=poolMatch(k),own=matchUnits(k);
+ return h+(m.length?`<div class="pgrid" style="margin-top:8px">${m.slice(0,4).map(r=>poolCard(r)).join('')}</div>`:'<p class="note">No shared listings fit yet.</p>')
+  +`<div class="row" style="margin-top:10px">${m.length>4?`<button class="btn" data-a="shforcust" data-id="${k.id}">See all ${m.length}</button>`:''}${own.length||m.length?`<button class="btn" data-a="shcopycust" data-id="${k.id}">Copy list for customer</button>`:''}${k.kind==='Buyer'?`<button class="btn" data-a="scalc" data-v="${k.budget||''}">${ic.calc}Loan and costs</button>`:''}</div>`};
+const custListText=k=>{const own=matchUnits(k).map(u=>({d:shData(u)})),l=[...own,...poolMatch(k)];
+ return `*Units for ${k.name}*\n\n`+l.map((r,i)=>{const d=r.d;return `${i+1}. ${d.condo}${d.area?', '+d.area:''}\n   ${[d.beds?d.beds+' bed':'',d.baths?d.baths+' bath':'',d.size,d.furn].filter(Boolean).join(', ')}\n   ${priceTxt(d)}${d.availFrom?', free from '+fd(d.availFrom):''}`}).join('\n\n')+`\n\nTell me which ones you want to view.\n${myAgentName()}`};
+
+/* ---- groups ---- */
+const roleTxt=m=>m.status==='pending'?'Waiting for approval':m.role==='leader'?'Leader':m.role==='co'?'Co-leader':'Member';
+const inviteText=g=>`Join my group "${g.name}" on Ejen Desk so we can share listings with each other. Open ${location.origin+location.pathname}?join=${g.code} or key in the code ${g.code} under Listings, Shared listings, Groups.`;
+const groupCard=g=>{const lead=g.role==='leader',mgr=g.status==='active'&&(lead||g.role==='co'),ms=g.members||[],pend=ms.filter(m=>m.status==='pending'),act=ms.filter(m=>m.status==='active');
+ const sure=k=>SH.sure===k;
+ const mrow=m=>`<li class="mrow"><span class="t"><b>${esc(m.name||'Agent')}${m.me?' (you)':''}</b><small>${esc([roleTxt(m),m.agency,m.phone].filter(Boolean).join(' · '))}</small></span>${mgr&&!m.me&&m.role!=='leader'?`<span class="row">${lead?(m.role==='co'?`<button class="btn sm" data-a="shmem" data-id="${g.id}" data-v="${m.uid}" data-x="member">Make member</button>`:`<button class="btn sm" data-a="shmem" data-id="${g.id}" data-v="${m.uid}" data-x="co">Make co-leader</button>`)+`<button class="btn sm" data-a="shmem" data-id="${g.id}" data-v="${m.uid}" data-x="leader">${sure('leader'+g.id+m.uid)?'Tap again to hand over':'Make leader'}</button>`:''}${lead||m.role==='member'?`<button class="btn sm danger" data-a="shmem" data-id="${g.id}" data-v="${m.uid}" data-x="remove">${sure('remove'+g.id+m.uid)?'Tap again to remove':'Remove'}</button>`:''}</span>`:''}</li>`;
+ return `<details class="gcard" ${SH.open===g.id?'open':''} data-gid="${g.id}"><summary><span class="t"><b>${esc(g.name)}</b><small>${roleTxt(g)}${g.status==='active'?' · '+(g.count===1?'1 member':g.count+' members'):''}</small></span>${mgr&&pend.length?pill(pend.length===1?'1 request':pend.length+' requests','var(--amber)'):''}</summary>
+ ${g.status!=='active'?'<p class="note">The group leader needs to approve you.</p>':''}
+ ${g.code?`<div class="shbox" style="margin-top:8px"><span><b><span>Invite code:</span> ${esc(g.code)}</b><small>Share it on WhatsApp. ${mgr?'You approve each request.':'The leader approves each request.'}</small></span><button class="btn sm" data-a="shinvite" data-id="${g.id}">Copy invite</button></div>`:''}
+ ${mgr&&pend.length?`<h3 style="margin-top:14px">Asking to join</h3><ul class="list">${pend.map(m=>`<li class="mrow"><span class="t"><b>${esc(m.name||'Agent')}</b><small>${esc([m.agency,m.phone].filter(Boolean).join(' · '))}</small></span><span class="row"><button class="btn sm pri" data-a="shmem" data-id="${g.id}" data-v="${m.uid}" data-x="approve">Approve</button><button class="btn sm" data-a="shmem" data-id="${g.id}" data-v="${m.uid}" data-x="remove">Decline</button></span></li>`).join('')}</ul>`:''}
+ ${act.length?`<h3 style="margin-top:14px">Members</h3><ul class="list">${act.map(mrow).join('')}</ul>`:''}
+ <p class="note">The leader only sees listings members choose to share, never their private listings, owners or customers.</p>
+ <div class="row" style="margin-top:8px">${lead?`<button class="btn danger" data-a="shdel" data-id="${g.id}">${sure('del'+g.id)?'Tap again to delete the group':'Delete group'}</button>`:`<button class="btn" data-a="shleave" data-id="${g.id}">${sure('leave'+g.id)?'Tap again to leave':'Leave group'}</button>`}</div></details>`};
+const groupsSheet=()=>{const h='<h2>Groups</h2><p class="sub">Share listings with a team or circle. Listings shared to a group only show for its members.</p>';
+ const gate=shGate();if(gate&&!shDemo())return h+gate+(SH.st&&!shVerified()&&SH.join?`<p class="note">Invite code ${esc(SH.join)} is saved. Join once your REN number is checked.</p>`:'');
+ const gs=(SH.st&&SH.st.groups)||[];
+ return h+`${gs.length?gs.map(groupCard).join(''):'<p class="empty">You are not in a group yet.</p>'}
+ <h3 style="margin-top:20px">Join a group</h3><div class="row"><input class="in" id="gj-code" placeholder="Invite code" value="${esc(SH.join)}" style="flex:1;min-width:140px;text-transform:uppercase" autocomplete="off"><button class="btn pri" data-a="shjoin">Ask to join</button></div>
+ <h3 style="margin-top:20px">Start a group</h3><div class="row"><input class="in" id="gc-name" placeholder="e.g. Team Wong, IQI Penang" style="flex:1;min-width:180px"><button class="btn" data-a="shcreate">Create</button></div>
+ <p class="note">You become the leader. You get an invite code to send on WhatsApp, approve who joins, and can make a member co-leader.</p>`};
+
+/* demo: change the sample groups on screen only */
+const shDemoAct=(a,gid,uid,x)=>{const gs=SH.st.groups,g=gs.find(y=>y.id===gid);
+ if(a==='create'){const c=Math.random().toString(36).slice(2,8).toUpperCase();gs.push({id:'g'+Date.now(),name:x,role:'leader',status:'active',code:c,count:1,members:[{uid:'m0',name:shMe().name,agency:shMe().agency,phone:shMe().phone,role:'leader',status:'active',me:true}]});return c}
+ if(a==='join'){gs.push({id:'g'+Date.now(),name:'Group '+x,role:'member',status:'pending',code:null,count:5,members:null});return 'Group '+x}
+ if(a==='leave'||a==='del'){SH.st.groups=gs.filter(y=>y.id!==gid);return}
+ const m=g.members.find(y=>y.uid===uid);
+ if(x==='approve'){m.status='active';g.count++}else if(x==='remove'){g.members=g.members.filter(y=>y!==m);if(m.status==='active')g.count--}else if(x==='leader'){g.members.forEach(y=>{if(y.me)y.role='co'});m.role='leader';g.role='co'}else m.role=x};
+const shCall=async(fn,args,demo)=>{if(shDemo())return demo();const r=await sb.rpc(fn,args);if(r.error)throw r.error;return r.data};
+
+document.addEventListener('click',async ev=>{const el=ev.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,id=el.dataset.id,v=el.dataset.v;
+ const twice=k=>{if(SH.sure===k){SH.sure='';return true}SH.sure=k;drawSheet();return false};
+ try{switch(a){
+ case'shpool':SH.f.deal='Rent';openSheet(poolSheet);shLoad(true);break;
+ case'shgroups':openSheet(groupsSheet);shLoad(true);break;
+ case'shdeal':SH.f.deal=id;drawSheet();break;
+ case'shforcust':{const k=custOf(id);Object.assign(SH.f,{deal:k.kind==='Buyer'?'Sale':'Rent',where:'any',agency:'',q:k.area||'',max:k.budget||'',beds:k.beds||''});openSheet(poolSheet);break}
+ case'shcopycust':{const k=custOf(id);navigator.clipboard?.writeText(custListText(k)).then(()=>toast('List copied. It has no agent numbers, so you can send it to your customer.'),()=>toast('Copy was blocked here.'));break}
+ case'shset':{const u=unitOf(id),s=u.share||{};SW={id,m:s.m||'private',g:(s.g||[]).slice(),ok:!!s.ok};openSheet(shareSheet);shLoad();break}
+ case'shsave':{const u=unitOf(SW.id);if(SW.m==='groups'&&!SW.g.length){toast('Tick at least one group');break}if(SW.m!=='private'&&!SW.ok){toast('Tick that the owner agrees to co-broke first');break}
+  u.share=SW.m==='private'?{m:'private',g:[],ok:false}:{m:SW.m,g:SW.m==='groups'?SW.g:[],ok:true};const uid=SW.id;SW=null;
+  openSheet(unitSheet(uid),['units',uid]);render();toast(shOn(u)?(shVerified()||shDemo()?'Shared. Other agents can find it now.':'Saved. It shows to other agents once your REN number is checked.'):'This listing is private');break}
+ case'shinvite':{const g=SH.st.groups.find(x=>x.id===id);navigator.clipboard?.writeText(inviteText(g)).then(()=>toast('Invite copied. Paste it into WhatsApp.'),()=>toast('Copy was blocked here.'));break}
+ case'shcreate':{const n=($('#gc-name').value||'').trim();if(n.length<2){toast('Give the group a name');break}const c=await shCall('group_create',{gname:n,me:shMe()},()=>shDemoAct('create',null,null,n));toast('Group created. Invite code '+c);await shLoad(true);drawSheet();break}
+ case'shjoin':{const c=($('#gj-code').value||'').trim().toUpperCase();if(!c){toast('Key in the invite code');break}const n=await shCall('group_join',{gcode:c,me:shMe()},()=>shDemoAct('join',null,null,c));SH.join='';toast('Asked to join '+n+'. The leader needs to approve you.');await shLoad(true);drawSheet();break}
+ case'shmem':{const x=el.dataset.x;if((x==='remove'||x==='leader')&&!el.closest('li').querySelector('[data-x="approve"]')&&!twice(x+id+v))break;SH.open=id;await shCall('group_member_set',{gid:id,uid:v,act:x},()=>shDemoAct('mem',id,v,x));toast(x==='approve'?'Approved':x==='remove'?'Removed':'Changed');await shLoad(true);drawSheet();break}
+ case'shleave':if(!twice('leave'+id))break;await shCall('group_leave',{gid:id},()=>shDemoAct('leave',id));toast('You left the group');await shLoad(true);drawSheet();break;
+ case'shdel':if(!twice('del'+id))break;await shCall('group_delete',{gid:id},()=>shDemoAct('del',id));toast('Group deleted');await shLoad(true);drawSheet();break;
+ }}catch(e){shErr(e)}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList&&d.classList.contains('gcard')&&d.open)SH.open=d.dataset.gid},true);
+document.addEventListener('change',ev=>{const t=ev.target;if(!t.dataset)return;
+ if(t.dataset.sw&&SW){const f=t.dataset.sw;if(f==='m'){SW.m=t.value;drawSheet()}else if(f==='ok')SW.ok=t.checked;else if(f==='g'){SW.g=SW.g.filter(x=>x!==t.value);if(t.checked)SW.g.push(t.value)}}
+ if(t.dataset.sf&&['where','agency'].includes(t.dataset.sf)){SH.f[t.dataset.sf]=t.value;const o=$('#sf-out');if(o)o.innerHTML=poolList(shFilter(SH.f))}});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.sf||['where','agency'].includes(t.dataset.sf))return;SH.f[t.dataset.sf]=t.value;const o=$('#sf-out');if(o)o.innerHTML=poolList(shFilter(SH.f))});
+/* ---- sales calculator: loan instalment, DSR, buyer's costs ---- */
+S.scalc=S.scalc||{unit:'',label:'',who:'',price:'',margin:90,rate:4.2,yrs:35,inc:'',com:'',first:'no',disb:'',val:''};
+const motDuty=p=>{const b=[[100000,.01],[400000,.02],[500000,.03],[Infinity,.04]];let left=p,d=0;for(const[w,r]of b){const x=Math.min(left,w);if(x<=0)break;d+=Math.ceil(x/100)*100*r;left-=x}return Math.round(d)};
+const sroFee=v=>v>0?Math.max(500,Math.min(v,500000)*.0125+Math.max(0,v-500000)*.01):0;
+const instal=(L,rate,yrs)=>{const r=rate/1200,n=yrs*12;if(!(L>0)||!(n>0))return 0;return r>0?L*r/(1-Math.pow(1+r,-n)):L/n};
+const scalcNums=k=>{const p=+k.price||0,L=Math.round(p*(+k.margin||0)/100),ins=instal(L,+k.rate||0,+k.yrs||0),inc=+k.inc||0,com=+k.com||0,ex=k.first==='yes'&&p<=500000;
+ const mot=ex?0:motDuty(p),lsd=ex?0:Math.round(L*.005),fs=sroFee(p),fl=sroFee(L),sst=Math.round((fs+fl)*.08);
+ const r=(+k.rate||0)/1200,n=(+k.yrs||0)*12,maxIns=inc*.7-com,maxL=maxIns>0?(r>0?maxIns*(1-Math.pow(1+r,-n))/r:maxIns*n):0;
+ const cash=[['Down payment',p-L],['Stamp duty on the transfer (MOT)',mot],['Stamp duty on the loan (0.5%)',lsd],["Lawyer's fee, sale agreement",Math.round(fs)],["Lawyer's fee, loan agreement",Math.round(fl)],["SST on lawyers' fees (8%)",sst],['Disbursements',+k.disb||0],['Valuation fee',+k.val||0]];
+ return{p,L,ins,inc,com,ex,cash:cash.filter(([l,v])=>v>0||/^Stamp duty/.test(l)&&p),tot:cash.reduce((s,x)=>s+x[1],0),dsr:inc?(com+ins)/inc*100:null,maxL,need:(ins+com)/.7}};
+const dsrTxt=d=>d==null?'':d<=60?'Comfortable for most banks':d<=70?'Borderline: some banks may say no':'Too high for most banks';
+const scalcOut=()=>{const k=S.scalc,x=scalcNums(k);if(!x.p)return'<p class="empty">Key in the price to see the loan and costs.</p>';
+ return `<div class="kv"><div><span>Loan (${+k.margin}%)</span><b>${rm(x.L)}</b></div><div><span>Monthly instalment</span><b>${rm(Math.round(x.ins))}</b></div>
+ <div><span>DSR</span><b style="color:${x.dsr==null?'inherit':x.dsr<=60?'var(--green)':x.dsr<=70?'var(--amber)':'var(--red)'}">${x.dsr==null?'Add income':Math.round(x.dsr)+'%'}</b></div><div><span>Income needed (70% DSR)</span><b>${rm(Math.ceil(x.need/10)*10)}</b></div></div>
+ ${x.dsr!=null?`<p class="note">${dsrTxt(x.dsr)}. At 70% DSR this buyer can borrow up to about ${rm(Math.floor(x.maxL/1000)*1000)}.</p>`:''}
+ <div class="scroll"><table><tbody>${x.cash.map(([l,v])=>`<tr><td>${esc(l)}</td><td class="n">${rm(v)}</td></tr>`).join('')}</tbody><tfoot><tr><th style="color:var(--ink);font-size:16px;padding-top:14px">Cash needed upfront</th><td class="n" style="font:800 24px 'Inter Tight',sans-serif;padding-top:12px">${rm(x.tot)}</td></tr></tfoot></table></div>`};
+const scalcText=k=>{const x=scalcNums(k);return `*Buying cost${k.label?': '+k.label:''}*\n`+(k.who?`For ${k.who}\n`:'')+`Price: ${rm(x.p)}\nLoan: ${rm(x.L)} (${+k.margin}%), ${+k.yrs} years at ${+k.rate}%\n*Monthly instalment: about ${rm(Math.round(x.ins))}*\n\n*Cash needed upfront*\n`+x.cash.map(([l,v])=>`${l}: ${rm(v)}`).join('\n')+`\n------------------------\n*Total: ${rm(x.tot)}*\n`+(x.ex?'\nFirst home: stamp duty exemption applied.\n':'')+`\nEstimate only. Final figures depend on the bank and the lawyer.\nPrepared by ${myAgentName()}`};
+const calcSeg=m=>`<div class="seg" style="margin-bottom:12px"><button aria-pressed="${m==='rent'}" data-a="calc">Rent</button><button aria-pressed="${m==='sale'}" data-a="scalc">Buy</button></div>`;
+const scalcSheet=()=>{const k=S.scalc,sales=S.units.filter(u=>u.deal==='Sale');
+ const n=(f,t,step,ph)=>`<div class="cf"><label class="f" for="sc-${f}">${t}</label><input class="in" id="sc-${f}" data-sc="${f}" type="number" min="0" step="${step}" inputmode="decimal" value="${esc(k[f])}"${ph?` placeholder="${ph}"`:''}></div>`;
+ return `${calcSeg('sale')}<h2>Loan and buying cost calculator</h2><p class="sub">Monthly instalment, DSR and the cash a buyer needs on top of the loan.</p>
+ ${sales.length?`<label class="f" for="sc-unit">Fill from a listing (optional)</label><select class="in" id="sc-unit" data-sc="unit"><option value="">Not linked to a listing</option>${sales.map(u=>`<option value="${u.id}" ${u.id===k.unit?'selected':''}>${esc(u.name)}</option>`).join('')}</select>`:''}
+ <div class="cgrid">${n('price','Price (RM)',1000,'e.g. 480000')}${n('margin','Loan (% of price)',5)}${n('rate','Interest rate (% a year)',0.05)}
+ <div class="cf"><label class="f" for="sc-yrs">Loan years</label><select class="in" id="sc-yrs" data-sc="yrs">${[35,30,25,20,15,10].map(y=>`<option value="${y}" ${+k.yrs===y?'selected':''}>${y} years</option>`).join('')}</select></div></div>
+ <h3 style="margin-top:16px">Buyer's income</h3>
+ <div class="cgrid">${n('inc','Net income a month (RM)',100,'After EPF and tax')}${n('com','Other loans a month (RM)',50,'Car, PTPTN, cards')}</div>
+ <div id="sc-out">${scalcOut()}</div>
+ <div class="row" style="margin-top:12px"><button class="btn pri" data-a="scopy">Copy for WhatsApp</button><button class="btn" data-a="sreset">Clear</button></div>
+ <h3 style="margin-top:20px">Costs</h3>
+ <div class="cgrid"><div class="cf"><label class="f" for="sc-first">First home, Malaysian buyer</label><select class="in" id="sc-first" data-sc="first"><option value="no" ${k.first!=='yes'?'selected':''}>No</option><option value="yes" ${k.first==='yes'?'selected':''}>Yes</option></select></div>
+ ${n('disb','Disbursements (RM)',50,'0')}${n('val','Valuation fee (RM)',50,'0')}</div>
+ <h3 style="margin-top:16px">On the message (optional)</h3>
+ <div class="cgrid"><div class="cf"><label class="f" for="sc-label">Unit or condo</label><input class="in" id="sc-label" data-sc="label" value="${esc(k.label)}" placeholder="Optional"></div>
+ <div class="cf"><label class="f" for="sc-who">Buyer name</label><input class="in" id="sc-who" data-sc="who" value="${esc(k.who)}" placeholder="Optional"></div></div>
+ <p class="note">Estimates only. Banks use their own DSR limits, often 60% to 70% of net income. Stamp duty on the transfer: 1% of the first RM100,000, 2% up to RM500,000, 3% up to RM1 million, 4% above. Loan stamp duty 0.5%. First home exemption: Malaysian first-time buyers, price up to RM500,000. Lawyers' fees use the 2023 scale (1.25% of the first RM500,000, 1% above, at least RM500) plus 8% SST; many lawyers give a discount.</p>`};
+document.addEventListener('click',ev=>{const el=ev.target.closest('[data-a]');if(!el)return;const a=el.dataset.a;
+ switch(a){
+ case'scalc':if(el.dataset.v)S.scalc.price=el.dataset.v;openSheet(scalcSheet);break;
+ case'scopy':{if(!+S.scalc.price){toast('Key in the price first');break}navigator.clipboard?.writeText(scalcText(S.scalc)).then(()=>toast('Breakdown copied. Paste it into WhatsApp.'),()=>toast('Copy was blocked here.'));break}
+ case'sreset':S.scalc={unit:'',label:'',who:'',price:'',margin:90,rate:4.2,yrs:35,inc:'',com:'',first:'no',disb:'',val:''};drawSheet();break}});
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.sc)return;const f=t.dataset.sc;
+ if(f==='unit'){S.scalc.unit=t.value;const u=unitOf(t.value);if(u)Object.assign(S.scalc,{label:u.name,price:u.price||''});drawSheet();return}
+ S.scalc[f]=t.value;if(f==='first'||f==='yrs'){drawSheet();return}const o=$('#sc-out');if(o)o.innerHTML=scalcOut()});
 /* feat-end */
 /* i18n-ui start */
 /* language picker, works like the theme picker */
