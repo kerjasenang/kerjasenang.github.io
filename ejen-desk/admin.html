@@ -53,13 +53,15 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const days=s=>s?Math.round((new Date(s+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5):null;
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)};
 const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='6'+d;return d};
-let A=[],P=[],tab='home',INV='';
-const status=a=>{if(a.plan!=='pro')return['Free','#8896a3'];const d=days(a.paid_until);if(d===null)return['Pro','var(--blue)'];if(d<0)return['Overdue','var(--red)'];if(d<=7)return['Due in '+d+'d','var(--amber)'];return['Active','var(--green)']};
+let A=[],P=[],tab='home',INV='',SETS={pay_whatsapp:'',pay_note:'',seats_left:150};
+const status=a=>{if(a.plan!=='pro')return a.is_pro?['Pro (free weeks)','var(--blue)']:['Free','#8896a3'];const d=days(a.paid_until);if(d===null)return['Pro','var(--blue)'];if(d<0)return['Overdue','var(--red)'];if(d<=7)return['Due in '+d+'d','var(--amber)'];return['Active','var(--green)']};
 const pill=([t,c])=>`<span class="pill" style="--c:${c}">${esc(t)}</span>`;
 const err=e=>(e&&e.message)||String(e);
 const rpc=async(f,args)=>{const r=await sb.rpc(f,args||{});if(r.error)throw new Error(r.error.message);return r.data};
 
 async function load(){[A,P]=await Promise.all([rpc('admin_agents'),rpc('admin_payments')]);try{INV=await rpc('admin_get_invite')}catch(e){}
+ try{const L=await rpc('admin_plan_list');A.forEach(a=>Object.assign(a,L.find(y=>y.user_id===a.user_id)||{}))}catch(e){}
+ try{SETS=await rpc('admin_get_settings')}catch(e){}
  try{const R=await rpc('admin_ren_list');A.forEach(a=>{const x=R.find(y=>y.user_id===a.user_id);a.ren_ok=!!(x&&x.ren_ok);a.me_ren=(x&&x.me_ren)||''})}catch(e){}}
 function login(msg){$('#nav').hidden=true;$('#main').innerHTML=`<div class="login panel"><h1>Admin sign in</h1><p class="sub">Use your Ejen Desk email and password. Only admins can open this page.</p>
  <form id="lf"><label for="le">Email</label><input class="in" id="le" type="email" autocomplete="email" required><label for="lp">Password</label><input class="in" id="lp" type="password" autocomplete="current-password" required>
@@ -77,7 +79,7 @@ V.home=()=>{const pro=A.filter(a=>a.plan==='pro'),m=today().slice(0,7),inMonth=P
  return `<h1>Overview</h1><p class="sub">${fd(today())}</p><div class="cards">
  <div class="card"><small>Agents</small><b>${A.length}</b></div><div class="card"><small>Pro agents</small><b>${pro.length}</b></div>
  <div class="card"><small>Money in this month</small><b>${rm(inMonth)}</b></div><div class="card"><small>Renewals in 14 days</small><b>${due.length}</b></div>
- <div class="card"><small>Overdue</small><b style="color:${over.length?'var(--red)':'inherit'}">${over.length}</b></div><div class="card"><small>Used the app in 7 days</small><b>${active7}</b></div></div>
+ <div class="card"><small>Overdue</small><b style="color:${over.length?'var(--red)':'inherit'}">${over.length}</b></div><div class="card"><small>Used the app in 7 days</small><b>${active7}</b></div><div class="card"><small>Founding seats left</small><b>${SETS.seats_left} of 150</b></div></div>
  <h2>Renewals due and overdue</h2>${agentTable([...over,...due],true)||'<p class="note">Nobody is due in the next 14 days.</p>'}
  <h2>Newest agents</h2>${agentTable(A.slice(0,5))||'<p class="note">No agents yet.</p>'}`};
 const agentTable=(list,renew)=>list.length?`<div class="scroll"><table><thead><tr><th>Agent</th><th>Plan</th><th>Paid until</th><th>Usage</th><th>Last active</th>${renew?'<th></th>':''}</tr></thead><tbody>${list.map(a=>`<tr class="click" data-open="${a.user_id}"><td><b>${esc(a.name||'(no name)')}</b><br><span class="note">${esc(a.email)}${a.phone?' · '+esc(a.phone):''}${a.agency?' · '+esc(a.agency):''}</span></td><td>${pill(status(a))}${a.billing&&a.plan==='pro'?' <span class="note">'+esc(a.billing)+'</span>':''}</td><td>${fd(a.paid_until)}</td><td class="note">${a.n_contacts} units called · ${a.n_units} listings · ${a.n_ten} tenancies · ${a.n_custs} customers · ${a.storage_mb} MB</td><td class="note">${fd(a.last_saved||a.last_sign_in)}</td>${renew?`<td>${a.phone?`<a class="btn sm" target="_blank" rel="noopener" href="${renewLink(a)}" data-stop>WhatsApp reminder</a>`:'<span class="note">No phone</span>'}</td>`:''}</tr>`).join('')}</tbody></table></div>`:'';
@@ -92,7 +94,11 @@ V.pays=()=>`<h1>Payments</h1><p class="sub">${P.length} payments · ${rm(P.reduc
  ${P.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Agent</th><th>Amount</th><th>Method</th><th>Months</th><th>Covers until</th><th>Reference</th><th></th></tr></thead><tbody>${P.map(p=>`<tr><td>${fd(p.paid_on)}</td><td>${esc(p.name||p.email||'(deleted)')}</td><td class="n">${rm(p.amount)}</td><td>${esc(p.method)}</td><td>${p.months}</td><td>${fd(p.period_to)}</td><td>${esc(p.ref)}</td><td><button class="btn sm danger" data-delpay="${p.id}">Delete</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="note">No payments yet.</p>'}`;
 V.settings=()=>`<h1>Settings</h1><div class="panel"><h2 style="margin-top:0">Invite code for new agents</h2><p class="note">Agents type this when they create an account. Changing it does not affect agents who already joined.</p>
  <div class="row"><input class="in" id="inv" value="${esc(INV)}" style="max-width:220px"><button class="btn pri" id="saveInv">Save invite code</button></div>
- <p class="note" style="margin-top:14px">Agent sign-up link: <a href="./" target="_blank">kerjasenang.github.io/ejen-desk</a></p></div>`;
+ <h2>How agents pay you</h2><p class="note">Shown to Free agents on the upgrade screen. The Upgrade button opens WhatsApp to this number with their email filled in. After they pay, record the payment on their page and they become Pro.</p>
+ <label for="pwa">Your WhatsApp number</label><div class="row"><input class="in" id="pwa" value="${esc(SETS.pay_whatsapp)}" placeholder="e.g. 012-345 6789" style="max-width:220px"></div>
+ <label for="pnote">Extra note (optional, e.g. bank details)</label><input class="in" id="pnote" value="${esc(SETS.pay_note)}" placeholder="e.g. Maybank 1234 5678 9012, Kerja Senang">
+ <div class="row" style="margin-top:10px"><button class="btn pri" id="savePay">Save</button></div>
+ <p class="note" style="margin-top:14px">Founding seats left: ${SETS.seats_left} of 150. Agent sign-up link: <a href="./" target="_blank">kerjasenang.github.io/ejen-desk</a></p></div>`;
 
 function agentDlg(uid){const a=A.find(x=>x.user_id===uid);if(!a)return;const mine=P.filter(p=>p.user_id===uid);const sup=a.support_until&&new Date(a.support_until)>new Date();
  $('#dlg').innerHTML=`<div class="row" style="justify-content:space-between"><h1>${esc(a.name||'(no name)')}</h1><button class="btn" data-close>Close</button></div>
@@ -106,10 +112,14 @@ function agentDlg(uid){const a=A.find(x=>x.user_id===uid);if(!a)return;const min
  <div><label for="dr">REN number</label><input class="in" id="dr" value="${esc(a.ren||a.me_ren||'')}" placeholder="e.g. REN 12345"></div></div>
  <label style="display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600"><input type="checkbox" id="renok" data-renok="${a.user_id}" ${a.ren_ok?'checked':''} style="width:20px;height:20px"> REN checked: can share and see shared listings</label>
  <p class="note" style="margin-top:4px">${a.me_ren?'The agent typed: '+esc(a.me_ren)+'. ':'The agent has not typed a REN number yet. '}Check it on the Board of Valuers (LPPEH) register before ticking. This saves straight away.</p>
+ <label style="display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600"><input type="checkbox" data-founding="${a.user_id}" ${a.founding?'checked':''} style="width:20px;height:20px"> Founding member (RM29 a month or RM290 a year for life)</label>
+ <p class="note" style="margin-top:4px">Ticked by itself when you record their first payment while founding seats are left. Saves straight away.</p>
+ <div class="row" style="align-items:flex-end;margin-top:8px"><div><label for="dru">Free Pro from invites until</label><input class="in" id="dru" type="date" value="${a.ref_until||''}"></div><button class="btn" data-saveru="${uid}">Save date</button></div>
+ <p class="note" style="margin-top:4px">${a.referred_by_name?'Invited by '+esc(a.referred_by_name)+' · ':''}Invited ${a.friends||0} agent${a.friends===1?'':'s'} (${a.friends_done||0} used it 3 days) · opened the app on ${a.days_used||0} day${a.days_used===1?'':'s'}${a.ref_code?' · invite code '+esc(a.ref_code):''}</p>
  <label for="dn">Notes (only admins see this)</label><input class="in" id="dn" value="${esc(a.note)}">
  <div class="row" style="margin-top:12px"><button class="btn pri" data-saveagent="${uid}">Save plan</button>${a.phone&&a.plan==='pro'?`<a class="btn" target="_blank" rel="noopener" href="${renewLink(a)}">WhatsApp renewal reminder</a>`:''}</div></div>
  <div class="panel"><h2 style="margin-top:0">Record a payment</h2><p class="note">Saving moves "paid until" forward by the months paid and makes the agent Pro.</p><div class="grid">
- <div><label for="pa">Amount (RM)</label><input class="in" id="pa" type="number" min="0" step="1" value="29"></div>
+ <div><label for="pa">Amount (RM)</label><input class="in" id="pa" type="number" min="0" step="1" value="${a.founding||SETS.seats_left>0?29:39}"></div>
  <div><label for="pm">Months paid</label><select class="in" id="pm">${[1,3,6,12].map(m=>`<option value="${m}">${m===12?'12 (1 year)':m}</option>`).join('')}</select></div>
  <div><label for="pw">Method</label><select class="in" id="pw">${['Bank transfer','DuitNow','Billplz','Cash','Other'].map(m=>`<option>${m}</option>`).join('')}</select></div>
  <div><label for="pd">Date paid</label><input class="in" id="pd" type="date" value="${today()}"></div>
@@ -144,12 +154,14 @@ document.addEventListener('click',async e=>{const t=e.target;
  if(t.dataset.email){await tool({action:'change_email',uid:t.dataset.email,email:$('#ne').value});toast('Email changed');await refresh(t.dataset.email)}
  if(t.dataset.recs){const rows=await rpc('admin_agent_records',{uid:t.dataset.recs});const by={};rows.forEach(r=>(by[r.coll]=by[r.coll]||[]).push(r.data));
   $('#recs').innerHTML=Object.keys(by).filter(c=>c!=='me').map(c=>`<h2>${esc(LBL[c]||c)} (${by[c].length})</h2><div class="scroll"><table><tbody>${by[c].slice(0,300).map(d=>`<tr>${recLine(c,d).map(v=>`<td>${esc(v??'')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')||'<p class="note">No records.</p>'}
+ if(t.id==='savePay'){let n=$('#pwa').value.replace(/\D/g,'');if(n.startsWith('0'))n='6'+n;await rpc('admin_set_setting',{k:'pay_whatsapp',v:n});await rpc('admin_set_setting',{k:'pay_note',v:$('#pnote').value.trim()});SETS=await rpc('admin_get_settings');toast('Saved');draw()}
+ if(t.dataset.saveru){await rpc('admin_set_ref_until',{uid:t.dataset.saveru,d:$('#dru').value||null});toast('Saved');await refresh(t.dataset.saveru)}
  if(t.id==='saveInv'){await rpc('admin_set_invite',{code:$('#inv').value});INV=await rpc('admin_get_invite');toast('Invite code saved: '+INV);draw()}
  if(t.id==='csvA')csv([['Name','Email','Phone','Agency','REN','Plan','Billing','Paid until','Status','Referral weeks','Units called','Listings','Tenancies','Customers','Storage MB','Paid total','Joined','Last active'],...A.map(a=>[a.name,a.email,a.phone,a.agency,a.ren,a.plan,a.billing,a.paid_until,status(a)[0],a.ref_weeks,a.n_contacts,a.n_units,a.n_ten,a.n_custs,a.storage_mb,a.paid_total,String(a.joined).slice(0,10),String(a.last_saved||a.last_sign_in||'').slice(0,10)])],'Ejen Desk agents '+today()+'.csv');
  if(t.id==='csvP')csv([['Date','Agent','Email','Amount','Method','Months','Covers until','Reference'],...P.map(p=>[p.paid_on,p.name,p.email,p.amount,p.method,p.months,p.period_to,p.ref])],'Ejen Desk payments '+today()+'.csv');
  }catch(x){toast(err(x))}
 });
-document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&t.dataset.renok){try{await rpc('admin_set_ren_ok',{uid:t.dataset.renok,ok:t.checked});toast(t.checked?'REN checked. This agent can now share listings.':'REN check removed. Their shared listings are hidden.');await refresh(t.dataset.renok)}catch(x){toast(err(x));t.checked=!t.checked}}});
+document.addEventListener('change',async e=>{const t=e.target;if(t.dataset&&t.dataset.founding){try{await rpc('admin_set_founding',{uid:t.dataset.founding,yes:t.checked});toast(t.checked?'Founding member':'Founding removed');await refresh(t.dataset.founding)}catch(x){toast(err(x))}return}if(t.dataset&&t.dataset.renok){try{await rpc('admin_set_ren_ok',{uid:t.dataset.renok,ok:t.checked});toast(t.checked?'REN checked. This agent can now share listings.':'REN check removed. Their shared listings are hidden.');await refresh(t.dataset.renok)}catch(x){toast(err(x));t.checked=!t.checked}}});
 document.addEventListener('input',e=>{if(e.target.id==='aq'){AQ=e.target.value;const p=e.target.selectionStart;draw();const q=$('#aq');q.focus();q.setSelectionRange(p,p)}if(e.target.id==='af'){AF=e.target.value;draw()}});
 start();
 })();
