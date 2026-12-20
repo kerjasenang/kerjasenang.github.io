@@ -1,1 +1,1 @@
-window.DUIT_SB={"url":"https://gixkmxhyerxccngbzzcn.supabase.co","key":"sb_publishable_b9KWXlT-Ri0MnhhlEluJ5A_fvlQBd90"};
+window.DUIT_SB={"url":"https://ddjxuinaknmnhjywfqvq.supabase.co","key":"sb_publishable_uWbE2ED7ZpBhI1n82bwmsg_QUbjmJyT"};
