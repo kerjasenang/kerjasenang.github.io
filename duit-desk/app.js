@@ -890,7 +890,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{const isReset=/type=recovery/.test(location.hash);
  if(sb){sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')gate('reset')});
-  if(isReset)return;const{data}=await sb.auth.getSession();if(data.session){startCloud(data.session.user);return}}
+  if(isReset)return;const{data}=await sb.auth.getSession();if(data.session){
+  if(navigator.onLine){const u=await sb.auth.getUser();if(u.error&&u.error.status&&u.error.status<500){await sb.auth.signOut({scope:'local'}).catch(()=>{});localStorage.removeItem('duit-sb');gate('in');return}}
+  startCloud(data.session.user);return}}
  if(localStorage.getItem('duit:mode')==='local'){startLocal();return}gate('in')})();
 window.__duit={S,splitCalc,SP,CK,calcRes,docTotals,billState,billNext,sums};
 })();
