@@ -31,7 +31,7 @@
   function build() {
     if (document.querySelector('.ks-demobar')) return;
     var others = DEMOS.filter(function (d) { return d.id !== cur.id; }).map(function (d) {
-      return '<a href="/' + d.id + '-demo/"><b>' + esc(d.name) + '</b><small>' + esc(d.what) + '</small></a>';
+      return '<a href="/' + d.id + '-demo/?v=2"><b>' + esc(d.name) + '</b><small>' + esc(d.what) + '</small></a>';
     }).join('');
     var bar = document.createElement('div');
     bar.className = 'ks-demobar';
@@ -42,7 +42,7 @@
         '<a class="kd-back" href="' + esc(back) + '">← Back</a>' +
         '<a class="kd-home" href="/">Home</a>' +
         '<details class="kd-more"><summary>Other demos ▾</summary><div class="kd-menu">' + others +
-          '<a href="/#products"><b>All products</b><small>Kerja Senang home</small></a></div></details>' +
+          '<a href="/#products"><b>All our apps</b><small>Kerja Senang home</small></a></div></details>' +
         '<a class="kd-pre" href="/?want=' + encodeURIComponent(cur.name) + '#interest">Pre-register →</a>' +
       '</div>' +
       '<div class="kd-msg">👀 <b>' + esc(cur.name) + ' demo</b> ' + esc(cur.msg) + ' <a href="' + productPage + '">About ' + esc(cur.name) + '</a>' +
