@@ -50,3 +50,16 @@ footer{padding:30px 0 40px;color:var(--grey);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 footer a{color:var(--grey)}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 5px}}
+.shots{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:22px;margin:18px -22px 0;padding:6px 22px 18px;scrollbar-width:thin}
+.shots figure{flex:0 0 220px;margin:0;scroll-snap-align:start}
+.shots a{display:block;border-radius:26px;overflow:hidden;border:6px solid #14161F;background:#14161F;box-shadow:0 10px 24px rgba(11,58,87,.18)}
+.shots img{display:block;width:100%;height:auto}
+.shots figcaption{font-size:15px;line-height:1.5;margin-top:10px;color:#2d3140}
+.shots figcaption b{display:block;color:var(--ink);font-size:16px}
+.shots-hint{font-size:14px;color:var(--grey);margin:0}
+ol.howto{counter-reset:s;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+ol.howto li{counter-increment:s;position:relative;padding:16px 18px 16px 66px;background:var(--soft);border-radius:16px;font-size:16px;color:#2d3140}
+ol.howto li::before{content:counter(s);position:absolute;left:18px;top:15px;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center}
+ol.howto li strong{display:block;color:var(--ink);font-size:17px}
+ol.howto li b{color:var(--ink)}
+ol.howto li .how{display:block;margin-top:8px;font-size:15px;color:var(--grey)}
