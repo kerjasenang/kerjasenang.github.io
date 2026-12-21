@@ -1535,7 +1535,7 @@ const plPay=()=>{const n=String((PL.i&&PL.i.pay_whatsapp)||'').replace(/\D/g,'')
  const t=`Hi, I'd like to upgrade Ejen Desk to Pro (RM${p.m} a month or RM${p.y} a year). My account: ${ME.email}`;
  return n?`<a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/${n}?text=${encodeURIComponent(t)}">Upgrade to Pro on WhatsApp</a>`:`<p class="note">To upgrade, message the person who gave you Ejen Desk. Your account: <b class="noi18n">${esc(ME.email)}</b></p>`};
 const plOffer=()=>{const p=plPrice(),i=PL.i||{};return `<div class="plbox"><b>Pro: RM${p.m} a month or RM${p.y} a year</b>
- ${p.f?`<p class="note" style="margin:4px 0 0">Founding price, kept for life while you stay subscribed. ${i.seats_left} of 150 founding seats left.</p>`:''}
+ ${p.f?`<p class="note" style="margin:4px 0 0">Founding price, kept for life while you stay subscribed. ${i.seats_left} of 200 founding seats left.</p>`:''}
  <ul class="plul"><li>No limits on listings, tenancies, customers and call lists</li><li>2 GB for documents and photos</li><li>Reports and quotations without "Made with Ejen Desk"</li><li>Call lists as Excel</li><li>Read whole WhatsApp group chats for listings</li><li>All 20 themes</li></ul>
  ${plPay()}${i.pay_note?`<p class="note" style="margin-top:8px">${esc(i.pay_note)}</p>`:''}</div>`};
 const plInvite=()=>{const i=PL.i||{};return `<h3 style="margin-top:22px">Invite agents, get free Pro</h3><p class="note">Share your link. When a friend signs up with it and uses Ejen Desk on 3 different days, you get 1 week of Pro free. Weeks add up, up to 52 a year.</p>

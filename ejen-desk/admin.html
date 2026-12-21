@@ -53,7 +53,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth
 const days=s=>s?Math.round((new Date(s+'T00:00:00')-new Date(today()+'T00:00:00'))/864e5):null;
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2800)};
 const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('0'))d='6'+d;return d};
-let A=[],P=[],tab='home',INV='',SETS={pay_whatsapp:'',pay_note:'',seats_left:150};
+let A=[],P=[],tab='home',INV='',SETS={pay_whatsapp:'',pay_note:'',seats_left:200};
 const status=a=>{if(a.plan!=='pro')return a.is_pro?['Pro (free weeks)','var(--blue)']:['Free','#8896a3'];const d=days(a.paid_until);if(d===null)return['Pro','var(--blue)'];if(d<0)return['Overdue','var(--red)'];if(d<=7)return['Due in '+d+'d','var(--amber)'];return['Active','var(--green)']};
 const pill=([t,c])=>`<span class="pill" style="--c:${c}">${esc(t)}</span>`;
 const err=e=>(e&&e.message)||String(e);
@@ -79,7 +79,7 @@ V.home=()=>{const pro=A.filter(a=>a.plan==='pro'),m=today().slice(0,7),inMonth=P
  return `<h1>Overview</h1><p class="sub">${fd(today())}</p><div class="cards">
  <div class="card"><small>Agents</small><b>${A.length}</b></div><div class="card"><small>Pro agents</small><b>${pro.length}</b></div>
  <div class="card"><small>Money in this month</small><b>${rm(inMonth)}</b></div><div class="card"><small>Renewals in 14 days</small><b>${due.length}</b></div>
- <div class="card"><small>Overdue</small><b style="color:${over.length?'var(--red)':'inherit'}">${over.length}</b></div><div class="card"><small>Used the app in 7 days</small><b>${active7}</b></div><div class="card"><small>Founding seats left</small><b>${SETS.seats_left} of 150</b></div></div>
+ <div class="card"><small>Overdue</small><b style="color:${over.length?'var(--red)':'inherit'}">${over.length}</b></div><div class="card"><small>Used the app in 7 days</small><b>${active7}</b></div><div class="card"><small>Founding seats left</small><b>${SETS.seats_left} of 200</b></div></div>
  <h2>Renewals due and overdue</h2>${agentTable([...over,...due],true)||'<p class="note">Nobody is due in the next 14 days.</p>'}
  <h2>Newest agents</h2>${agentTable(A.slice(0,5))||'<p class="note">No agents yet.</p>'}`};
 const agentTable=(list,renew)=>list.length?`<div class="scroll"><table><thead><tr><th>Agent</th><th>Plan</th><th>Paid until</th><th>Usage</th><th>Last active</th>${renew?'<th></th>':''}</tr></thead><tbody>${list.map(a=>`<tr class="click" data-open="${a.user_id}"><td><b>${esc(a.name||'(no name)')}</b><br><span class="note">${esc(a.email)}${a.phone?' · '+esc(a.phone):''}${a.agency?' · '+esc(a.agency):''}</span></td><td>${pill(status(a))}${a.billing&&a.plan==='pro'?' <span class="note">'+esc(a.billing)+'</span>':''}</td><td>${fd(a.paid_until)}</td><td class="note">${a.n_contacts} units called · ${a.n_units} listings · ${a.n_ten} tenancies · ${a.n_custs} customers · ${a.storage_mb} MB</td><td class="note">${fd(a.last_saved||a.last_sign_in)}</td>${renew?`<td>${a.phone?`<a class="btn sm" target="_blank" rel="noopener" href="${renewLink(a)}" data-stop>WhatsApp reminder</a>`:'<span class="note">No phone</span>'}</td>`:''}</tr>`).join('')}</tbody></table></div>`:'';
@@ -98,7 +98,7 @@ V.settings=()=>`<h1>Settings</h1><div class="panel"><h2 style="margin-top:0">Inv
  <label for="pwa">Your WhatsApp number</label><div class="row"><input class="in" id="pwa" value="${esc(SETS.pay_whatsapp)}" placeholder="e.g. 012-345 6789" style="max-width:220px"></div>
  <label for="pnote">Extra note (optional, e.g. bank details)</label><input class="in" id="pnote" value="${esc(SETS.pay_note)}" placeholder="e.g. Maybank 1234 5678 9012, Kerja Senang">
  <div class="row" style="margin-top:10px"><button class="btn pri" id="savePay">Save</button></div>
- <p class="note" style="margin-top:14px">Founding seats left: ${SETS.seats_left} of 150. Agent sign-up link: <a href="./" target="_blank">kerjasenang.github.io/ejen-desk</a></p></div>`;
+ <p class="note" style="margin-top:14px">Founding seats left: ${SETS.seats_left} of 200. Agent sign-up link: <a href="./" target="_blank">kerjasenang.github.io/ejen-desk</a></p></div>`;
 
 function agentDlg(uid){const a=A.find(x=>x.user_id===uid);if(!a)return;const mine=P.filter(p=>p.user_id===uid);const sup=a.support_until&&new Date(a.support_until)>new Date();
  $('#dlg').innerHTML=`<div class="row" style="justify-content:space-between"><h1>${esc(a.name||'(no name)')}</h1><button class="btn" data-close>Close</button></div>
