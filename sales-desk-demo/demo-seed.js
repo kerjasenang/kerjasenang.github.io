@@ -1,4 +1,4 @@
-window.DEMO_PREFIX='salesdemo';window.DEMO_REAL='/sales-desk/';
+window.DEMO_PREFIX='salesdemo';window.DEMO_REAL='/?want=Sales%20Desk#interest';
 window.DEMO_BUILD=function(){var day=window.DEMO_DAY,T=day(0),now=Date.now();
 var cars={c1:{id:'c1',title:'Hatchback 1.3 Standard',price:52800,insIncl:true,fuel:'ice',cc:'1300',body:'saloon'},
  c2:{id:'c2',title:'Sedan 1.5 Premium',price:79800,insIncl:true,fuel:'ice',cc:'1500',body:'saloon'},

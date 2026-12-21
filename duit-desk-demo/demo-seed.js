@@ -1,4 +1,4 @@
-window.DEMO_PREFIX='duitdemo';window.DEMO_REAL='/duit-desk/';
+window.DEMO_PREFIX='duitdemo';window.DEMO_REAL='/?want=Duit%20Desk#interest';
 window.DEMO_BUILD=function(){var day=window.DEMO_DAY,now=Date.now();
 var PC={out:[['Makan & drinks','🍜'],['Groceries','🛒'],['Petrol & tolls','⛽'],['Touch \'n Go','💳'],['Bills & utilities','💡'],['Phone & internet','📶'],['Loan & credit card','🏦'],['Insurance','🛡️'],['Family & kids','👨‍👩‍👧'],['Health','💊'],['Shopping','🛍️'],['Fun & holiday','🎉'],['Gifts & duit raya','🧧'],['Other','📦']],in:[['Salary','💼'],['Bonus & commission','⭐'],['Side income','🪙'],['Gift received','🎁'],['Other income','💰']]};
 var BC={out:[['Stock & ingredients','🥚'],['Packaging','📦'],['Delivery & transport','🚚'],['Platform & payment fees','🧾'],['Rental','🏠'],['Utilities','💡'],['Ads & marketing','📣'],['Equipment & tools','🛠️'],['Staff & helpers','🧑‍🍳'],['Software & phone','📱'],['Other cost','➖']],in:[['Sales','💰'],['Service fees','🧰'],['Deposits received','📥'],['Other business income','➕']]};
