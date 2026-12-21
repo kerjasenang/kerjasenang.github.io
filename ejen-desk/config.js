@@ -1,1 +1,1 @@
-window.EJEN_SB={"url": "https://gixkmxhyerxccngbzzcn.supabase.co", "key": "sb_publishable_b9KWXlT-Ri0MnhhlEluJ5A_fvlQBd90"};
+window.EJEN_SB={"url": "https://ulzrdmisxeefabcutmin.supabase.co", "key": "sb_publishable_x0Zm0cMsd1nck7C2AUOSQA_NlC6tDgq"};
