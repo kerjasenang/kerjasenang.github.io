@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerja Desk - Demo</title>
+<meta name="claude:search" content="A demo of an all-in-one back office for small service businesses. An enquiry flows from WhatsApp inbox and quote, to a job on the crew board, to an invoice and payment reminders, with an owner's numbers page, a monthly value report, customer history cards and a setup page for price list and team. Deep green sidebar, white workspace, crisp figures. Similar to a field service CRM or job management app. Made-up data, English and Bahasa Malaysia messages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a product an owner would pay for, shown to customers
+   IDEA a dispatcher's desk: what needs you, where the crew is, who owes you
+   PICTURE the crew board, today's jobs drawn on a time track per worker with a now line
+   COLOUR white workspace, deep green #00463c rail, lime-white #e6f5c8 highlight, coral for money at risk
+   TYPE Inter Tight 700 display + Inter text
+   LAYOUT laptop: green rail, figures row, full-width crew board, then two columns; phone: top bar, figures 2x2, board, list, tab bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1412);--panel:light-dark(#f4f7f5,#111d1a);--sunk:light-dark(#eef2f0,#0e1816);
+--ink:light-dark(#0c1916,#e7efeb);--muted:light-dark(#566661,#9cb0a9);--line:light-dark(#e1e8e5,#22322d);
+--rail:light-dark(#00463c,#062b25);--rail-ink:#d9ebe4;--lime:#e6f5c8;
+--brand:light-dark(#00634f,#7fdcc0);--brand-hover:light-dark(#004f3f,#a2e8d3);--brand-ink:light-dark(#ffffff,#04221b);--brand-soft:light-dark(#e3f2ec,#14332b);
+--amber:light-dark(#8f5400,#f2b45c);--amber-soft:light-dark(#fdf1de,#33250f);
+--coral:light-dark(#b8321d,#ff8f7c);--coral-soft:light-dark(#fdeae6,#3a1c17);
+--ease:cubic-bezier(.23,1,.32,1);
+--disp:'Inter Tight','Inter',system-ui,sans-serif;--font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1{font:700 clamp(26px,3vw,34px)/1.1 var(--disp);letter-spacing:-.02em}
+h2{font:700 17px/1.3 var(--disp);letter-spacing:-.01em}
+h3{font-size:15px;font-weight:600}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.num{font-variant-numeric:tabular-nums}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100%}
+.rail{position:sticky;top:0;height:100vh;background:var(--rail);color:var(--rail-ink);padding:22px 14px 16px;display:flex;flex-direction:column;gap:4px}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px 22px}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--lime);color:#00463c;display:grid;place-items:center;font:800 14px var(--disp);letter-spacing:-.02em;flex:none}
+.logo b{display:block;font:700 17px/1.15 var(--disp);color:#fff;letter-spacing:-.01em}
+.logo .pw{display:block;font-size:12px;color:var(--rail-ink);opacity:.75}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;background:transparent;border-radius:9px;color:var(--rail-ink);font-weight:500;text-align:left;opacity:.82;transition:background-color .15s,opacity .15s}
+@media (hover:hover){.nav button:hover{background:rgba(255,255,255,.07);opacity:1}}
+.nav button[aria-current=page]{background:var(--lime);color:#00463c;opacity:1;font-weight:600}
+.badge{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ff8f7c;color:#3a0d06;font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.nav button[aria-current=page] .badge{background:#00463c;color:var(--lime)}
+.rail .grow{flex:1}
+.biz{border-top:1px solid rgba(255,255,255,.12);padding:14px 8px 0;font-size:13px;opacity:.85}
+.biz b{display:block;color:#fff;font-size:14px;font-weight:600}
+.wa{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-size:12.5px}
+.wa i{width:8px;height:8px;border-radius:50%;background:#5fe0a0}
+.col{display:flex;flex-direction:column}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 36px 20px;border-bottom:1px solid var(--line)}
+.top .sub{color:var(--muted);margin-top:6px}
+.tools{display:flex;gap:8px;align-items:center}
+.seg{display:inline-flex;background:var(--sunk);border-radius:9px;padding:3px}
+.seg button{border:0;background:transparent;min-height:38px;padding:0 12px;border-radius:7px;color:var(--muted);font-weight:600;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.icobtn{width:44px;height:44px;border-radius:9px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;color:var(--ink)}
+@media (hover:hover){.icobtn:hover{background:var(--sunk)}}
+.demo-tag{font-size:12.5px;font-weight:600;color:var(--amber);background:var(--amber-soft);border-radius:20px;padding:3px 10px;white-space:nowrap}
+main{padding:24px 36px 72px;max-width:1240px;width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;white-space:nowrap;transition:background-color .15s,border-color .15s,transform .16s var(--ease)}
+@media (hover:hover){.btn:hover{border-color:var(--muted)}}
+.btn:active,.icobtn:active{transform:scale(.97)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+@media (hover:hover){.btn.primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--brand)}
+.btn.block{width:100%}
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 12px}
+.sec .sub{color:var(--muted);font-size:13.5px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:28px}
+.fig{padding:14px 18px 16px 0;text-align:left;border:0;background:transparent;display:flex;flex-direction:column;gap:2px}
+.fig+.fig{padding-left:18px;border-left:1px solid var(--line)}
+@media (hover:hover){button.fig:hover .n{color:var(--brand)}}
+.fig .l{font-size:13px;color:var(--muted);font-weight:500}
+.fig .n{font:700 clamp(24px,2.6vw,32px)/1.15 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fig .s{font-size:13px;color:var(--muted)}
+.fig .s.w{color:var(--amber);font-weight:600}.fig .s.c{color:var(--coral);font-weight:600}.fig .s.g{color:var(--brand);font-weight:600}
+.fig.risk .n{color:var(--coral)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.board{padding:16px 18px 12px;margin-bottom:28px}
+.lane{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;min-height:52px;border-top:1px solid var(--line)}
+.lane.axis{min-height:24px;border-top:0}
+.who{white-space:nowrap;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--brand-soft);color:var(--brand);flex:none}
+.track{position:relative;height:52px}
+.axis .track{height:24px}
+.tick{position:absolute;top:4px;font-size:12px;color:var(--muted);transform:translateX(-50%)}
+.gl{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.blk{position:absolute;z-index:2;top:9px;height:34px;border-radius:7px;padding:0 9px;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;border:1px solid transparent}
+.blk span{overflow:hidden;text-overflow:ellipsis}
+.blk.done{background:var(--sunk);color:var(--muted);border-color:var(--line)}
+.blk.way{background:var(--brand);color:var(--brand-ink)}
+.blk.accepted{background:var(--brand-soft);color:var(--brand);border-color:color-mix(in srgb,var(--brand) 35%,transparent)}
+.blk.assigned{background:var(--amber-soft);color:var(--amber);border:1px dashed var(--amber)}
+.now{position:absolute;top:-4px;bottom:0;width:2px;background:var(--coral);z-index:1}
+.lane:nth-child(2) .now::before{content:"";position:absolute;top:-3px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--coral)}
+.bscroll{overflow-x:auto}.lane>:first-child{position:sticky;left:0;background:var(--bg);z-index:3;align-self:stretch}.binner{min-width:560px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);padding-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--muted) 45%,transparent)}
+.todo .row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-top:1px solid var(--line)}
+.todo .row:first-child{border-top:0}
+.todo .t{flex:1}
+.todo .t b{display:block;font-weight:600}
+.todo .t span{color:var(--muted);font-size:13.5px}
+.pip{width:8px;height:8px;border-radius:50%;flex:none;background:var(--brand)}
+.pip.w{background:var(--amber)}.pip.c{background:var(--coral)}
+.allgood{padding:26px 18px;text-align:center;color:var(--muted)}
+.feed{padding:6px 18px}
+.feed .it{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.feed .it:first-child{border-top:0}
+.feed .k{font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--brand-soft);color:var(--brand);height:fit-content;white-space:nowrap}
+.feed .to{font-size:13px;color:var(--muted)}
+.feed .tx{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.saved{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;background:var(--rail);color:var(--rail-ink);margin-bottom:12px}
+.saved b{flex:none;font:700 26px/1 var(--disp);color:var(--lime);font-variant-numeric:tabular-nums;white-space:nowrap}
+.saved span{font-size:13.5px}
+.chip{display:inline-flex;align-items:center;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px;background:var(--sunk);color:var(--muted);white-space:nowrap}
+.chip.b{background:var(--brand-soft);color:var(--brand)}.chip.w{background:var(--amber-soft);color:var(--amber)}.chip.c{background:var(--coral-soft);color:var(--coral)}
+.inbox{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+.convs{overflow:hidden}
+.conv{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:transparent;padding:14px 16px}
+.conv:first-child{border-top:0}
+@media (hover:hover){.conv:hover{background:var(--panel)}}
+.conv[aria-current=true]{background:var(--brand-soft);box-shadow:inset 3px 0 0 var(--brand)}
+.conv .r1{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.conv b{font-weight:600}
+.conv .sn{color:var(--muted);font-size:13.5px;margin:2px 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conv .mt{font-size:12.5px;color:var(--muted)}
+.dhead{display:flex;gap:12px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dhead .back{display:none}
+.dhead .t{flex:1}
+.dhead .t span{color:var(--muted);font-size:13.5px}
+.thread{display:flex;flex-direction:column;gap:8px;padding:18px;background:var(--panel)}
+.bub{max-width:82%;padding:9px 13px;border-radius:12px 12px 12px 4px;font-size:14.5px;background:var(--bg);border:1px solid var(--line)}
+.bub.out{align-self:flex-end;border-radius:12px 12px 4px 12px;background:var(--brand-soft);border-color:transparent}
+.bub small{display:block;color:var(--muted);font-size:12px;font-weight:600;margin-bottom:2px}
+.voice{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
+.play{width:30px;height:30px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;flex:none}
+.wave{display:flex;align-items:center;gap:2px;height:24px;flex:1}
+.wave i{flex:1;max-width:3px;background:var(--muted);border-radius:2px;opacity:.6}
+.tr{font-size:13.5px;border-left:2px solid var(--brand);padding-left:10px;color:var(--ink)}
+.hist{padding:12px 18px 14px;border-bottom:1px solid var(--line)}
+.hist .hg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;font-size:14px;font-weight:600}
+.hist .hg span{display:block;color:var(--muted);font-size:12px;font-weight:500}
+.hist .note{margin-top:10px;font-size:13.5px;color:var(--muted)}
+.hist .note b{color:var(--ink);font-weight:600}
+.hist.new{font-size:13.5px;color:var(--muted)}
+.quote{padding:16px 18px 4px}
+.quote .hint{color:var(--muted);font-size:13.5px;margin:2px 0 6px}
+.qline{display:grid;grid-template-columns:minmax(0,1fr) auto 96px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.qline .p{color:var(--muted);font-size:13px}
+.qline .lt{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.stepper button{width:44px;height:44px;border:0;background:var(--bg);font-size:18px;font-weight:600}
+@media (hover:hover){.stepper button:hover{background:var(--sunk)}}
+.stepper output{min-width:30px;text-align:center;font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px;font:700 19px var(--disp);font-variant-numeric:tabular-nums}
+.acts{display:flex;gap:10px;flex-wrap:wrap;padding:8px 18px 18px}
+.list{display:flex;flex-direction:column;gap:12px}
+.job{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.job .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.job .meta{color:var(--muted);font-size:13.5px}
+.job .hd .chip{white-space:normal;text-align:right;max-width:48%}
+.job .sug{font-size:13.5px;background:var(--panel);border-radius:9px;padding:9px 12px}
+.row-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+select{min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:0 12px;max-width:100%}
+.photos{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.photos figure{margin:0;width:104px}.photos svg{display:block;width:104px;height:72px;border-radius:8px;border:1px solid var(--line)}.photos figcaption{font-size:12px;color:var(--muted);margin-top:3px}.photos .pc{font-size:13px;color:var(--muted);padding-bottom:20px}
+.group{margin-bottom:28px}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
+.inv{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.inv.late{border-color:var(--coral);box-shadow:inset 3px 0 0 var(--coral)}
+.inv .hd{display:flex;justify-content:space-between;gap:10px}
+.inv .amt{font:700 18px var(--disp);text-align:right;font-variant-numeric:tabular-nums}
+details.pv summary{min-height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:var(--brand);cursor:pointer;list-style:none}
+details.pv summary::-webkit-details-marker{display:none}
+details.pv summary svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+details.pv[open] summary svg{transform:rotate(90deg)}
+details.pv p{padding:10px 12px;font-size:14px;background:var(--panel);border-radius:9px}
+.steps{padding:16px 18px}
+.steps ol{list-style:none;margin:10px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.steps li b{font-variant-numeric:tabular-nums}
+.bars{display:flex;align-items:flex-end;gap:16px;height:190px;border-bottom:1px solid var(--ink);padding:0 4px;margin-top:28px}
+.bar{flex:1;background:var(--brand-soft);border-top:3px solid var(--brand);position:relative}
+.bar.last{background:var(--brand)}
+.bar span{position:absolute;top:-24px;left:-10px;right:-10px;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.bl{display:flex;gap:16px;padding:8px 4px 0}.bl div{flex:1;text-align:center;font-size:12.5px;color:var(--muted)}
+.fun{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.fun .tr2{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:6px}
+.fun .tr2 span{color:var(--muted);font-weight:500;font-variant-numeric:tabular-nums}
+.meter{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--brand)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:11px 18px;border-top:1px solid var(--line);font-size:14px}
+th{font-size:12.5px;color:var(--muted);font-weight:600;border-top:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.setup{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.setup .panel h2{padding:16px 18px 4px}
+.setup .panel .d{color:var(--muted);font-size:13.5px;padding:0 18px 12px}
+.report{background:var(--rail);color:var(--rail-ink);border-radius:12px;padding:18px 20px;margin-top:28px}
+.report h2{color:#fff}.report .rs{font-size:13.5px;opacity:.85;margin-top:2px}
+.rg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px;margin:16px 0}
+.rg b{display:block;font:700 24px/1.1 var(--disp);color:var(--lime);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rg span{font-size:13px}
+.roi{border-top:1px solid rgba(255,255,255,.14);padding-top:12px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.roi b{color:#fff}
+.report .btn{background:var(--lime);border-color:var(--lime);color:#00463c}
+.wamsg{background:var(--brand-soft);border-radius:12px 12px 4px 12px;padding:12px 14px;font-size:14.5px;white-space:pre-line}
+.blist{display:none}
+.blist .bw{padding:10px 0;border-top:1px solid var(--line)}.blist .bw:first-child{border-top:0}
+.blist .bj{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px;padding:5px 0 0 36px}
+.blist .bj .tm{color:var(--muted);font-variant-numeric:tabular-nums}
+.blist .bj.done .ti{color:var(--muted);text-decoration:line-through}
+.alert{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--coral-soft);color:var(--ink);border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:14px}
+.alert b{color:var(--coral)}.alert .t{flex:1 1 240px}
+.wa.off i{background:#ff8f7c}
+.mtag{display:none}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 12px;padding:4px 18px 18px;font-size:14px}
+.kv span{color:var(--muted)}
+.tabbar{display:none}
+.sheetbg{position:fixed;inset:0;background:rgba(6,20,17,.45);display:none;z-index:30}
+.sheetbg.on{display:block}
+.sheet{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);display:flex;flex-direction:column;box-shadow:-12px 0 32px rgba(0,0,0,.18);transition:transform .3s var(--ease)}
+@starting-style{.sheetbg.on .sheet{transform:translateX(24px)}}
+.sheet header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.sheet .body{padding:16px 18px 32px;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .3s var(--ease);z-index:40;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.mbar{display:none}
+@media (prefers-reduced-motion:reduce){.btn:active,.icobtn:active{transform:none}.sheet{transition:none}.toast,.toast.on{transform:translate(-50%,0);transition:opacity .2s}}
+@media (max-width:959px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .rail{display:none}
+ .mbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--rail);color:#fff;position:sticky;top:0;z-index:20}
+ .mbar .logo{padding:0}
+ .mbar .tools .icobtn{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
+ .top{padding:20px 16px 14px}
+ .top .tools{display:none}
+ main{padding:18px 16px 110px}
+ .figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fig{padding:12px 12px 14px 0}
+ .fig:nth-child(3){border-left:0;padding-left:0}
+ .fig:nth-child(n+3){border-top:1px solid var(--line)}
+ .grid2,.setup{grid-template-columns:minmax(0,1fr);gap:24px}
+ .lane{grid-template-columns:76px minmax(0,1fr)}
+ .who .nm{font-size:13px}
+ .tick.odd{display:none}
+ .inbox{grid-template-columns:minmax(0,1fr)}
+ .inbox.sel .convs{display:none}
+ .inbox:not(.sel) .detail{display:none}
+ .dhead .back{display:grid}
+ .bub{max-width:92%}
+ .qline{grid-template-columns:minmax(0,1fr) auto}
+ .qline .lt{grid-column:1/-1}
+ .collected{grid-template-columns:minmax(0,1fr)}
+ .acts .btn,.row-acts .btn,.row-acts select{flex:1 1 150px}
+ .kv{grid-template-columns:110px 1fr}
+ .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20}
+ .tabbar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:600;position:relative}
+ .tabbar button[aria-current=page]{color:var(--brand)}
+ .tabbar .badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:18px;height:18px;font-size:11px;margin:0}
+ .tabbar button[data-tab=setup]{display:none}
+ .toast{bottom:84px}
+ .mtag{display:inline-block;margin-top:10px}
+}
+@media (max-width:600px){
+ .board .bscroll{display:none}.blist{display:block}
+ .todo .row{flex-wrap:wrap;align-items:flex-start}.todo .pip{margin-top:8px}.todo .t{flex:1 1 calc(100% - 30px)}.todo .row .btn{margin-left:22px}
+ .hist .hg{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rg{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+</style>
+</head>
+<body><div style="background:#F9C74F;color:#14161F;font:600 13px/1.35 system-ui,sans-serif;padding:7px 12px;text-align:center">👀 <b>Demo</b> with a made-up aircond company. Tap around freely. <a href="/products/kerja-desk.html" style="color:#0b3a57;font-weight:800">About Kerja Desk →</a></div>
+<div class="app">
+ <aside class="rail" aria-label="Main">
+  <div class="logo"><div class="mark">SC</div><div><b>Seberang Cool</b><small class="pw">on Kerja Desk</small></div></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="grow"></div>
+  <div class="biz"><b>Seberang Cool Services</b>Butterworth, Penang<div class="wa" id="wastat"><i></i>WhatsApp connected</div><div class="demo-tag" style="display:inline-block;margin-top:12px">Demo, made-up data</div></div>
+ </aside>
+ <div class="col">
+  <div class="mbar"><div class="logo"><div class="mark">SC</div><b>Seberang Cool</b></div><div class="tools"><button class="icobtn" data-open="phone" aria-label="Worker's phone preview"></button><button class="icobtn" data-tab="setup" aria-label="Setup"></button><button class="icobtn" data-open="demo" aria-label="Demo controls"></button></div></div>
+  <div class="top">
+   <div><h1 id="title">Today</h1><p class="sub" id="sub"></p><span class="demo-tag mtag">Demo, made-up data</span></div>
+   <div class="tools"><div class="seg" role="group" aria-label="Message language"><button data-lang="en">EN</button><button data-lang="bm">BM</button></div><button class="btn" data-open="phone" id="wvbtn">Worker view</button><button class="btn" data-open="demo">Demo controls</button></div>
+  </div>
+  <main id="view"></main>
+ </div>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+<div class="sheetbg" id="sheetbg"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT" id="sheet"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const ICON={
+ today:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ inbox:'<path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.4A8 8 0 1 1 21 12z"/>',
+ jobs:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M17 14.5a5 5 0 0 1 4.5 5"/>',
+ pay:'<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10.5h18M16 15h2"/>',
+ nums:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ setup:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+ demo:'<path d="M5 3l14 9-14 9V3z"/>',
+ back:'<path d="M15 18l-6-6 6-6"/>',chev:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7"/>',play:'<path d="M8 5l11 7-11 7z"/>'
+};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICON[n]}</svg>`;
+document.querySelectorAll("[data-open=phone].icobtn").forEach(b=>b.innerHTML=ic("phone"));
+document.getElementById("wvbtn").insertAdjacentHTML("afterbegin",ic("phone"));
+document.querySelector(".mbar [data-tab=setup]").innerHTML=ic("setup");
+document.querySelector(".mbar [data-open=demo]").innerHTML=ic("demo");
+const TABS=[["today","Today"],["inbox","Inbox"],["jobs","Jobs"],["pay","Payments"],["nums","Numbers"],["setup","Setup"]];
+const W={seng:{n:"Ah Seng",sk:["aircond"],ar:"Butterworth"},kumar:{n:"Kumar",sk:["aircond","plumbing"],ar:"Prai"},lim:{n:"Lim",sk:["plumbing"],ar:"Bukit Mertajam"}};
+const PRICES=[["Aircond service (per unit)",80],["Chemical wash (per unit)",150],["Gas top-up",120],["Inspection and repair",180],["Install 1.5hp split unit",1450],["Piping and wiring (per unit)",250],["Site check and gas top-up",320],["Pipe repair",150],["Pipe replacement",260],["Water filter change",120]];
+const NOW=13.33;
+const rm=n=>"RM "+n.toLocaleString("en-MY");
+const first=n=>n.replace(/^(Mr|Ms|Mdm|Puan|Encik|Cik)\s+/,"").split(" ")[0];
+const hm=h=>{const H=Math.floor(h),m=Math.round((h-H)*60),p=H>=12?"pm":"am",h12=H>12?H-12:H;return `${h12}${m?":"+String(m).padStart(2,"0"):""} ${p}`;};
+const when=j=>(j.day==="today"?"Today ":"Tomorrow ")+hm(j.h);
+let S;
+function seed(){
+ S={tab:"today",sel:null,lang:"en",sheet:null,wk:"seng",nextInv:1070,saved:312,wa:true,
+ log:[
+  {to:"Mr Tan Wei Ming",kind:"Auto-reply",text:"Hi! Thanks for contacting Seberang Cool. We have your request and a quote is coming shortly."},
+  {to:"Mr Chong Kah Wai",kind:"Voice note",text:"Transcribed a 23-second voice note and drafted a quote for inspection and gas top-up."},
+  {to:"Mdm Wong",kind:"Update",text:"Hi, Lim from our team is on the way for your pipe replacement."},
+  {to:"Maju Print & Signs",kind:"Firm reminder",text:"Invoice INV-1051 (RM 1,250) is now overdue. Please arrange payment this week."},
+  {to:"Boss",kind:"Job",text:"Kumar finished: Chemical wash, 4 units. Photos attached."}
+ ],
+ enq:[
+  {id:1,hist:{since:"Mar 2023",units:"3 units: 2 x 1hp, 1 x 1.5hp",last:"Apr 2026, 8 months ago",jobs:4,spent:1060,note:"Parking at the back lane. Prefers afternoons."},name:"Mr Tan Wei Ming",area:"Taman Bagan, Butterworth",title:"Aircond servicing, 3 units",text:"Hi, need servicing for 3 aircond units. How much ah?",skill:"aircond",st:"new",ago:"2 min ago",silent:0,booked:false,items:[{l:"Aircond service",q:3,p:80}],thread:[]},
+  {id:6,hist:null,name:"Mr Chong Kah Wai",area:"Raja Uda, Butterworth",title:"Master room aircond not cold",voice:"0:23",text:"Hello ah, my master room aircond not cold already, blowing but not cold. Saturday can come or not?",skill:"aircond",st:"new",ago:"9 min ago",silent:0,booked:false,items:[{l:"Inspection and repair",q:1,p:180},{l:"Gas top-up",q:1,p:120}],thread:[]},
+  {id:2,hist:null,name:"Puan Rohani",area:"Bukit Mertajam",title:"Install 2 new 1.5hp units",text:"Salam, boleh pasang 2 aircond baru 1.5hp? Berapa harga?",skill:"aircond",st:"new",ago:"14 min ago",silent:0,booked:false,items:[{l:"Install 1.5hp split unit",q:2,p:1450},{l:"Piping and wiring (per unit)",q:2,p:250}],thread:[]},
+  {id:3,hist:{since:"Feb 2024",units:"2 units, 1hp",last:"Jun 2026, 6 months ago",jobs:2,spent:340,note:"Master bedroom unit leaked last rainy season too."},name:"Ms Lim Siew Fong",area:"Prai",title:"Aircond leaking water",text:"Water dripping from indoor unit, please check.",skill:"aircond",st:"quoted",ago:"4 days ago",silent:4,booked:false,items:[{l:"Inspection and repair",q:1,p:180}],thread:[{f:"c",t:"Water dripping from indoor unit, please check."},{f:"o",t:"Hi Siew Fong, quote for inspection and repair is RM 180. Reply YES and we will book a date."}]},
+  {id:4,hist:{since:"Aug 2022",units:"Cold room and 2 split units",last:"Sep 2026, 3 months ago",jobs:9,spent:4870,note:"Pays by bank transfer. Ask for Ah Huat at the counter."},name:"Kedai Runcit Bersatu",area:"Perai",title:"Cold room compressor check",text:"Our cold room is not cold enough, can someone look?",skill:"aircond",st:"quoted",ago:"Yesterday",silent:1,booked:false,items:[{l:"Site check and gas top-up",q:1,p:320}],thread:[{f:"c",t:"Our cold room is not cold enough, can someone look?"},{f:"o",t:"Hi, quote for site check and gas top-up is RM 320. Reply YES to confirm."}]},
+  {id:5,hist:{since:"May 2025",units:"No aircond on record",last:"May 2025, toilet pipe",jobs:1,spent:150,note:""},name:"Encik Faizal",area:"Seberang Jaya",title:"Kitchen sink leak",text:"Paip sink dapur bocor. Boleh datang?",skill:"plumbing",st:"won",ago:"1 hour ago",silent:0,booked:false,items:[{l:"Pipe repair",q:1,p:150}],thread:[{f:"c",t:"Paip sink dapur bocor. Boleh datang?"},{f:"o",t:"Hi Faizal, quote for pipe repair is RM 150."},{f:"c",t:"OK boleh, esok pagi."}]}
+ ],
+ jobs:[
+  {id:1,title:"Gas top-up",cust:"Kedai Kopi Hup Seng",place:"Butterworth",day:"today",h:8.5,d:1.5,skill:"aircond",area:"Butterworth",who:"seng",st:"done",photo:true,amt:120,inv:true},
+  {id:2,title:"Chemical wash, 4 units",cust:"Cik Aminah Catering",place:"Seberang Jaya",day:"today",h:10,d:2,skill:"aircond",area:"Seberang Jaya",who:"kumar",st:"done",photo:true,amt:600,inv:false},
+  {id:3,title:"Pipe replacement",cust:"Mdm Wong",place:"Bukit Mertajam",day:"today",h:12.5,d:1.5,skill:"plumbing",area:"Bukit Mertajam",who:"lim",st:"way",amt:260,inv:false},
+  {id:4,title:"Aircond servicing, 2 units",cust:"Puan Aishah",place:"Taman Desa, Butterworth",day:"today",h:14,d:1.5,skill:"aircond",area:"Butterworth",who:"seng",st:"accepted",amt:160,inv:false},
+  {id:5,title:"Install 1.5hp unit",cust:"Mr Ravi",place:"Prai",day:"today",h:15.5,d:2.5,skill:"aircond",area:"Prai",who:"kumar",st:"assigned",amt:1700,inv:false},
+  {id:7,title:"Water filter change",cust:"Mdm Goh",place:"Bukit Mertajam",day:"tom",h:9,d:1,skill:"plumbing",area:"Bukit Mertajam",who:null,st:"new",amt:120,inv:false}
+ ],
+ inv:[
+  {id:1,cust:"Kedai Hardware Sin Heng",no:"INV-1042",amt:4800,late:31,st:"open",lvl:2,sent:true},
+  {id:2,cust:"Maju Print & Signs",no:"INV-1051",amt:1250,late:16,st:"open",lvl:2,sent:true},
+  {id:3,cust:"Teknik Presisi Sdn Bhd",no:"INV-1058",amt:9600,late:9,st:"open",lvl:1,sent:true},
+  {id:4,cust:"Lee's Auto Accessories",no:"INV-1067",amt:2100,late:-3,st:"open",lvl:0},
+  {id:9,cust:"Kedai Kopi Hup Seng",no:"INV-1069",amt:120,late:-14,st:"open",lvl:0},
+  {id:5,cust:"Kedai Runcit Maju",no:"INV-1031",amt:1900,st:"paid",wk:1},
+  {id:6,cust:"Sri Wangi Bakery",no:"INV-1036",amt:3400,st:"paid",wk:2},
+  {id:7,cust:"Penang Bright Cleaning",no:"INV-1040",amt:2650,st:"paid",wk:3},
+  {id:8,cust:"Kilang Logam Utara",no:"INV-1049",amt:5200,st:"paid",wk:4}
+ ]};
+}
+seed();
+const total=e=>e.items.reduce((s,i)=>s+i.q*i.p,0);
+const BM=()=>S.lang==="bm";
+function say(to,kind,text){S.log.unshift({to,kind,text});S.saved+=4;}
+let tt;function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),2600);}
+const M={
+ quote:e=>{const ls=e.items.map(i=>`${i.l} x${i.q}`).join(", ");return BM()?`Hai ${first(e.name)}, sebut harga anda: ${ls}. Jumlah ${rm(total(e))}. Balas YA untuk sahkan dan kami akan tempah tarikh.`:`Hi ${first(e.name)}, here is your quote: ${ls}. Total ${rm(total(e))}. Reply YES to confirm and we will book a date.`},
+ follow:e=>BM()?`Hai ${first(e.name)}, saja nak tanya jika anda sudah lihat sebut harga ${rm(total(e))}. Kami boleh ubah tarikh atau jawab soalan.`:`Hi ${first(e.name)}, just checking if you had a chance to look at our quote of ${rm(total(e))}. Happy to change the date or answer questions.`,
+ auto:()=>BM()?"Hai! Terima kasih menghubungi Seberang Cool. Kami sudah terima permintaan anda dan sebut harga akan dihantar tidak lama lagi. Hari mana sesuai?":"Hi! Thanks for contacting Seberang Cool. We have your request and a quote is coming shortly. Which day suits you?",
+ assign:j=>BM()?`Tugasan baru: ${j.title}. ${j.place}, ${when(j)}. Balas TERIMA untuk sahkan.`:`New job: ${j.title}. ${j.place}, ${when(j)}. Reply ACCEPT to confirm.`,
+ remind:j=>BM()?`Peringatan: anda belum terima "${j.title}" (${when(j)}). Sila balas TERIMA atau beritahu jika tidak dapat pergi.`:`Reminder: you have not accepted "${j.title}" (${when(j)}). Please reply ACCEPT or tell us if you cannot go.`,
+ way:(j,w)=>BM()?`Hai, ${w} dari pasukan kami sedang dalam perjalanan untuk ${j.title.toLowerCase()} anda.`:`Hi, ${w} from our team is on the way for your ${j.title.toLowerCase()}.`,
+ inv:i=>BM()?`Hai ${i.cust}, terima kasih. Invois ${i.no} sebanyak ${rm(i.amt)} dilampirkan, dengan pautan bayaran DuitNow. Bayaran perlu dibuat dalam 14 hari.`:`Hi ${i.cust}, thank you. Invoice ${i.no} for ${rm(i.amt)} is attached, with a DuitNow payment link. Payment is due in 14 days.`,
+ chase:(i,l)=>{const a=rm(i.amt),n=i.no,c=i.cust,d=i.late;return BM()?[,
+  `Hai ${c}, ini peringatan mesra bahawa invois ${n} (${a}) telah lewat ${d} hari. Jika anda sudah membayar, terima kasih dan abaikan mesej ini.`,
+  `Hai ${c}, invois ${n} (${a}) kini lewat ${d} hari. Sila buat bayaran minggu ini, atau maklumkan bila kami boleh jangka bayaran.`,
+  `Tuan/Puan ${c}, invois ${n} (${a}) lewat ${d} hari. Sila jelaskan dalam masa 3 hari atau hubungi kami untuk bincang pelan bayaran.`][l]
+  :[,`Hi ${c}, just a friendly reminder that invoice ${n} (${a}) was due ${d} day${d>1?"s":""} ago. If you have already paid, thank you and please ignore this.`,
+  `Hi ${c}, invoice ${n} (${a}) is now ${d} days overdue. Please arrange payment this week, or reply to let us know when we can expect it.`,
+  `Dear ${c}, invoice ${n} (${a}) is ${d} days overdue. Please settle it within 3 days or call us to agree a plan.`][l];}
+};
+const level=d=>d>=14?3:d>=7?2:d>=1?1:0;
+const LV=["Not due","Friendly reminder","Firm reminder","Final notice"];
+function suggest(j){let b=null,s=-1;for(const[k,w]of Object.entries(W)){if(!w.sk.includes(j.skill))continue;const x=1+(w.ar===j.area?2:0);if(x>s){s=x;b=k;}}return b;}
+const A={
+ qty(id,k,d){const e=S.enq.find(x=>x.id===id);e.items[k].q=Math.max(1,e.items[k].q+d);render(true);},
+ send(id){const e=S.enq.find(x=>x.id===id);const t=M.quote(e);e.thread.push({f:"o",t});e.st="quoted";e.silent=0;e.ago="Just now";say(e.name,"Quote",t);toast("Quote sent to "+first(e.name));render(true);},
+ follow(id){const e=S.enq.find(x=>x.id===id);const t=M.follow(e);e.thread.push({f:"o",t});e.silent=0;say(e.name,"Follow-up",t);toast("Follow-up sent to "+first(e.name));render(true);},
+ yes(id){const e=S.enq.find(x=>x.id===id);e.thread.push({f:"c",t:BM()?"OK, boleh. Terima kasih.":"OK, go ahead. Thanks."});e.st="won";toast(first(e.name)+" accepted the quote");render(true);},
+ book(id){const e=S.enq.find(x=>x.id===id);e.booked=true;S.jobs.push({id:Date.now(),title:e.title,cust:e.name,place:e.area,day:"tom",h:10,d:1.5,skill:e.skill,area:e.area.split(",").pop().trim(),who:null,st:"new",amt:total(e),inv:false});toast("Job created for tomorrow. Assign it in Jobs.");render(true);},
+ assign(id,w){const j=S.jobs.find(x=>x.id===id);j.who=w;j.st="assigned";say(W[w].n,"Job",M.assign(j));toast("Sent to "+W[w].n+" on WhatsApp");render(true);},
+ remind(id){const j=S.jobs.find(x=>x.id===id);say(W[j.who].n,"Reminder",M.remind(j));toast("Reminder sent to "+W[j.who].n);render(true);},
+ step(id){const j=S.jobs.find(x=>x.id===id);const nx={assigned:"accepted",accepted:"way",way:"done"}[j.st];if(!nx)return;j.st=nx;const w=W[j.who].n;
+  if(nx==="accepted")say("Boss","Job",`${w} accepted: ${j.title}.`);
+  if(nx==="way")say(j.cust,"Update",M.way(j,w));
+  if(nx==="done"){j.photo=true;say("Boss","Job",`${w} finished: ${j.title}. Photo attached.`);}
+  render(true);},
+ invoice(id){const j=S.jobs.find(x=>x.id===id);const i={id:Date.now(),cust:j.cust,no:"INV-"+(S.nextInv++),amt:j.amt,late:-14,st:"open",lvl:0};S.inv.unshift(i);j.inv=true;say(j.cust,"Invoice",M.inv(i));toast("Invoice "+i.no+" sent to "+first(j.cust));render(true);},
+ chase(id){const i=S.inv.find(x=>x.id===id),l=level(i.late);if(!l)return;i.lvl=l;i.sent=true;say(i.cust,LV[l],M.chase(i,l));toast(LV[l]+" sent to "+i.cust);render(true);},
+ paid(id){const i=S.inv.find(x=>x.id===id);i.st="paid";i.wk=4;toast(i.no+" marked as paid");render(true);},
+ export(){toast("In real use this downloads every record as a spreadsheet.");},
+ reconnect(){S.wa=true;toast("WhatsApp reconnected. Paused messages are going out.");render(true);},
+ drop(){S.wa=false;S.sheet=null;toast("Showing: WhatsApp disconnected");render(true);}
+};
+function counts(){
+ const newE=S.enq.filter(e=>e.st==="new").length,quiet=S.enq.filter(e=>e.st==="quoted"&&e.silent>=3).length,won=S.enq.filter(e=>e.st==="won"&&!e.booked).length;
+ const unas=S.jobs.filter(j=>j.st==="new").length,toInv=S.jobs.filter(j=>j.st==="done"&&!j.inv).length;
+ const over=S.inv.filter(i=>i.st==="open"&&i.late>0);
+ return{newE,quiet,won,unas,toInv,over,overAmt:over.reduce((s,i)=>s+i.amt,0)};
+}
+const P=h=>((h-8)/10*100).toFixed(2)+"%";
+const BST={done:"Done",way:"On the way",accepted:"Accepted",assigned:"Waiting to accept"};
+const BSC={done:"",way:"b",accepted:"b",assigned:"w"};
+function blist(today){return `<div class="blist">${Object.entries(W).map(([k,w])=>{const js=today.filter(j=>j.who===k).sort((a,b)=>a.h-b.h);return `<div class="bw"><div class="who"><span class="av">${w.n.split(" ").map(s=>s[0]).join("")}</span><span>${w.n}</span></div>${js.map(j=>`<div class="bj ${j.st}"><span class="tm">${hm(j.h)}</span><span class="ti">${j.title}</span><span class="chip ${BSC[j.st]}">${BST[j.st]}</span></div>`).join("")||'<div class="bj"><span></span><span class="tm">No jobs today</span></div>'}</div>`}).join("")}</div>`;}
+function photos(j){const w=W[j.who].n;const pic=(dirty)=>`<svg viewBox="0 0 104 72" aria-hidden="true"><rect width="104" height="72" fill="${dirty?"#d9d2c3":"#e8efec"}"/><rect x="0" y="54" width="104" height="18" fill="${dirty?"#c4baa6":"#d4e0db"}"/><rect x="14" y="16" width="76" height="26" rx="5" fill="#fdfdfb" stroke="#9aa8a3"/><path d="M20 34h64M20 37h64" stroke="${dirty?"#8a7b5f":"#b9c7c2"}" stroke-width="1.4"/>${dirty?'<circle cx="34" cy="26" r="3" fill="#a89a7d" opacity=".6"/><circle cx="62" cy="24" r="4" fill="#a89a7d" opacity=".5"/><circle cx="76" cy="28" r="2.5" fill="#a89a7d" opacity=".6"/>':'<circle cx="82" cy="22" r="2" fill="#2fb57e"/>'}</svg>`;
+ return `<div class="photos" role="img" aria-label="Before and after photos from ${w}"><figure>${pic(1)}<figcaption>Before</figcaption></figure><figure>${pic(0)}<figcaption>After</figcaption></figure><span class="pc">2 photos from ${w}</span></div>`;}
+function board(){
+ const today=S.jobs.filter(j=>j.day==="today"&&j.who);
+ const ticks=[8,9,10,11,12,13,14,15,16,17,18];
+ const lanes=Object.entries(W).map(([k,w])=>`<div class="lane"><div class="who"><span class="av">${w.n.split(" ").map(s=>s[0]).join("")}</span><span class="nm">${w.n}</span></div><div class="track">${ticks.map(t=>`<i class="gl" style="left:${P(t)}"></i>`).join("")}${today.filter(j=>j.who===k).map(j=>`<div class="blk ${j.st}" style="left:${P(j.h)};width:calc(${(j.d/10*100).toFixed(2)}% - 3px)" title="${j.title}, ${j.cust}">${j.st==="done"?ic("check"):""}<span>${j.title}</span></div>`).join("")}<i class="now" style="left:${P(NOW)}" aria-hidden="true"></i></div></div>`).join("");
+ const axis=`<div class="lane axis"><div></div><div class="track">${ticks.map((t,i)=>`<span class="tick num ${i%2?"odd":""}" style="left:${P(t)}">${t>12?t-12:t}${t>=12?"pm":"am"}</span>`).join("")}</div></div>`;
+ const tom=S.jobs.filter(j=>j.day==="tom").length;
+ return `<section class="panel board" aria-label="Crew today"><div class="bscroll"><div class="binner">${axis}${lanes}</div></div><div class="legend"><span><i style="background:var(--sunk)"></i>Done</span><span><i style="background:var(--brand)"></i>On the way</span><span><i style="background:var(--brand-soft)"></i>Accepted</span><span><i style="background:var(--amber-soft);border:1px dashed var(--amber)"></i>Waiting to accept</span><span style="margin-left:auto">Tomorrow: ${tom} job${tom===1?"":"s"} booked</span></div></section>`.replace('<div class="legend">',blist(today)+'<div class="legend">');
+}
+function today(c){
+ const rows=[];
+ if(c.newE)rows.push(["w","inbox",`${c.newE} new ${c.newE>1?"enquiries":"enquiry"} to answer`,"Auto-replies went out. Check the draft quotes.","Review"]);
+ if(c.quiet)rows.push(["w","inbox",`${c.quiet} ${c.quiet>1?"quotes have":"quote has"} gone quiet`,"No reply for 3 days or more.","Follow up"]);
+ if(c.won)rows.push(["","inbox",`${c.won} accepted ${c.won>1?"quotes":"quote"} not booked`,"Turn it into a job in one tap.","Book"]);
+ if(c.unas)rows.push(["w","jobs",`${c.unas} ${c.unas>1?"jobs need":"job needs"} a worker`,"A worker is suggested for each.","Assign"]);
+ if(c.toInv)rows.push(["","jobs",`${c.toInv} finished ${c.toInv>1?"jobs":"job"} not invoiced`,"The invoice is ready to send.","Invoice"]);
+ if(c.over.length)rows.push(["c","pay",`${c.over.length} overdue ${c.over.length>1?"invoices":"invoice"}, ${rm(c.overAmt)}`,"The next reminders are ready.","Send reminders"]);
+ const fig=(l,n,s,sc,go,cls="")=>`<button class="fig ${cls}" data-go="${go}"><span class="l">${l}</span><span class="n">${n}</span><span class="s ${sc}">${s}</span></button>`;
+ const crew=S.jobs.filter(j=>j.day==="today"&&j.who);
+ const h=Math.floor(S.saved/60),m=S.saved%60;
+ return `${waAlert()}<section class="figs" aria-label="Summary">
+  ${fig("New enquiries",c.newE,c.newE?"Waiting for your OK":"All answered",c.newE?"w":"","inbox")}
+  ${fig("Quotes out",S.enq.filter(e=>e.st==="quoted").length,c.quiet?c.quiet+" gone quiet":"All recent",c.quiet?"w":"","inbox")}
+  ${fig("Jobs today",crew.length,crew.filter(j=>j.st==="done").length+" done, "+crew.filter(j=>j.st!=="done").length+" to go","g","jobs")}
+  ${fig("Overdue",rm(c.overAmt),c.over.length+" invoices","c","pay","risk")}</section>
+ <div class="sec"><h2>Crew today</h2><span class="sub">Thursday, now 1:20 pm</span></div>
+ ${board()}
+ <div class="grid2">
+  <section><div class="sec"><h2>Needs you now</h2><span class="sub">${rows.length} item${rows.length===1?"":"s"}</span></div>
+   <div class="panel todo">${rows.length?rows.map(r=>`<div class="row"><span class="pip ${r[0]}"></span><div class="t"><b>${r[2]}</b><span>${r[3]}</span></div><button class="btn" data-go="${r[1]}">${r[4]}</button></div>`).join(""):`<div class="allgood">Nothing needs you right now.</div>`}</div></section>
+  <section><div class="sec"><h2>Done for you</h2></div>
+   <div class="saved"><b>${h}h ${String(m).padStart(2,"0")}m</b><span>saved this week on typing and chasing. Estimate: 4 minutes for each message sent for you.</span></div>
+   <div class="panel feed">${S.log.slice(0,5).map(a=>`<div class="it"><span class="k">${a.kind}</span><div><div class="to">To ${a.to}</div><div class="tx">${a.text}</div></div></div>`).join("")}</div></section>
+ </div>`;
+}
+const STC={new:["b","New"],quoted:["w","Quote sent"],won:["b","Accepted"]};
+function inbox(){
+ const desk=matchMedia("(min-width:960px)").matches;
+ if(!S.sel&&desk)S.sel=S.enq[0].id;
+ const e=S.enq.find(x=>x.id===S.sel);
+ const stc=x=>x.st==="quoted"&&x.silent>=3?["c","Quiet "+x.silent+" days"]:STC[x.st];
+ const list=S.enq.map(x=>{const s=stc(x);return `<button class="conv" data-sel="${x.id}" aria-current="${x.id===S.sel}"><div class="r1"><b>${x.name}</b><span class="chip ${s[0]}">${s[1]}</span></div><div class="sn">${x.voice?"Voice note "+x.voice+": ":""}${x.text}</div><div class="mt">${x.area} · ${x.ago}</div></button>`}).join("");
+ let det=`<div class="empty">Pick a conversation.</div>`;
+ if(e){
+  const s=stc(e),bub=[];
+  const wave=Array.from({length:34},(_,i)=>`<i style="height:${30+Math.round(Math.abs(Math.sin(i*1.7)+Math.sin(i*.6))*35)}%"></i>`).join("");
+  bub.push(e.voice?`<div class="bub"><small>${first(e.name)}, voice note</small><div class="voice"><span class="play">${ic("play")}</span><span class="wave">${wave}</span><span class="num" style="font-size:12px;color:var(--muted)">${e.voice}</span></div><div class="tr">${e.text}</div></div>`:`<div class="bub"><small>${first(e.name)}</small>${e.text}</div>`);
+  bub.push(`<div class="bub out"><small>Auto-reply, sent in 4 seconds</small>${M.auto()}</div>`);
+  const th=e.st==="new"?[]:e.thread.slice(e.thread[0]&&e.thread[0].f==="c"?1:0);
+  th.forEach(m=>bub.push(`<div class="bub ${m.f==="o"?"out":""}"><small>${m.f==="o"?"You":first(e.name)}</small>${m.t}</div>`));
+  let panel="";
+  if(e.st==="new"){
+   panel=`<div class="quote"><h3>Draft quote</h3><p class="hint">${e.voice?"Drafted from the voice note transcript. Check it, then send.":"Prepared from the customer's message using your price list."}</p>
+    ${e.items.map((it,k)=>`<div class="qline"><div>${it.l}<div class="p num">${rm(it.p)} each</div></div><div class="stepper" role="group" aria-label="Quantity for ${it.l}"><button data-a="qty" data-id="${e.id}" data-k="${k}" data-d="-1" aria-label="Fewer">&minus;</button><output>${it.q}</output><button data-a="qty" data-id="${e.id}" data-k="${k}" data-d="1" aria-label="More">+</button></div><div class="lt">${rm(it.q*it.p)}</div></div>`).join("")}
+    <div class="total"><span>Total</span><span>${rm(total(e))}</span></div></div>
+    <div class="acts"><button class="btn primary" data-a="send" data-id="${e.id}">Approve and send quote</button></div>`;
+  }else if(e.st==="quoted"){
+   const q=e.silent>=3;
+   panel=`<div class="quote"><div class="total" style="padding-top:0"><span>Quote</span><span>${rm(total(e))}</span></div><p class="hint" style="${q?"color:var(--coral);font-weight:600":""}">${q?`No reply for ${e.silent} days. A follow-up is ready.`:"Waiting for a reply. A follow-up is suggested after 3 days."}</p></div>
+    <div class="acts"><button class="btn ${q?"primary":""}" data-a="follow" data-id="${e.id}">Send follow-up</button><button class="btn ghost" data-a="yes" data-id="${e.id}">Demo: customer says yes</button></div>`;
+  }else if(e.st==="won"){
+   panel=e.booked?`<div class="quote"><span class="chip b">Booked for tomorrow</span><p class="hint" style="margin-top:8px">The job is in Jobs, ready for a worker.</p></div><div class="acts"><button class="btn primary" data-go="jobs">Open Jobs</button></div>`
+   :`<div class="quote"><div class="total" style="padding-top:0"><span>Accepted quote</span><span>${rm(total(e))}</span></div></div><div class="acts"><button class="btn primary" data-a="book" data-id="${e.id}">Book the job</button></div>`;
+  }
+  det=`<div class="panel detail"><div class="dhead"><button class="icobtn back" data-a="back" aria-label="Back to list">${ic("back")}</button><div class="t"><h2>${e.name}</h2><span>${e.title} · ${e.area}</span></div><span class="chip ${s[0]}">${s[1]}</span></div>
+   ${e.hist?`<div class="hist"><div class="hg"><div><span>Customer since</span>${e.hist.since}</div><div><span>Last job</span>${e.hist.last}</div><div><span>Jobs and spend</span><span class="num" style="color:var(--ink);font-size:14px;font-weight:600">${e.hist.jobs} jobs · ${rm(e.hist.spent)}</span></div><div><span>At this address</span>${e.hist.units}</div></div>${e.hist.note?`<div class="note"><b>Note:</b> ${e.hist.note}</div>`:""}</div>`:`<div class="hist new">New customer. Kerja Desk will start their history card after the first job.</div>`}
+   <div class="thread">${bub.join("")}</div>${panel}</div>`;
+ }
+ return `<div class="inbox ${S.sel&&!desk?"sel":""}"><section class="panel convs" aria-label="Conversations">${list}</section><section class="detail">${det}</section></div>`;
+}
+function jobs(){
+ const card=j=>{
+  const sg=j.st==="new"?suggest(j):null;
+  const pill={new:'<span class="chip w">Needs a worker</span>',assigned:`<span class="chip w">Waiting for ${j.who?W[j.who].n:"worker"} to accept</span>`,accepted:'<span class="chip b">Accepted</span>',way:'<span class="chip b">On the way</span>',done:'<span class="chip">Done</span>'}[j.st];
+  return `<article class="panel job" aria-label="${j.title}"><div class="hd"><div><h3>${j.title}</h3><div class="meta">${j.cust} · ${j.place}</div><div class="meta">${when(j)}${j.who?" · "+W[j.who].n:""} · <span class="num">${rm(j.amt)}</span></div></div>${pill}</div>
+   ${sg?`<div class="sug">Suggested: <b>${W[sg].n}</b>, does ${W[sg].sk.join(" and ")}, based in ${W[sg].ar}</div><div class="row-acts"><button class="btn primary" data-a="assign" data-id="${j.id}" data-w="${sg}">Assign to ${W[sg].n}</button><select data-pick="${j.id}" aria-label="Choose another worker"><option value="">Or choose another</option>${Object.entries(W).map(([k,w])=>`<option value="${k}">${w.n}</option>`).join("")}</select></div>`:""}
+   ${j.st==="assigned"?`<div class="row-acts"><button class="btn" data-a="remind" data-id="${j.id}">Remind ${W[j.who].n}</button></div>`:""}
+   ${j.photo?photos(j):""}
+   ${j.st==="done"&&!j.inv?`<div class="row-acts"><button class="btn primary" data-a="invoice" data-id="${j.id}">Send invoice, ${rm(j.amt)}</button></div>`:""}
+   ${j.inv?`<div class="meta"><span class="chip b">Invoiced</span></div>`:""}</article>`;};
+ const g=(t,f)=>{const a=S.jobs.filter(f);return a.length?`<section class="group"><div class="sec"><h2>${t}</h2><span class="sub">${a.length}</span></div><div class="list">${a.map(card).join("")}</div></section>`:"";};
+ return `${board()}<div class="grid2"><div>${g("Needs a worker",j=>j.st==="new")}${g("In progress",j=>["assigned","accepted","way"].includes(j.st))}</div><div>${g("Done",j=>j.st==="done")}</div></div>`;
+}
+function pay(c){
+ const open=S.inv.filter(i=>i.st==="open").sort((a,b)=>b.late-a.late);
+ const owed=open.reduce((s,i)=>s+i.amt,0);
+ const row=i=>{const l=level(i.late);const pill=i.late<=0?`<span class="chip">Due in ${-i.late} days</span>`:`<span class="chip ${l===3?"c":"w"}">${i.late} days late</span>`;
+  return `<article class="panel inv ${l===3?"late":""}" aria-label="${i.cust}"><div class="hd"><div><h3>${i.cust}</h3><div class="meta" style="color:var(--muted);font-size:13.5px">${i.no}${i.sent?" · last sent: "+LV[i.lvl].toLowerCase():""}</div></div><div><div class="amt">${rm(i.amt)}</div><div style="text-align:right;margin-top:4px">${pill}</div></div></div>
+   ${l?`<details class="pv"><summary>${ic("chev")}Preview the ${LV[l].toLowerCase()}</summary><p>${M.chase(i,l)}</p></details>`:""}
+   <div class="row-acts">${l&&i.lvl<l?`<button class="btn primary" data-a="chase" data-id="${i.id}">Send ${LV[l].toLowerCase()}</button>`:""}<button class="btn" data-a="paid" data-id="${i.id}">Mark as paid</button></div>
+</article>`;};
+ return `<section class="figs t3" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="fig"><span class="l">Still to collect</span><span class="n">${rm(owed)}</span><span class="s">${open.length} open invoices</span></div><div class="fig risk"><span class="l">Overdue</span><span class="n">${rm(c.overAmt)}</span><span class="s c">${c.over.length} invoices</span></div><div class="fig"><span class="l">Collected this month</span><span class="n">${rm(S.inv.filter(i=>i.st==="paid").reduce((s,i)=>s+i.amt,0))}</span><span class="s g">Paid by DuitNow link or transfer</span></div></section>
+ <div class="grid2"><section><div class="sec"><h2>Who owes you</h2></div><div class="list">${open.map(row).join("")||'<div class="empty">Everything is paid.</div>'}</div></section>
+ <section><div class="panel steps"><h2>How reminders go out</h2><ol><li><b>−2 days</b><span>Heads-up with the payment link</span></li><li><b>Day 1</b><span>Friendly reminder</span></li><li><b>Day 7</b><span>Firm reminder</span></li><li><b>Day 14</b><span>Final notice, and a prompt for you to call</span></li></ol><p class="sub" style="color:var(--muted);font-size:13.5px;margin-top:12px">Messages stay polite and never threaten. After the final notice, Kerja Desk reminds you to call the customer yourself. Here you approve each message; a real setup can send them automatically.</p></div></section></div>`;
+}
+function nums(c){
+ const paid=S.inv.filter(i=>i.st==="paid"),open=S.inv.filter(i=>i.st==="open");
+ const wk=[1,2,3,4].map(w=>paid.filter(i=>i.wk===w).reduce((s,i)=>s+i.amt,0)),mx=Math.max(...wk,1);
+ const col=wk.reduce((a,b)=>a+b,0),owed=open.reduce((s,i)=>s+i.amt,0);
+ const val=st=>S.enq.filter(e=>e.st===st).reduce((s,e)=>s+total(e),0),cnt=st=>S.enq.filter(e=>e.st===st).length;
+ const stages=[["New enquiries","new"],["Quotes sent","quoted"],["Accepted","won"]],mv=Math.max(...stages.map(s=>val(s[1])),1);
+ const top=[...open].sort((a,b)=>b.amt-a.amt).slice(0,4);
+ return `<section class="figs" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="fig"><span class="l">Collected this month</span><span class="n">${rm(col)}</span><span class="s g">${col>=LASTM?"Up":"Down"} ${Math.abs(Math.round((col-LASTM)/LASTM*100))}% on November</span></div><div class="fig"><span class="l">Still to collect</span><span class="n">${rm(owed)}</span><span class="s c">${rm(c.overAmt)} of it overdue</span></div><div class="fig"><span class="l">Jobs finished</span><span class="n">${S.jobs.filter(j=>j.st==="done").length}</span><span class="s">This week</span></div></section>
+ <div class="grid2"><section><div class="sec"><h2>Money collected, week by week</h2></div><div class="panel" style="padding:16px 18px"><div class="bars" role="img" aria-label="Collected per week: ${wk.map((w,i)=>"week "+(i+1)+" "+rm(w)).join(", ")}">${wk.map((w,i)=>`<div class="bar ${i===3?"last":""}" style="height:${Math.round(w/mx*100)}%"><span>${rm(w)}</span></div>`).join("")}</div><div class="bl">${[1,2,3,4].map(n=>`<div>Week ${n}</div>`).join("")}</div></div>${reportCard()}</section>
+ <section><div class="sec"><h2>Enquiries to cash</h2></div><div class="panel fun">${stages.map(s=>`<div><div class="tr2"><b>${s[0]}</b><span>${cnt(s[1])} · ${rm(val(s[1]))}</span></div><div class="meter"><i style="width:${Math.round(val(s[1])/mv*100)}%"></i></div></div>`).join("")}</div>
+ <div class="sec" style="margin-top:24px"><h2>Biggest unpaid</h2></div><div class="panel scroll"><table><thead><tr><th>Customer</th><th class="r">Amount</th></tr></thead><tbody>${top.map(i=>`<tr><td>${i.cust}<div style="color:var(--muted);font-size:12.5px">${i.late>0?i.late+" days late":"Not due yet"}</div></td><td class="r">${rm(i.amt)}</td></tr>`).join("")}</tbody></table></div></section></div>
+ <p style="color:var(--muted);font-size:13.5px;margin-top:20px">Every Monday this page also arrives as a one-page summary on WhatsApp or email. The monthly report above arrives on the 1st.</p>`;
+}
+const LASTM=11400;
+const REP={month:"November",enq:142,after:38,reply:"6 sec",quotes:41,won:23,wonAmt:18920,remind:9450,hours:31,fee:300};
+function reportCard(){const r=REP;return `<section class="report" aria-label="Monthly report"><h2>Your ${r.month} report</h2><p class="rs">What Kerja Desk did for Seberang Cool last month. Sent to you on WhatsApp on the 1st.</p>
+ <div class="rg"><div><b class="num">${r.enq}</b><span>enquiries answered, ${r.after} after hours</span></div><div><b>${r.reply}</b><span>average first reply</span></div><div><b class="num">${r.won} of ${r.quotes}</b><span>quotes accepted, ${rm(r.wonAmt)}</span></div><div><b class="num">${rm(r.remind)}</b><span>paid after a reminder</span></div><div><b class="num">${r.hours} hours</b><span>of typing and chasing saved (estimate)</span></div><div><b class="num">0</b><span>enquiries left without a reply</span></div></div>
+ <div class="roi"><span>Kerja Desk cost <b>${rm(r.fee)}</b>. Reminders alone brought in <b>${rm(r.remind)}</b>.</span><button class="btn" data-open="report">Preview the WhatsApp message</button></div></section>`;}
+function report(){const r=REP;const t=BM()?`Laporan ${r.month} Kerja Desk untuk Seberang Cool\n\n• ${r.enq} pertanyaan dijawab (${r.after} selepas waktu kerja)\n• Balasan pertama purata ${r.reply}\n• ${r.won} daripada ${r.quotes} sebut harga diterima, ${rm(r.wonAmt)}\n• ${rm(r.remind)} dibayar selepas peringatan\n• Kira-kira ${r.hours} jam kerja menaip dijimatkan\n\nTerima kasih kerana menggunakan Kerja Desk.`:`Kerja Desk ${r.month} report for Seberang Cool\n\n• ${r.enq} enquiries answered (${r.after} after hours)\n• Average first reply: ${r.reply}\n• ${r.won} of ${r.quotes} quotes accepted, ${rm(r.wonAmt)}\n• ${rm(r.remind)} paid after a reminder\n• About ${r.hours} hours of typing and chasing saved\n\nThank you for using Kerja Desk.`;
+ return `<header><h2 id="sheetT">Monthly report message</h2><button class="icobtn" data-a="close" aria-label="Close">${ic("x")}</button></header><div class="body"><p style="color:var(--muted)">This is what the owner receives on WhatsApp on the 1st of each month, with a one-page PDF attached. Switch EN or BM in Demo controls.</p><div class="wamsg">${t}</div></div>`;}
+function waAlert(){return S.wa?"":`<div class="alert" role="alert"><div class="t"><b>WhatsApp is disconnected.</b> New enquiries are still reaching your phone, but auto-replies and reminders are paused.</div><button class="btn primary" data-a="reconnect">Reconnect</button></div>`;}
+function setup(){
+ return `${waAlert()}<div class="setup">
+ <section class="panel"><h2>WhatsApp line</h2><p class="d">Customers message your usual business number. You can keep replying from your phone.</p><div class="kv"><span>Number</span><b class="num">+60 4-555 0123</b><span>Status</span>${S.wa?'<b style="color:var(--brand)">Connected</b>':'<b style="color:var(--coral)">Disconnected</b>'}<span>Auto-reply</span><b>On, within seconds</b><span>Voice notes</span><b>Transcribed, then drafted</b></div></section>
+ <section class="panel"><h2>Team</h2><p class="d">Used to suggest the right worker for each job.</p><div class="scroll"><table><thead><tr><th>Worker</th><th>Does</th><th>Based in</th></tr></thead><tbody>${Object.values(W).map(w=>`<tr><td>${w.n}</td><td>${w.sk.join(", ")}</td><td>${w.ar}</td></tr>`).join("")}</tbody></table></div></section>
+ <section class="panel"><h2>Price list</h2><p class="d">Draft quotes use these prices. Change them any time.</p><div class="scroll"><table><thead><tr><th>Item</th><th class="r">Price</th></tr></thead><tbody>${PRICES.map(p=>`<tr><td>${p[0]}</td><td class="r">${rm(p[1])}</td></tr>`).join("")}</tbody></table></div></section>
+ <section class="panel"><h2>Your data</h2><p class="d">Your records stay yours. Download everything in one go whenever you like.</p><div class="kv"><span>Customers</span><b class="num">214</b><span>Jobs</span><b class="num">1,086</b><span>Invoices</span><b class="num">962</b><span>Backed up</span><b>Every night</b></div><div class="acts" style="padding-top:0"><button class="btn" data-a="export">Download all data</button></div></section>
+ </div>`;
+}
+const TITLES={today:["Good afternoon, Mr Lee","Thursday, 10 December. Here is what needs you."],inbox:["Inbox","WhatsApp enquiries, quotes and follow-ups."],jobs:["Jobs","Assign work and see where the crew is."],pay:["Payments","Invoices and reminders."],nums:["Numbers","How the business is doing."],setup:["Setup","WhatsApp line, team, prices and your data."]};
+function phone(){
+ const w=W[S.wk],mine=S.jobs.filter(j=>j.who===S.wk);
+ const btn=j=>({assigned:"Accept job",accepted:"I'm on my way",way:"Finished, add photo"}[j.st]);
+ return `<header><h2 id="sheetT">Worker's phone</h2><button class="icobtn" data-a="close" aria-label="Close">${ic("x")}</button></header>
+ <div class="body"><div style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><h3>${w.n}'s jobs</h3><select id="wsel" aria-label="Pretend to be">${Object.entries(W).map(([k,x])=>`<option value="${k}" ${k===S.wk?"selected":""}>${x.n}</option>`).join("")}</select></div>
+ ${mine.length?mine.map(j=>{const b=btn(j);return `<article class="panel job"><div class="hd"><div><h3>${j.title}</h3><div class="meta">${j.place}<br>${when(j)}</div></div>${j.st==="done"?'<span class="chip">Done</span>':j.st==="assigned"?'<span class="chip w">New</span>':'<span class="chip b">Active</span>'}</div>${j.photo?photos(j):""}${b?`<button class="btn primary block" data-a="step" data-id="${j.id}" style="min-height:50px;font-size:15px">${b}</button>`:""}</article>`}).join(""):`<div class="empty">No jobs yet. Assign one to ${w.n} in Jobs.</div>`}
+ <p style="color:var(--muted);font-size:13.5px">In real use this is a WhatsApp chat, not an app. Workers tap one reply button and you see it here.</p></div>`;
+}
+function demo(){
+ return `<header><h2 id="sheetT">Demo controls</h2><button class="icobtn" data-a="close" aria-label="Close">${ic("x")}</button></header>
+ <div class="body"><p style="color:var(--muted)">Everything here is made-up and nothing is sent.</p>
+ <h3>Message language</h3><div class="seg" role="group" aria-label="Message language"><button data-lang="en">English</button><button data-lang="bm">Bahasa Malaysia</button></div>
+ <h3 style="margin-top:8px">Move time</h3><button class="btn" data-a="ff">Skip ahead 7 days</button><p style="color:var(--muted);font-size:13.5px">Quotes go quiet and invoices get later, so you can show the follow-ups and reminders.</p>
+ <h3 style="margin-top:8px">Show a problem</h3><button class="btn" data-a="drop">WhatsApp disconnects</button><p style="color:var(--muted);font-size:13.5px">Shows the warning an owner sees, and the one-tap fix.</p>
+ <button class="btn" data-a="reset">Start again</button>
+ <button class="btn" data-open="phone">Open the worker's phone</button></div>`;
+}
+function render(keep){
+ const c=counts(),t=TITLES[S.tab];
+ document.getElementById("title").textContent=t[0];document.getElementById("sub").textContent=t[1];
+ const badges={inbox:c.newE+c.quiet+c.won,jobs:c.unas+c.toInv,pay:c.over.length};
+ const nav=TABS.map(([k,l])=>`<button data-tab="${k}" ${S.tab===k?'aria-current="page"':""}>${ic(k)}<span>${l}</span>${badges[k]?`<span class="badge" aria-label="${badges[k]} need attention">${badges[k]}</span>`:""}</button>`).join("");
+ document.getElementById("nav").innerHTML=nav;document.getElementById("tabbar").innerHTML=nav;
+ const y=window.scrollY;
+ document.getElementById("view").innerHTML=({today,inbox,jobs,pay,nums,setup}[S.tab])(c);
+ document.getElementById("sheetbg").classList.toggle("on",!!S.sheet);
+ if(S.sheet)document.getElementById("sheet").innerHTML=({phone,demo,report}[S.sheet])();
+ const ws=document.getElementById("wastat");ws.className="wa"+(S.wa?"":" off");ws.lastChild.textContent=S.wa?"WhatsApp connected":"WhatsApp disconnected";
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===S.lang));
+ document.querySelectorAll(".bscroll").forEach(b=>{if(b.scrollWidth>b.clientWidth)b.scrollLeft=b.scrollWidth*.62-b.clientWidth/2;});
+ if(keep)window.scrollTo(0,y);
+}
+function go(tab){S.tab=tab;S.sheet=null;if(tab!=="inbox")S.sel=null;render();window.scrollTo(0,0);}
+function close(){S.sheet=null;render(true);}
+document.addEventListener("click",ev=>{
+ if(ev.target.id==="sheetbg")return close();
+ const el=ev.target.closest("[data-tab],[data-go],[data-sel],[data-a],[data-lang],[data-open]");
+ if(!el)return;
+ const d=el.dataset;
+ if(d.tab)return go(d.tab);
+ if(d.go)return go(d.go);
+ if(d.open){S.sheet=d.open;render(true);setTimeout(()=>{const x=document.querySelector("#sheet .icobtn");x&&x.focus();},0);return;}
+ if(d.sel){S.sel=+d.sel;render();window.scrollTo(0,0);return;}
+ if(d.lang){S.lang=d.lang;render(true);return;}
+ const a=d.a,id=+d.id;
+ if(a==="qty")A.qty(id,+d.k,+d.d);
+ else if(a==="back"){S.sel=null;render();}
+ else if(a==="close")close();
+ else if(a==="ff"){S.enq.forEach(e=>{if(e.st==="quoted")e.silent+=7;});S.inv.forEach(i=>{if(i.st==="open")i.late+=7;});S.sheet=null;toast("Skipped ahead 7 days");render(true);}
+ else if(a==="reset"){const l=S.lang;seed();S.lang=l;render();window.scrollTo(0,0);toast("Demo reset");}
+ else if(A[a])A[a](id,d.w);
+});
+document.addEventListener("change",ev=>{const t=ev.target;if(t.dataset.pick&&t.value)A.assign(+t.dataset.pick,t.value);if(t.id==="wsel"){S.wk=t.value;render(true);}});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&S.sheet)close();});
+addEventListener("resize",()=>{if(S.tab==="inbox")render(true);});
+render();
+}
+</script>
+</body>
+</html>

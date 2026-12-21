@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · Renewal Quote Bot · Kerja Senang</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta name="theme-color" content="#0077B6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.ribbon{background:var(--sun);font-weight:600;font-size:14px;text-align:center;padding:8px 14px}
+.ribbon a{color:var(--deep);font-weight:800}
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+@media(max-width:820px){.demo{grid-template-columns:1fr}}
+.panel{border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff}
+.panel h2{font-size:20px;margin:0 0 4px}.panel .sub{color:var(--grey);font-size:14px;margin:0 0 14px}
+.due{display:grid;gap:8px;margin-bottom:16px}
+.due button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font:inherit;cursor:pointer}
+.due button.on{border-color:var(--blue);background:var(--soft)}
+.due small{display:block;color:var(--grey);font-size:13px}
+.tag{font-size:12px;font-weight:800;border-radius:99px;padding:2px 9px;background:#fff1dc;color:#b86e00;white-space:nowrap}.tag.r{background:#fdeceb;color:#c8372d}
+.sys{font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#f3f5f7;border:1px dashed #c3ccd3;border-radius:10px;padding:12px;white-space:pre-wrap;color:#2d3140;margin:0}
+.go{margin-top:14px;width:100%;border:0;cursor:pointer;font-family:inherit}
+.chat{background:#e9e2d8;border-radius:16px;padding:14px;min-height:320px}
+.bubble{background:#fff;border-radius:12px 0 12px 12px;padding:12px 14px;font-size:14px;line-height:1.55;margin-left:24px;box-shadow:0 1px 1px rgba(0,0,0,.1);white-space:pre-wrap}
+.empty{color:var(--grey);text-align:center;padding:90px 10px;font-size:15px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:12px}
+.seg button{border:0;background:#fff;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}.seg button.on{background:var(--blue);color:#fff}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.acts button,.acts a{border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.b1{background:var(--soft);color:var(--blue-d)}.b2{background:#25D366;color:#fff}
+.time{font-size:13px;color:var(--grey);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="ribbon">👀 <b>Demo</b> with made-up customers and figures. In real use, premiums come from your insurance system. <a href="/products/renewal-quote-bot.html">About Renewal Quote Bot →</a></div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="34" height="34">Kerja Senang</a>
+  <nav><a href="/#products">Products</a><a class="cta" href="/#interest">Register interest</a></nav>
+</div></header>
+<main>
+<section><div class="wrap">
+<h1 style="font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 8px">Try the Renewal Quote Bot</h1>
+<p style="margin:0 0 24px;color:#2d3140">Pick a customer who is due, see the quote as it comes from the insurance system, and let the bot turn it into a message your customer can read.</p>
+<div class="demo">
+ <div class="panel">
+  <h2>1. Who is due for renewal</h2><p class="sub">Your renewal list, soonest first.</p>
+  <div class="due" id="due"></div>
+  <h2>2. Quote from your insurance system</h2><p class="sub">The figures as your system shows them. The bot does not calculate premiums.</p>
+  <pre class="sys" id="sys"></pre>
+  <button class="btn primary go" id="go">✨ Make customer quotation</button>
+ </div>
+ <div class="panel">
+  <h2>3. Ready to send</h2><p class="sub">Choose the customer's language, check it and send.</p>
+  <div class="seg" id="lang"><button data-l="en" class="on">English</button><button data-l="bm">BM</button><button data-l="zh">中文</button></div>
+  <div class="chat" id="chat"><div class="empty">Tap <b>Make customer quotation</b> to see the message here.</div></div>
+  <div class="acts" id="acts" hidden><button class="b1" id="copy">📋 Copy text</button><a class="b2" id="wa" target="_blank" rel="noopener">💬 Open in WhatsApp</a></div>
+  <p class="time" id="time"></p>
+ </div>
+</div>
+</div></section>
+<section><div class="wrap"><div class="cta-band"><div><h2>Want this for your renewals?</h2><p>Renewal Quote Bot is in early access. Tell us which insurance system you use.</p></div>
+<div class="actions"><a class="btn primary" href="/#interest">Register interest</a><a class="btn ghost" href="https://wa.me/60184014027?text=Hi%20Kerja%20Senang%2C%20I%20tried%20the%20Renewal%20Quote%20Bot%20demo.">WhatsApp us</a></div></div></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Kerja Senang · Penang, Malaysia · Demo page, sample data only</span><span><a href="/privacy.html">Privacy policy</a></span></div></footer>
+<script>
+(function(){
+var C=[
+ {name:'Mr Tan Wei Ming',plate:'PXX 1234',car:'Sedan 1.5 (2021)',days:12,cover:'Comprehensive',si:52000,ncd:55,prem:812.40,adds:[['Windscreen cover',150],['Special perils (flood)',104]]},
+ {name:'Puan Rohani Ismail',plate:'PYY 5678',car:'Hatchback 1.3 (2019)',days:20,cover:'Comprehensive',si:31000,ncd:38.33,prem:648.90,adds:[['Windscreen cover',90]]},
+ {name:'Mr Kumar Selvam',plate:'PZZ 9012',car:'SUV 1.5T (2023)',days:27,cover:'Comprehensive',si:98000,ncd:25,prem:1690.55,adds:[['Windscreen cover',210],['Special perils (flood)',196],['Legal liability of passengers',7.5]]}
+];
+var cur=0,lang='en',made=false;
+var due=new Date();
+function fmt(n){return n.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function dueDate(c){var d=new Date();d.setDate(d.getDate()+c.days);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}
+function calc(c){var sub=c.prem+c.adds.reduce(function(a,x){return a+x[1]},0);var sst=Math.round(sub*0.08*100)/100;return {sub:sub,sst:sst,total:Math.round((sub+sst+10)*100)/100}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function renderDue(){var el=document.getElementById('due');el.innerHTML='';C.forEach(function(c,i){var b=document.createElement('button');b.type='button';if(i===cur)b.className='on';
+ b.innerHTML='<span><b>'+esc(c.name)+'</b><small>'+esc(c.plate)+' · '+esc(c.car)+'</small></span><span class="tag'+(c.days<15?' r':'')+'">Due in '+c.days+' days</span>';
+ b.addEventListener('click',function(){cur=i;made=false;renderDue();renderSys();renderMsg()});el.appendChild(b)})}
+function renderSys(){var c=C[cur],t=calc(c);var P=[['Insured',c.name.toUpperCase()],['Vehicle no',c.plate],['Model',c.car],['Cover type',c.cover.toUpperCase()],['Sum insured',fmt(c.si)],['NCD %',String(c.ncd)],['Net premium',fmt(c.prem)]];
+ c.adds.forEach(function(a){P.push(['Ext: '+a[0],fmt(a[1])])});P.push(['SST 8%',fmt(t.sst)],['Stamp duty','10.00'],['GROSS DUE',fmt(t.total)],['Expiry',dueDate(c)]);
+ document.getElementById('sys').textContent='POLICY RENEWAL QUOTATION (system view)\n'+P.map(function(x){return x[0].padEnd(24)+': '+x[1]}).join('\n')}
+var L={en:{h:'Motor insurance renewal quotation',hi:'Hi {n}, your car insurance for {p} is due on {d}. Here is your renewal quotation:',car:'Car',cover:'Cover',si:'Sum insured',ncd:'No-claim discount (NCD)',prem:'Premium after NCD',sst:'SST 8%',stamp:'Stamp duty',tot:'Total to pay',end:'Reply YES to renew, or let me know if you want to add or remove any cover. Thank you!',
+ add:{'Windscreen cover':'Windscreen cover','Special perils (flood)':'Special perils (flood)','Legal liability of passengers':'Passenger liability'}},
+ bm:{h:'Sebut harga pembaharuan insurans kenderaan',hi:'Hi {n}, insurans kereta {p} akan tamat pada {d}. Ini sebut harga pembaharuan anda:',car:'Kereta',cover:'Perlindungan',si:'Jumlah diinsuranskan',ncd:'Diskaun tanpa tuntutan (NCD)',prem:'Premium selepas NCD',sst:'SST 8%',stamp:'Duti setem',tot:'Jumlah perlu dibayar',end:'Balas YA untuk memperbaharui, atau beritahu saya jika mahu tambah atau buang mana-mana perlindungan. Terima kasih!',
+ add:{'Windscreen cover':'Perlindungan cermin depan','Special perils (flood)':'Bahaya khas (banjir)','Legal liability of passengers':'Liabiliti penumpang'}},
+ zh:{h:'汽车保险续保报价',hi:'{n} 您好，您的车 {p} 的保险将于 {d} 到期。以下是您的续保报价：',car:'车辆',cover:'保障',si:'投保金额',ncd:'无索赔折扣 (NCD)',prem:'NCD 后保费',sst:'SST 8%',stamp:'印花税',tot:'应付总额',end:'回复 YES 即可续保，如需增加或删除任何保障请告诉我。谢谢！',
+ add:{'Windscreen cover':'挡风玻璃保障','Special perils (flood)':'特别风险 (水灾)','Legal liability of passengers':'乘客法律责任'}}};
+function msg(){var c=C[cur],t=calc(c),l=L[lang];var cov=lang==='en'?c.cover:lang==='bm'?'Komprehensif':'全险';
+ var out=['*'+l.h+'*','',l.hi.replace('{n}',c.name).replace('{p}',c.plate).replace('{d}',dueDate(c)),'',l.car+': '+c.car,l.cover+': '+cov,l.si+': RM '+fmt(c.si),l.ncd+': '+c.ncd+'%','',l.prem+': RM '+fmt(c.prem)];
+ c.adds.forEach(function(a){out.push((l.add[a[0]]||a[0])+': RM '+fmt(a[1]))});out.push(l.sst+': RM '+fmt(t.sst),l.stamp+': RM 10.00','*'+l.tot+': RM '+fmt(t.total)+'*','',l.end);return out.join('\n')}
+function renderMsg(){var chat=document.getElementById('chat'),acts=document.getElementById('acts');
+ if(!made){chat.innerHTML='<div class="empty">Tap <b>Make customer quotation</b> to see the message here.</div>';acts.hidden=true;document.getElementById('time').textContent='';return}
+ var m=msg();chat.innerHTML='';var b=document.createElement('div');b.className='bubble';b.textContent=m.replace(/\*/g,'');chat.appendChild(b);acts.hidden=false;
+ document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(m)}
+document.getElementById('go').addEventListener('click',function(){made=true;renderMsg();document.getElementById('time').textContent='Done in under a second, no retyping.';if(innerWidth<820)document.getElementById('chat').scrollIntoView({behavior:'smooth',block:'center'})});
+document.getElementById('lang').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;lang=b.dataset.l;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});renderMsg()});
+document.getElementById('copy').addEventListener('click',function(){var t=msg();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){document.getElementById('copy').textContent='✓ Copied'},function(){})});
+renderDue();renderSys();renderMsg();
+})();
+</script>
+</body>
+</html>

@@ -63,3 +63,4 @@ ol.howto li::before{content:counter(s);position:absolute;left:18px;top:15px;widt
 ol.howto li strong{display:block;color:var(--ink);font-size:17px}
 ol.howto li b{color:var(--ink)}
 ol.howto li .how{display:block;margin-top:8px;font-size:15px;color:var(--grey)}
+.btn.line{border:2px solid var(--blue);color:var(--blue);padding:11px 20px}
