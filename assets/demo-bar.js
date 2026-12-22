@@ -7,7 +7,7 @@
     { id: 'kerja-desk', name: 'Kerja Desk', what: 'service companies', msg: 'with a made-up aircond company.' },
     { id: 'sales-desk', name: 'Sales Desk', what: 'car sales advisors', msg: 'with sample data. Try anything, nothing is real.' },
     { id: 'duit-desk', name: 'Duit Desk', what: 'money & business', msg: 'with sample data. Try anything, nothing is real.' },
-    { id: 'renewal-quote-bot', name: 'Renewal Quote Bot', what: 'insurance renewals', msg: 'with made-up customers. Built for each insurer's quoting system.' }
+    { id: 'renewal-quote-bot', name: 'Renewal Quote Bot', what: 'insurance renewals', msg: 'with made-up customers. The bot fills in customer details and drafts the message.' }
   ];
   var m = location.pathname.match(/^\/([a-z-]+)-demo\//);
   var cur = null;

@@ -44,17 +44,17 @@
 <main>
 <section><div class="wrap">
 <h1 style="font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 8px">Try the Renewal Quote Bot</h1>
-<p style="margin:0 0 24px;color:#2d3140">Pick a customer who is due, see the quote as it comes from the insurance system, and let the bot turn it into a message your customer can read. Each version is built for the insurance system you use.</p>
+<p style="margin:0 0 24px;color:#2d3140">Pick a customer who is due. In real use the bot copies their details into your insurer&#x27;s quoting system for you, so nobody retypes them. Then see the quote that comes back, and the message the bot drafts from it.</p>
 <div class="demo">
  <div class="panel">
   <h2>1. Who is due for renewal</h2><p class="sub">Your renewal list, soonest first.</p>
   <div class="due" id="due"></div>
-  <h2>2. Quote from your insurance system</h2><p class="sub">The figures as your system shows them. The bot does not calculate premiums.</p>
+  <h2>2. Quote from your insurance system</h2><p class="sub">Details filled in by the bot; the figures come from your insurer&#x27;s system. The bot does not calculate premiums.</p>
   <pre class="sys" id="sys"></pre>
   <button class="btn primary go" id="go">✨ Make customer quotation</button>
  </div>
  <div class="panel">
-  <h2>3. Ready to send</h2><p class="sub">Choose the customer's language, check it and send.</p>
+  <h2>3. Message drafted, ready to send</h2><p class="sub">Choose the customer's language, check it and send.</p>
   <div class="seg" id="lang"><button data-l="en" class="on">English</button><button data-l="bm">BM</button><button data-l="zh">中文</button></div>
   <div class="chat" id="chat"><div class="empty">Tap <b>Make customer quotation</b> to see the message here.</div></div>
   <div class="acts" id="acts" hidden><button class="b1" id="copy">📋 Copy text</button><a class="b2" id="wa" target="_blank" rel="noopener">💬 Open in WhatsApp</a></div>
