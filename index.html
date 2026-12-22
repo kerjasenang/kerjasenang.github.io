@@ -132,6 +132,17 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.12;margin:0 0 10px;letter-spac
 .prod.custom p,.prod.custom ul{color:#d5e7f2}
 .prod.custom .for{color:#9fc7de}
 .prod.custom a{color:var(--sun)}
+.prod{padding-top:0;overflow:hidden}
+.prod .pic{margin:0 -26px 20px;height:210px;position:relative;overflow:hidden}
+.prod .status{z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.prod .shot{position:absolute;width:130px;height:280px;border-radius:18px;overflow:hidden;box-shadow:0 16px 34px rgba(0,30,60,.3);border:5px solid #fff;background:#fff}
+.prod .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.prod .s1{left:calc(50% - 150px);top:30px;transform:rotate(-8deg)}
+.prod .s2{left:calc(50% + 10px);top:18px;transform:rotate(7deg)}
+.prod .pic.wide .s1{width:240px;left:calc(50% - 120px);transform:rotate(-4deg)}
+.prod .badge{position:absolute;left:18px;bottom:16px;width:52px;height:52px;border-radius:16px;background:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.18);z-index:2}
+.prod .badge svg{width:30px;height:30px}
+.prod .head{padding-right:0}
 .alt{background:var(--soft)}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
 .why div{background:#fff;border-radius:18px;padding:22px}
@@ -274,27 +285,27 @@ const icons={
 };
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icons[k]}</svg>`;
 const products=[
-  {id:'ejen-desk',name:'Ejen Desk',short:'Property agents',for:'For property agents (REN)',icon:'home',bg:'#E5F1F7',fg:'#0077B6',status:'prereg',
+  {id:'ejen-desk',shots:['ejen-desk/calllist','ejen-desk/today'],pic:'radial-gradient(circle at 30% 20%,#0077B655,transparent 60%),linear-gradient(135deg,#E5F1F7,#fff)',badge:'#0077B6',name:'Ejen Desk',short:'Property agents',for:'For property agents (REN)',icon:'home',bg:'#E5F1F7',fg:'#0077B6',status:'prereg',
    desc:'The back office for property agents in Malaysia. Built with Penang agents, condos first. Planned: a free plan, and Pro from RM29 a month.',
    points:['Owner master lists from Excel, called condo by condo','WhatsApp templates, rent and buy calculators, calendar sync','Rent, renewal and tenancy-end countdowns','Shared listings and groups, paste from WhatsApp, chat file matcher (Pro)'],
    links:[['Screens &amp; how-to','products/ejen-desk.html'],['Try the demo','ejen-desk-demo/?v=2'],['Pre-register →','#interest']]},
-  {id:'kerja-desk',name:'Kerja Desk',short:'Service businesses',for:'For service businesses',icon:'tools',bg:'#FFF3D1',fg:'#9a6b00',status:'prereg',
+  {id:'kerja-desk',shots:['kerja-desk/jobs2','kerja-desk/today'],pic:'radial-gradient(circle at 30% 20%,#d99a0055,transparent 60%),linear-gradient(135deg,#FFF3D1,#fff)',badge:'#d99a00',name:'Kerja Desk',short:'Service businesses',for:'For service businesses',icon:'tools',bg:'#FFF3D1',fg:'#9a6b00',status:'prereg',
    desc:'One desk for aircond, cleaning and repair companies.',
    points:["Today's jobs and who is doing what",'New enquiries, so you never miss a job','Quotes, invoices and payment reminders','Every customer\u2019s service history'],
    links:[['Screens &amp; how-to','products/kerja-desk.html'],['Try the demo','kerja-desk-demo/?v=2'],['Pre-register →','#interest']]},
-  {id:'quote-bot',name:'Renewal Quote Bot',short:'Insurance renewals',for:'Custom-built for your insurance system',icon:'shield',bg:'#E3F4EA',fg:'#1d6b3a',status:'prereg',
+  {id:'quote-bot',shots:['renewal-quote-bot/quote',''],pic:'radial-gradient(circle at 30% 20%,#1d6b3a55,transparent 60%),linear-gradient(135deg,#E3F4EA,#fff)',badge:'#1d6b3a',name:'Renewal Quote Bot',short:'Insurance renewals',for:'Custom-built for your insurance system',icon:'shield',bg:'#E3F4EA',fg:'#1d6b3a',status:'prereg',
    desc:'Copies your customer\u2019s details into your insurer\u2019s quoting system, so nobody retypes them. When the quote is out, it drafts the message to your customer. Custom-built for the system you use.',
    points:['No copying customer details by hand','Fewer typing mistakes','Drafts the WhatsApp message once the quote is out','Premiums come from your insurer\u2019s system, not the bot'],
    links:[['Screens &amp; how-to','products/renewal-quote-bot.html'],['Try the demo','renewal-quote-bot-demo/?v=2'],['Pre-register →','#interest']]},
-  {id:'duit-desk',name:'Duit Desk',short:'Money and business',for:'For personal money and small businesses',icon:'wallet',bg:'#F1E9FB',fg:'#6b3fb0',status:'prereg',
+  {id:'duit-desk',shots:['duit-desk/reports','duit-desk/home'],pic:'radial-gradient(circle at 30% 20%,#6b3fb055,transparent 60%),linear-gradient(135deg,#F1E9FB,#fff)',badge:'#6b3fb0',name:'Duit Desk',short:'Money and business',for:'For personal money and small businesses',icon:'wallet',bg:'#F1E9FB',fg:'#6b3fb0',status:'prereg',
    desc:'Personal and business money in one app, with quotes, invoices and business documents.',
    points:['Bills with reminders, split bill and reports','Cost and price calculator, quotes to invoices','Receipts, delivery orders, credit notes, purchase orders and statements','Overseas trips with exchange rates; online accounts'],
    links:[['Screens &amp; how-to','products/duit-desk.html'],['Try the demo','duit-desk-demo/?v=2'],['Pre-register →','#interest']]},
-  {id:'sales-desk',name:'Sales Desk',short:'Car and sales advisors',for:'For car sales advisors and salespeople',icon:'car',bg:'#FDE8E4',fg:'#b0402a',status:'prereg',
+  {id:'sales-desk',shots:['sales-desk/quote1','sales-desk/today'],pic:'radial-gradient(circle at 30% 20%,#b0402a55,transparent 60%),linear-gradient(135deg,#FDE8E4,#fff)',badge:'#b0402a',name:'Sales Desk',short:'Car and sales advisors',for:'For car sales advisors and salespeople',icon:'car',bg:'#FDE8E4',fg:'#b0402a',status:'prereg',
    desc:'Quote faster and follow up every lead, for car sales and other sales jobs.',
    points:['Price, loan and monthly instalment calculator','Quotations to send on WhatsApp','Customer list with follow-up reminders','Test drives, bookings and deliveries'],
    links:[['Screens &amp; how-to','products/sales-desk.html'],['Try the demo','sales-desk-demo/?v=2'],['Pre-register →','#interest']]},
-  {id:'custom',name:'Custom systems',for:'For any small business',icon:'build',bg:'rgba(255,255,255,.12)',fg:'#F9C74F',status:'',cls:'custom',
+  {id:'custom',shots:['kerja-desk/numbers','ejen-desk/listings'],pic:'radial-gradient(circle at 30% 20%,#F9C74F55,transparent 60%),linear-gradient(135deg,#123f5c,#0b3a57)',badge:'#0b3a57',name:'Custom systems',for:'For any small business',icon:'build',bg:'rgba(255,255,255,.12)',fg:'#F9C74F',status:'',cls:'custom',
    desc:'Need something we don\u2019t have yet? We build simple systems around how your business already works.',
    points:['Plain-words plan before we start','We load your data and train your team','Backups, fixes and changes after go-live'],
    links:[['See examples','products/custom-systems.html'],['Book a free 30-minute chat →','https://wa.me/60184014027?text=Hi%2C%20I%27d%20like%20a%20free%2030-minute%20chat%20about%20a%20system']]}
@@ -303,7 +314,8 @@ const st={prereg:['Pre-register','soon'],live:['Early access','live'],soon:['Com
 document.getElementById('prodGrid').innerHTML=products.map(p=>`
   <article class="prod ${p.cls||''}" id="${p.id}">
     ${p.status?`<span class="status ${st[p.status][1]}">${st[p.status][0]}</span>`:''}
-    <div class="head"><span class="ic" style="background:${p.bg};color:${p.fg}">${svg(p.icon)}</span><div><h3>${p.name}</h3><p class="for">${p.for}</p></div></div>
+    <div class="pic${p.shots[1]?'':' wide'}" style="background:${p.pic}" aria-hidden="true">${p.shots.filter(Boolean).map((x,i)=>`<div class="shot s${i+1}"><img src="assets/shots/${x}.webp" alt="" loading="lazy" width="270" height="584"></div>`).join('')}<span class="badge" style="color:${p.badge}">${svg(p.icon)}</span></div>
+    <div class="head"><div><h3>${p.name}</h3><p class="for">${p.for}</p></div></div>
     <p>${p.desc}</p>
     <ul>${p.points.map(x=>`<li>${x}</li>`).join('')}</ul>
     <div class="links">${p.links.map(([t,h])=>`<a href="${h}">${t}</a>`).join('')}</div>
