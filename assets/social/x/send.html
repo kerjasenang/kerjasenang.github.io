@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>loading</title><body style="background:#111;color:#eee;font:16px sans-serif">
+<p id="s">Sending slides…</p>
+<script>
+const fs=(new URLSearchParams(location.search).get('f')||'').split(',').filter(Boolean);
+Promise.all(fs.map(f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.blob()}))).then(bs=>{
+  const files=bs.map((b,i)=>new File([b],fs[i],{type:'image/jpeg'}));
+  if(!window.opener){document.title='no opener';s.textContent='No opener';return}
+  window.opener.postMessage({ksFiles:files},'*');document.title='sent '+files.length;s.textContent='Sent '+files.length;
+}).catch(e=>{document.title='error';s.textContent='Error '+e});
+</script>
