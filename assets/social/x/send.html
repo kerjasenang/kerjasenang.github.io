@@ -2,9 +2,7 @@
 <p id="s">Sending slides…</p>
 <script>
 const fs=(new URLSearchParams(location.search).get('f')||'').split(',').filter(Boolean);
-Promise.all(fs.map(f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.blob()}))).then(bs=>{
-  const files=bs.map((b,i)=>new File([b],fs[i],{type:'image/jpeg'}));
-  if(!window.opener){document.title='no opener';s.textContent='No opener';return}
-  window.opener.postMessage({ksFiles:files},'*');document.title='sent '+files.length;s.textContent='Sent '+files.length;
-}).catch(e=>{document.title='error';s.textContent='Error '+e});
+const ready=Promise.all(fs.map(f=>fetch(f).then(r=>{if(!r.ok)throw f;return r.blob()}))).then(bs=>bs.map((b,i)=>new File([b],fs[i],{type:'image/jpeg'})));
+ready.then(files=>{document.title='ready '+files.length;s.textContent='Ready '+files.length;if(window.opener){window.opener.postMessage({ksFiles:files},'*');document.title='sent '+files.length;}}).catch(e=>{document.title='error';s.textContent='Error '+e});
+window.addEventListener('message',e=>{if(e.data&&e.data.ksReq)ready.then(files=>{e.source.postMessage({ksFiles:files},'*');document.title='sent(req) '+files.length;});});
 </script>
