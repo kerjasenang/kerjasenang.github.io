@@ -336,7 +336,8 @@ const faq=[
 ];
 document.getElementById('faqList').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 const f=document.getElementById('interestForm');
-const msg=()=>{const d=new FormData(f);let t='Hi Kerja Senang, I would like to pre-register.\n\nName: '+d.get('name')+'\nPhone: '+d.get('phone')+'\nPre-register for: '+d.get('what');if(d.get('biz'))t+='\nBusiness/agency: '+d.get('biz');if(d.get('note'))t+='\nNote: '+d.get('note');return t;};
+const REF=(new URLSearchParams(location.search).get('by')||'').replace(/[^\w .\-]/g,'').slice(0,40);
+const msg=()=>{const d=new FormData(f);let t='Hi Kerja Senang, I would like to pre-register.\n\nName: '+d.get('name')+'\nPhone: '+d.get('phone')+'\nPre-register for: '+d.get('what');if(d.get('biz'))t+='\nBusiness/agency: '+d.get('biz');if(REF)t+='\nReferred by: '+REF;if(d.get('note'))t+='\nNote: '+d.get('note');return t;};
 f.addEventListener('submit',e=>{e.preventDefault();window.open('https://wa.me/60184014027?text='+encodeURIComponent(msg()),'_blank');});
 document.getElementById('byEmail').addEventListener('click',()=>{if(!f.reportValidity())return;location.href='mailto:kerjasenang.my@gmail.com?subject='+encodeURIComponent('Pre-register')+'&body='+encodeURIComponent(msg());});
 {const w=new URLSearchParams(location.search).get('want');if(w){const o=[...document.getElementById('f-what').options].find(x=>x.value===w);if(o)document.getElementById('f-what').value=w;}}
