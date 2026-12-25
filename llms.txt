@@ -19,3 +19,8 @@ Contact: WhatsApp +60 18-401 4027 · kerjasenang.my@gmail.com · Facebook/Instag
 - [FAQ](https://kerjasenang.github.io/#faq)
 - [Pre-register](https://kerjasenang.github.io/#interest)
 - [Privacy policy](https://kerjasenang.github.io/privacy.html)
+- [Terms of use](https://kerjasenang.github.io/terms.html)
+
+## Other languages
+- Bahasa Melayu: [Laman utama](https://kerjasenang.github.io/ms/), [Ejen Desk](https://kerjasenang.github.io/ms/products/ejen-desk.html)
+- 中文: [首页](https://kerjasenang.github.io/zh/), [Ejen Desk](https://kerjasenang.github.io/zh/products/ejen-desk.html)
