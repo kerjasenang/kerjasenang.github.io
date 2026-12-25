@@ -56,6 +56,8 @@
     var st = document.createElement('style');
     st.textContent =
       '.ks-demobar{position:relative;z-index:2147483000;background:#F9C74F;color:#14161F;font:600 13px/1.35 Manrope,system-ui,-apple-system,sans-serif;padding:6px 10px;border-bottom:1px solid rgba(0,0,0,.12)}' +
+      /* an open pop-up goes on top of the bar, or its close button is covered on phones */
+      'body:has(.sheetbg.on,.veil.on,.sheet-bg) .ks-demobar{z-index:1}' +
       '.ks-demobar a{color:#0b3a57;text-decoration:none}' +
       '.ks-demobar .kd-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}' +
       '.ks-demobar .kd-row>a,.ks-demobar summary{display:inline-flex;align-items:center;min-height:32px;padding:0 11px;border-radius:9px;background:rgba(255,255,255,.55);border:1px solid rgba(20,22,31,.25);font-family:inherit;font-size:13px;font-weight:800;line-height:1;color:#0b3a57;cursor:pointer;white-space:nowrap}' +
