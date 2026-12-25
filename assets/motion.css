@@ -1,0 +1,47 @@
+/* Kerja Senang: gentle motion. Everything here switches off with "reduce motion". */
+@media (prefers-reduced-motion: no-preference) {
+  /* scroll reveal (motion.js adds .rv only when it runs, so content never stays hidden) */
+  .rv{opacity:0;translate:0 28px;transition:opacity .7s cubic-bezier(.22,1,.36,1),translate .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0s)}
+  .rv.in{opacity:1;translate:0 0}
+
+  /* hero phones float gently */
+  @keyframes ksfloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+  @keyframes ksfloat2{0%,100%{translate:0 0}50%{translate:0 9px}}
+  .on .front{animation:up .7s cubic-bezier(.22,1,.36,1) both,ksfloat 6s .9s ease-in-out infinite}
+  .on .back{animation:up .7s .08s cubic-bezier(.22,1,.36,1) both,ksfloat2 7s 1.2s ease-in-out infinite}
+  .ejhero .ph{animation:ksin .9s cubic-bezier(.22,1,.36,1) both}
+  .ejhero .p1{animation-delay:.1s}.ejhero .p3{animation-delay:.2s}
+  .ejhero .p2{animation:ksin .9s cubic-bezier(.22,1,.36,1) both,ksfloat 6s 1s ease-in-out infinite}
+  .ejhero .p1{animation:ksin .9s .1s cubic-bezier(.22,1,.36,1) both,ksfloat2 7s 1.3s ease-in-out infinite}
+  .ejhero .p3{animation:ksin .9s .2s cubic-bezier(.22,1,.36,1) both,ksfloat2 8s 1.6s ease-in-out infinite}
+  @keyframes ksin{from{opacity:0;transform:translateY(60px)}}
+
+  /* hero text slides in when the page opens and when a job is picked */
+  .on .say>*,.ejhero .say>*{animation:kstext .6s cubic-bezier(.22,1,.36,1) both}
+  .on .say>:nth-child(2),.ejhero .say>:nth-child(2){animation-delay:.06s}
+  .on .say>:nth-child(3),.ejhero .say>:nth-child(3){animation-delay:.12s}
+  .on .say>:nth-child(4),.ejhero .say>:nth-child(4){animation-delay:.18s}
+  .ejhero .say>:nth-child(5){animation-delay:.24s}
+  @keyframes kstext{from{opacity:0;transform:translateY(18px)}}
+
+  /* the wave under the hero drifts slowly */
+  .wave{animation:kswave 9s ease-in-out infinite alternate;transform-origin:50% 100%}
+  @keyframes kswave{from{transform:scaleY(1)}to{transform:scaleY(1.35)}}
+
+  /* buttons and cards respond to touch and hover */
+  .btn,.tile,.demo,nav a.cta,header .btn{transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,background-color .2s,color .2s}
+  .btn:hover,nav a.cta:hover,header .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.16)}
+  .btn:active,nav a.cta:active,header .btn:active{transform:translateY(0) scale(.97);box-shadow:none}
+  .apps li,.zooms>div,.shots figure,.others a{transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s}
+  .apps li:hover,.others a:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,22,31,.14)}
+  .zooms img,.shots img{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+  .zooms>div:hover img,.shots figure:hover img{transform:scale(1.03)}
+  [role=tab]{transition:background-color .25s,color .25s,transform .2s}
+  [role=tab]:active{transform:scale(.96)}
+  details summary{transition:color .2s}
+  details[open]>p{animation:kstext .35s ease-out both}
+
+  /* header gets a soft shadow once you scroll */
+  header,.top{transition:box-shadow .3s}
+  .ks-scrolled header:not(.chat header),.ks-scrolled .top{box-shadow:0 6px 20px rgba(20,22,31,.08)}
+}
